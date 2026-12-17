@@ -7,8 +7,8 @@ zone_router = APIRouter(prefix="/zones", tags=["zones"])
 
 
 @zone_router.get("/")
-async def get_all(ser:ZoneServiceDep):
-    zones = ser.get_all_zones()
+async def get_all(ser:ZoneServiceDep, page:int = 1, page_size:int = 10):
+    zones = ser.get_all_zones(page, page_size)
     return {
         "message": "zones got",
         "data": zones

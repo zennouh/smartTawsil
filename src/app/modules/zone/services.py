@@ -1,4 +1,7 @@
 
+from app.core.pagination import PaginationResponse
+from app.modules.zone.model import Zone
+
 from .repository import ZoneRepo
 from app.core import NotFoundException
 from .schemas import ZoneCreate, ZoneResponse, ZoneUpdate
@@ -15,12 +18,13 @@ class ZoneService:
         return response
 
 
-    def get_all_zones(self)-> list[ZoneResponse]:
-        zones = self.repo.get_all_zones()
+    def get_all_zones(self, page: int = 1, page_size: int = 10)-> PaginationResponse[ZoneResponse]:
+        pagination_response: PaginationResponse[Zone] = self.repo.get_all_zones(page, page_size)
         zones_response = []
-        for zone in zones:
+        for zone in pagination_response.data:
             zones_response.append( ZoneResponse.model_validate(zone))
-        return zones_response
+        pagination_response.data = zones_response    
+        return pagination_response
 
 
     def get_zone_by_id(self, zone_id: int):
