@@ -1,9 +1,18 @@
+# activate venv: source .venv/Scripts/activate
 # run app: uvicorn app.main:app --reload
 # mirror edit: alembic revision --autogenerate -m "message"
 # apply migration: alembic upgrade head
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
-from app.core import SmartTawsilException,logging_setup
+from app.core import (SmartTawsilException,
+                      logging_setup, smart_tawsil_exception_handler, general_exception_handler)
+# Register all ORM models before routes can trigger mapper configuration.
+from app.modules.clientexpediteur import ClientExp
+from app.modules.colis import Colis
+from app.modules.destinataire import Destinataire
+from app.modules.historiquelivraison import HistoriqueLivraison
+from app.modules.livreur import Livreur
+from app.modules.zone import zone_router
 import logging
 
 
@@ -13,22 +22,11 @@ logger = logging.getLogger(__name__)
 
 app = FastAPI()
 
+app.include_router(zone_router)
+
 logger.info("Smart Tawsile application started")
 
 
-@app.get("/")
-async def root():
-    return {"message": "Smart Tawsil API is running"}
+app.add_exception_handler(SmartTawsilException, smart_tawsil_exception_handler)
 
-@app.exception_handler(Exception)
-async def handler(
-    request: Request,
-    exc: Exception
-):
-    return JSONResponse(
-        status_code=500,
-          content={
-            "error": True,
-            "message": str(exc)
-        }
-    )
+app.add_exception_handler(Exception, general_exception_handler)

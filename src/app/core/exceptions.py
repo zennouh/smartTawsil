@@ -1,4 +1,4 @@
-
+from fastapi import status
 class SmartTawsilException(Exception):
 
     def __init__(
@@ -16,7 +16,7 @@ class SmartTawsilException(Exception):
 class NotFoundException(SmartTawsilException):
 
     def __init__(self, message="Resource not found"):
-        super().__init__(message, 404)
+        super().__init__(message, status.HTTP_404_NOT_FOUND)
 
 
 class ConflictException(SmartTawsilException):
