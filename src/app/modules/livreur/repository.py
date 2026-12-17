@@ -1,4 +1,6 @@
 
+from uuid import UUID
+
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
 
@@ -29,7 +31,7 @@ class LivreurRepo:
 
 
 
-    def get_livreur_by_id(self, livreur_id: int) -> Livreur | None:
+    def get_livreur_by_id(self, livreur_id: UUID) -> Livreur | None:
         return self.db.get(Livreur, livreur_id)
 
 

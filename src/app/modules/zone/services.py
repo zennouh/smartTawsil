@@ -1,4 +1,6 @@
 
+from uuid import UUID
+
 from app.core.pagination import PaginationResponse
 from app.modules.zone.model import Zone
 
@@ -27,7 +29,7 @@ class ZoneService:
         return pagination_response
 
 
-    def get_zone_by_id(self, zone_id: int):
+    def get_zone_by_id(self, zone_id: UUID):
         zone = self.repo.get_zone_by_id(zone_id)
 
         if zone is None:
@@ -40,21 +42,20 @@ class ZoneService:
 
     def update_zone(
         self,
-        zone_id: int,
+        zone_id: UUID,
         zone_update: ZoneUpdate
     )-> ZoneResponse:
-        with self.repo.db.begin():
-            zone = self.repo.get_zone_by_id(zone_id)
+        zone = self.repo.get_zone_by_id(zone_id)
 
-            if zone is None:
-                raise NotFoundException(
-                    f"There is no zone with this id: {zone_id}"
-                )
-            zone_response = self.repo.update_zone(zone, zone_update)    
-            return ZoneResponse.model_validate(zone_response)
+        if zone is None:
+            raise NotFoundException(
+                f"There is no zone with this id: {zone_id}"
+            )
+        zone_response = self.repo.update_zone(zone, zone_update)
+        return ZoneResponse.model_validate(zone_response)
 
 
-    def delete_zone(self, zone_id: int) -> None:
+    def delete_zone(self, zone_id: UUID) -> None:
             zone = self.repo.get_zone_by_id(zone_id)
 
             if zone is None:

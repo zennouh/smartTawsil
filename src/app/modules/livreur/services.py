@@ -1,8 +1,6 @@
 
 
 
-from app.modules.zone.schemas import ZoneUpdate
-
 from .repository import LivreurRepo
 from app.core import NotFoundException
 from .schemas import LivreurCreate, LivreurUpdate, LivreurResponse
@@ -26,7 +24,7 @@ class LivreurService:
         return livreur_responses
 
 
-    def get_livreur_by_id(self, livreur_id: int)-> LivreurResponse:
+    def get_livreur_by_id(self, livreur_id: UUID)-> LivreurResponse:
         livreur = self.repo.get_livreur_by_id(livreur_id)
 
         if livreur is None:
@@ -39,22 +37,23 @@ class LivreurService:
 
     def update_livreur(
         self,
-        livreur_id: int,
+        livreur_id: UUID,
         livreur_update: LivreurUpdate
     )-> LivreurResponse:
-        with self.repo.db.begin():
-            livreur = self.repo.get_livreur_by_id(livreur_id)
+        livreur = self.repo.get_livreur_by_id(livreur_id)
 
-            if livreur is None:
-                raise NotFoundException(
-                    f"There is no livreur with this id: {livreur_id}"
-                )
+        if livreur is None:
+            raise NotFoundException(
+                f"There is no livreur with this id: {livreur_id}"
+            )
 
-            return LivreurResponse.model_validate(self.repo.update_livreur(livreur, livreur_update))
+        return LivreurResponse.model_validate(
+            self.repo.update_livreur(livreur, livreur_update)
+        )
 
 
 
-    def delete_livreur(self, livreur_id: int) -> None:
+    def delete_livreur(self, livreur_id: UUID) -> None:
             livreur = self.repo.get_livreur_by_id(livreur_id)
 
             if livreur is None:
@@ -63,3 +62,4 @@ class LivreurService:
                 )
 
             self.repo.delete_livreur(livreur)
+from uuid import UUID

@@ -35,7 +35,7 @@ async def create(zone_data : ZoneCreate, ser:ZoneServiceDep):
 
 
 @zone_router.patch("/{zone_id}")
-async def update(zone_id:int, update_zone: ZoneUpdate, ser:ZoneServiceDep):
+async def update(zone_id:uuid.UUID, update_zone: ZoneUpdate, ser: ZoneServiceDep):
     zone = ser.update_zone(zone_id, update_zone)
     return {
         "message": "zone updated",
@@ -44,6 +44,6 @@ async def update(zone_id:int, update_zone: ZoneUpdate, ser:ZoneServiceDep):
 
 
 @zone_router.delete("/{zone_id}", status_code= status.HTTP_204_NO_CONTENT)
-async def delete(zone_id:int, ser:ZoneServiceDep):
+async def delete(zone_id:uuid.UUID, ser:ZoneServiceDep):
     ser.delete_zone(zone_id)
     return None

@@ -37,7 +37,7 @@ async def create(livreur_data : LivreurCreate, ser:LivreurServiceDep):
 
 
 @livreur_router.patch("/{livreur_id}")
-async def update(livreur_id:int, update_zone: LivreurUpdate, ser:LivreurServiceDep):
+async def update(livreur_id:uuid.UUID, update_zone: LivreurUpdate, ser:LivreurServiceDep):
     zone = ser.update_livreur(livreur_id, update_zone)
     return {
         "message": "livreur updated",
@@ -47,6 +47,6 @@ async def update(livreur_id:int, update_zone: LivreurUpdate, ser:LivreurServiceD
 
 
 @livreur_router.delete("/{livreur_id}", status_code= status.HTTP_204_NO_CONTENT)
-async def delete(livreur_id:int, ser:LivreurServiceDep):
+async def delete(livreur_id:uuid.UUID, ser:LivreurServiceDep):
     ser.delete_livreur(livreur_id)
     return None

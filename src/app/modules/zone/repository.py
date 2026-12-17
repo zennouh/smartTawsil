@@ -1,4 +1,6 @@
 
+from uuid import UUID
+
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
 
@@ -35,7 +37,7 @@ class ZoneRepo:
         return paginated_result
 
 
-    def get_zone_by_id(self, zone_id: int) -> Zone | None:
+    def get_zone_by_id(self, zone_id: UUID) -> Zone | None:
         return self.db.get(Zone, zone_id)
 
 
