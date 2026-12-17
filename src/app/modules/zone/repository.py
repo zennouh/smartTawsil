@@ -1,6 +1,6 @@
 
 from sqlalchemy import select
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, selectinload
 
 from .model import Zone
 from .schemas import ZoneCreate, ZoneUpdate
@@ -16,16 +16,21 @@ class ZoneRepo:
         zone = Zone(**zone_data.model_dump())
 
         self.db.add(zone)
-        self.db.flush()
+        self.db.commit()
         self.db.refresh(zone)
 
         return zone
 
 
     def get_all_zones(self) -> list[Zone]:
-        stmt = select(Zone)
+        stmt = select(Zone).options(
+            selectinload(Zone.livreurs),
+            selectinload(Zone.colis),
+        )
+        self.db.commit()
+        result = self.db.scalars(stmt).all()
 
-        return list(self.db.scalars(stmt).all())
+        return list(result)
 
 
     def get_zone_by_id(self, zone_id: int) -> Zone | None:
@@ -43,7 +48,7 @@ class ZoneRepo:
         for key, value in update_data.items():
             setattr(zone, key, value)
 
-        self.db.flush()
+        self.db.commit()
         self.db.refresh(zone)
 
         return zone
@@ -51,4 +56,4 @@ class ZoneRepo:
 
     def delete_zone(self, zone: Zone) -> None:
         self.db.delete(zone)
-        self.db.flush()
+        self.db.commit()

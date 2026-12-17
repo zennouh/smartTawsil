@@ -13,8 +13,11 @@ from app.modules.destinataire import Destinataire
 from app.modules.historiquelivraison import HistoriqueLivraison
 from app.modules.livreur import Livreur
 from app.modules.zone import zone_router
+from app.modules.livreur import livreur_router
 import logging
 
+# from app.modules.livreur.model import Livreur
+# from app.modules.livreur.routes import livreur_router
 
 logging_setup()
 
@@ -23,6 +26,7 @@ logger = logging.getLogger(__name__)
 app = FastAPI()
 
 app.include_router(zone_router)
+app.include_router(livreur_router)
 
 logger.info("Smart Tawsile application started")
 

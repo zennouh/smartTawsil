@@ -1,5 +1,5 @@
 from pydantic import BaseModel, ConfigDict, Field
-
+from app.modules.livreur.schemas import LivreurResponse
 
 class ZoneCreate(BaseModel):
     name: str = Field(min_length=5)
@@ -15,4 +15,6 @@ class ZoneUpdate(BaseModel):
 class ZoneResponse(BaseModel):
     name: str | None = None
     code_postal: int | None = None    
+    livreurs: list[LivreurResponse]
     model_config = ConfigDict(from_attributes=True)        
+   
