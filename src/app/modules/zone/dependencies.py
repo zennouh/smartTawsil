@@ -1,13 +1,12 @@
 from typing import Annotated
 from fastapi import Depends
-from sqlalchemy.orm import Session
 
-from app.core.database import get_db
+from app.core.database import DbSession
 from .repository import ZoneRepo
 from .services import ZoneService
 
 
-DbSession = Annotated[Session, Depends(get_db)]
+
 
 def get_zone_repository(
     db: DbSession

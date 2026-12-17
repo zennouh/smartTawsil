@@ -1,5 +1,6 @@
-from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker, DeclarativeBase
+from fastapi.params import Depends, Annotated
+from sqlalchemy import create_engine    
+from sqlalchemy.orm import sessionmaker, DeclarativeBase, Session
 
 from .config import settings
 
@@ -22,3 +23,6 @@ def get_db():
     
     finally:
         db.close()    
+        
+        
+DbSession = Annotated[Session, Depends(get_db)]        

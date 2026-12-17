@@ -1040,3 +1040,843 @@ sqlalchemy.exc.InvalidRequestError: When initializing mapper Mapper[Zone(zones)]
 FROM zones
 2026-12-16 22:10:52,107 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00079s] {}
 2026-12-16 22:10:52,116 | INFO     | sqlalchemy.engine.Engine | ROLLBACK
+2026-12-17 11:33:01,649 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:33:10,370 | INFO     | sqlalchemy.engine.Engine | select pg_catalog.version()
+2026-12-17 11:33:10,371 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-17 11:33:10,374 | INFO     | sqlalchemy.engine.Engine | select current_schema()
+2026-12-17 11:33:10,375 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-17 11:33:10,377 | INFO     | sqlalchemy.engine.Engine | show standard_conforming_strings
+2026-12-17 11:33:10,378 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-17 11:33:10,388 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-12-17 11:33:10,412 | INFO     | sqlalchemy.engine.Engine | SELECT zones.id, zones.name, zones.code_postal 
+FROM zones
+2026-12-17 11:33:10,413 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00083s] {}
+2026-12-17 11:33:10,418 | INFO     | sqlalchemy.engine.Engine | ROLLBACK
+2026-12-17 11:33:40,423 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:33:46,761 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:33:52,471 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:36:41,074 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:36:57,787 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:36:59,705 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:37:06,575 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:37:08,506 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:37:19,202 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:37:20,988 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:37:27,292 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:37:30,316 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:37:35,149 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:37:38,446 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:37:42,486 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:37:45,827 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:37:50,316 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:37:55,374 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:37:57,382 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:38:05,908 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:38:08,789 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:38:11,467 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:39:09,490 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:39:12,205 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:39:15,096 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:39:17,116 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:39:23,826 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:39:27,959 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:39:29,965 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:39:37,600 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:39:39,482 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:39:47,066 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:39:49,465 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:39:52,760 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:39:55,014 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:39:59,220 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:40:01,423 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:40:04,681 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:40:06,933 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:40:09,352 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:40:11,654 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:40:14,190 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:40:17,152 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:40:19,244 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:40:22,321 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:40:24,329 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:40:33,713 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:40:36,080 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:40:37,974 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:41:22,767 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:41:24,693 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:41:26,553 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:41:33,709 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:41:35,685 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:41:37,604 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:41:48,090 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:41:50,358 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:41:53,622 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:42:01,404 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:42:05,107 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:42:09,514 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:42:11,593 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:42:25,389 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:42:31,058 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:42:35,829 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:42:38,341 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:42:40,300 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:42:45,227 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:42:49,909 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:42:51,951 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:42:58,619 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:43:00,619 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:43:03,458 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:43:05,853 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:43:13,446 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:43:19,928 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:43:22,687 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:43:26,852 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:43:28,588 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:43:35,065 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:43:37,679 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:43:44,140 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:43:46,452 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:43:48,434 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:43:50,904 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:43:53,027 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:44:01,296 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:44:05,325 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:44:15,668 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:44:17,505 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:44:19,544 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:44:21,615 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:44:24,269 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:44:27,330 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:44:29,080 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:44:33,820 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:44:35,754 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:44:37,991 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:55:50,805 | INFO     | sqlalchemy.engine.Engine | select pg_catalog.version()
+2026-12-17 11:55:50,806 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-17 11:55:50,809 | INFO     | sqlalchemy.engine.Engine | select current_schema()
+2026-12-17 11:55:50,810 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-17 11:55:50,813 | INFO     | sqlalchemy.engine.Engine | show standard_conforming_strings
+2026-12-17 11:55:50,813 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-17 11:55:50,827 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-12-17 11:55:50,873 | INFO     | sqlalchemy.engine.Engine | SELECT zones.id, zones.name, zones.code_postal 
+FROM zones
+2026-12-17 11:55:50,873 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00095s] {}
+2026-12-17 11:55:50,880 | INFO     | sqlalchemy.engine.Engine | ROLLBACK
+2026-12-17 11:56:42,541 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-12-17 11:56:42,544 | INFO     | sqlalchemy.engine.Engine | INSERT INTO zones (id, name, code_postal) VALUES (%(id)s::UUID, %(name)s::VARCHAR, %(code_postal)s::INTEGER)
+2026-12-17 11:56:42,545 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00108s] {'id': UUID('acb5ec11-acdd-4585-bf82-5646cd4c7c5f'), 'name': 'zone1', 'code_postal': 23456}
+2026-12-17 11:56:42,551 | INFO     | sqlalchemy.engine.Engine | SELECT zones.id, zones.name, zones.code_postal 
+FROM zones 
+WHERE zones.id = %(pk_1)s::UUID
+2026-12-17 11:56:42,551 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00039s] {'pk_1': UUID('acb5ec11-acdd-4585-bf82-5646cd4c7c5f')}
+2026-12-17 11:56:42,557 | INFO     | sqlalchemy.engine.Engine | ROLLBACK
+2026-12-17 11:56:48,074 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-12-17 11:56:48,074 | INFO     | sqlalchemy.engine.Engine | SELECT zones.id, zones.name, zones.code_postal 
+FROM zones
+2026-12-17 11:56:48,074 | INFO     | sqlalchemy.engine.Engine | [cached since 57.2s ago] {}
+2026-12-17 11:56:48,077 | INFO     | sqlalchemy.engine.Engine | ROLLBACK
+2026-12-17 11:56:50,722 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-12-17 11:56:50,723 | INFO     | sqlalchemy.engine.Engine | SELECT zones.id, zones.name, zones.code_postal 
+FROM zones
+2026-12-17 11:56:50,724 | INFO     | sqlalchemy.engine.Engine | [cached since 59.85s ago] {}
+2026-12-17 11:56:50,726 | INFO     | sqlalchemy.engine.Engine | ROLLBACK
+2026-12-17 11:58:33,747 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-12-17 11:58:33,747 | INFO     | sqlalchemy.engine.Engine | SELECT zones.id, zones.name, zones.code_postal 
+FROM zones
+2026-12-17 11:58:33,748 | INFO     | sqlalchemy.engine.Engine | [cached since 162.9s ago] {}
+2026-12-17 11:58:33,750 | INFO     | sqlalchemy.engine.Engine | ROLLBACK
+2026-12-17 11:59:03,862 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:59:12,936 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:59:16,232 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:59:19,015 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:59:22,827 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 11:59:48,913 | INFO     | sqlalchemy.engine.Engine | select pg_catalog.version()
+2026-12-17 11:59:48,913 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-17 11:59:48,915 | INFO     | sqlalchemy.engine.Engine | select current_schema()
+2026-12-17 11:59:48,916 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-17 11:59:48,917 | INFO     | sqlalchemy.engine.Engine | show standard_conforming_strings
+2026-12-17 11:59:48,918 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-17 11:59:48,924 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-12-17 11:59:48,944 | INFO     | sqlalchemy.engine.Engine | SELECT zones.id, zones.name, zones.code_postal 
+FROM zones
+2026-12-17 11:59:48,944 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00060s] {}
+2026-12-17 11:59:48,950 | INFO     | sqlalchemy.engine.Engine | ROLLBACK
+2026-12-17 12:00:11,992 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-12-17 12:00:11,994 | INFO     | sqlalchemy.engine.Engine | SELECT zones.id, zones.name, zones.code_postal 
+FROM zones
+2026-12-17 12:00:11,994 | INFO     | sqlalchemy.engine.Engine | [cached since 23.05s ago] {}
+2026-12-17 12:00:11,997 | INFO     | sqlalchemy.engine.Engine | ROLLBACK
+2026-12-17 12:00:29,935 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 12:00:35,284 | INFO     | sqlalchemy.engine.Engine | select pg_catalog.version()
+2026-12-17 12:00:35,284 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-17 12:00:35,287 | INFO     | sqlalchemy.engine.Engine | select current_schema()
+2026-12-17 12:00:35,288 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-17 12:00:35,289 | INFO     | sqlalchemy.engine.Engine | show standard_conforming_strings
+2026-12-17 12:00:35,290 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-17 12:00:35,298 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-12-17 12:00:35,338 | INFO     | sqlalchemy.engine.Engine | SELECT zones.id, zones.name, zones.code_postal 
+FROM zones
+2026-12-17 12:00:35,339 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00110s] {}
+2026-12-17 12:00:35,344 | INFO     | sqlalchemy.engine.Engine | ROLLBACK
+2026-12-17 12:02:01,691 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 12:02:03,667 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 12:02:05,760 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 12:02:16,966 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 12:02:19,658 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 12:02:20,852 | INFO     | sqlalchemy.engine.Engine | select pg_catalog.version()
+2026-12-17 12:02:20,853 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-17 12:02:20,855 | INFO     | sqlalchemy.engine.Engine | select current_schema()
+2026-12-17 12:02:20,855 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-17 12:02:20,857 | INFO     | sqlalchemy.engine.Engine | show standard_conforming_strings
+2026-12-17 12:02:20,858 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-17 12:02:20,864 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-12-17 12:02:20,901 | INFO     | sqlalchemy.engine.Engine | SELECT zones.id, zones.name, zones.code_postal 
+FROM zones 
+WHERE zones.id = %(pk_1)s::UUID
+2026-12-17 12:02:20,902 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00081s] {'pk_1': UUID('acb5ec11-acdd-4585-bf82-5646cd4c7c5f')}
+2026-12-17 12:02:20,908 | INFO     | sqlalchemy.engine.Engine | ROLLBACK
+2026-12-17 12:02:20,909 | ERROR    | app.core.exception_handlers | Unhandled exception occurred
+Traceback (most recent call last):
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 165, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 769, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 388, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\src\app\modules\zone\routes.py", line 20, in get_zone
+    zone = ser.get_zone_by_id(zone_id)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\src\app\modules\zone\services.py", line 24, in get_zone_by_id
+    raise NotFoundException(
+        f"There is no zone with this id: {zone_id}"
+    )
+app.core.exceptions.NotFoundException: There is no zone with this id: acb5ec11-acdd-4585-bf82-5646cd4c7c5f
+2026-12-17 12:03:07,852 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 12:03:09,806 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 12:03:21,347 | INFO     | sqlalchemy.engine.Engine | select pg_catalog.version()
+2026-12-17 12:03:21,348 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-17 12:03:21,353 | INFO     | sqlalchemy.engine.Engine | select current_schema()
+2026-12-17 12:03:21,353 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-17 12:03:21,356 | INFO     | sqlalchemy.engine.Engine | show standard_conforming_strings
+2026-12-17 12:03:21,356 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-17 12:03:21,366 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-12-17 12:03:21,369 | INFO     | sqlalchemy.engine.Engine | INSERT INTO zones (id, name, code_postal) VALUES (%(id)s::UUID, %(name)s::VARCHAR, %(code_postal)s::INTEGER)
+2026-12-17 12:03:21,370 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00112s] {'id': UUID('8269fdea-a9c0-4fc8-bfcf-c647ede9d33e'), 'name': 'zone2', 'code_postal': 2341}
+2026-12-17 12:03:21,375 | INFO     | sqlalchemy.engine.Engine | COMMIT
+2026-12-17 12:03:21,382 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-12-17 12:03:21,388 | INFO     | sqlalchemy.engine.Engine | SELECT zones.id, zones.name, zones.code_postal 
+FROM zones 
+WHERE zones.id = %(pk_1)s::UUID
+2026-12-17 12:03:21,389 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00072s] {'pk_1': UUID('8269fdea-a9c0-4fc8-bfcf-c647ede9d33e')}
+2026-12-17 12:03:21,399 | INFO     | sqlalchemy.engine.Engine | ROLLBACK
+2026-12-17 12:03:25,081 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-12-17 12:03:25,082 | INFO     | sqlalchemy.engine.Engine | SELECT zones.id, zones.name, zones.code_postal 
+FROM zones
+2026-12-17 12:03:25,083 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00049s] {}
+2026-12-17 12:03:25,085 | INFO     | sqlalchemy.engine.Engine | ROLLBACK
+2026-12-17 12:03:50,919 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 12:03:57,543 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 12:03:59,781 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 12:04:05,414 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 12:11:17,109 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 12:15:18,822 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 12:16:55,278 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 12:17:28,661 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 12:17:30,748 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 12:17:32,990 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 12:17:36,038 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 12:17:50,470 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 12:18:08,282 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 12:18:13,185 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 12:18:15,606 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 12:18:38,033 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 12:18:40,571 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 12:18:44,390 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 12:18:46,825 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 12:18:50,383 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 13:04:03,987 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 13:04:06,440 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 13:04:23,311 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 13:04:28,169 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:12:59,892 | INFO     | sqlalchemy.engine.Engine | select pg_catalog.version()
+2026-12-17 14:12:59,892 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-17 14:12:59,898 | INFO     | sqlalchemy.engine.Engine | select current_schema()
+2026-12-17 14:12:59,899 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-17 14:12:59,903 | INFO     | sqlalchemy.engine.Engine | show standard_conforming_strings
+2026-12-17 14:12:59,904 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-17 14:12:59,916 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-12-17 14:12:59,924 | INFO     | sqlalchemy.engine.Engine | SELECT zones.id, zones.name, zones.code_postal 
+FROM zones
+2026-12-17 14:12:59,925 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00130s] {}
+2026-12-17 14:12:59,944 | INFO     | sqlalchemy.engine.Engine | SELECT colis.id_zone, colis.id, colis.numero_suivi, colis.description, colis.poids, colis.statut, colis.priorite, colis.ville_destination, colis.date_creation, colis.chemin_preuve_livraison, colis.id_client_expediteur, colis.id_destinataire, colis.id_livreur 
+FROM colis 
+WHERE colis.id_zone IN (%(primary_keys_1)s::UUID)
+2026-12-17 14:12:59,946 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00231s] {'primary_keys_1': UUID('8269fdea-a9c0-4fc8-bfcf-c647ede9d33e')}
+2026-12-17 14:12:59,977 | INFO     | sqlalchemy.engine.Engine | SELECT livreurs.zone_id, livreurs.id, livreurs.name, livreurs.last_name, livreurs.telephone, livreurs.vehicule 
+FROM livreurs 
+WHERE livreurs.zone_id IN (%(primary_keys_1)s::UUID)
+2026-12-17 14:12:59,980 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00565s] {'primary_keys_1': UUID('8269fdea-a9c0-4fc8-bfcf-c647ede9d33e')}
+2026-12-17 14:12:59,993 | INFO     | sqlalchemy.engine.Engine | ROLLBACK
+2026-12-17 14:14:23,299 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:14:29,799 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:14:32,035 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:14:39,168 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:14:46,763 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:14:50,297 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:14:57,584 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:15:02,278 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:15:04,543 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:15:06,994 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:15:09,375 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:15:11,813 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:15:14,362 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:15:16,697 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:15:23,809 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:15:26,438 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:15:32,838 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:15:40,250 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:15:43,416 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:15:45,870 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:15:51,136 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:15:54,067 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:15:56,647 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:15:59,046 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:16:02,930 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:16:15,064 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:16:18,449 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:16:23,388 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:16:33,284 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:16:35,451 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:16:38,294 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:16:40,752 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:16:43,094 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:16:46,838 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:16:49,609 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:16:52,056 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:17:02,568 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:17:05,219 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:17:07,952 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:17:10,271 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:17:12,458 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:17:17,065 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:17:20,361 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:17:22,442 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:17:29,883 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:17:37,499 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:17:54,934 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:17:57,794 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:18:01,414 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:18:04,218 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:18:06,721 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:18:15,090 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:18:18,175 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:18:36,510 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:18:52,948 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:18:56,222 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:19:08,659 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:19:11,206 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:19:14,524 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:19:17,049 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:19:19,386 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:19:25,285 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:19:47,915 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:19:49,990 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:19:55,246 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:20:01,715 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:20:05,245 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:20:11,452 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:28:21,719 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:28:28,443 | ERROR    | app.core.exception_handlers | Unhandled exception occurred
+Traceback (most recent call last):
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 164, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 2965, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 1922, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 3051, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 1951, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 1379, in handle
+    await effective_context.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 179, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 165, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 769, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 388, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\src\app\modules\livreur\routes.py", line 13, in get_all
+    livreurs = ser.get_all_livreurs()
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\src\app\modules\livreur\services.py", line 21, in get_all_livreurs
+    return self.repo.get_all_livreurs()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\src\app\modules\livreur\repository.py", line 25, in get_all_livreurs
+    selectinload(Livreur.zones),
+                 ^^^^^^^^^^^^^
+AttributeError: type object 'Livreur' has no attribute 'zones'. Did you mean: 'zone'?
+2026-12-17 14:28:31,483 | ERROR    | app.core.exception_handlers | Unhandled exception occurred
+Traceback (most recent call last):
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 164, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 2965, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 1922, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 3051, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 1951, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 1379, in handle
+    await effective_context.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 179, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 165, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 769, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 388, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\src\app\modules\livreur\routes.py", line 13, in get_all
+    livreurs = ser.get_all_livreurs()
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\src\app\modules\livreur\services.py", line 21, in get_all_livreurs
+    return self.repo.get_all_livreurs()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\src\app\modules\livreur\repository.py", line 25, in get_all_livreurs
+    selectinload(Livreur.zones),
+                 ^^^^^^^^^^^^^
+AttributeError: type object 'Livreur' has no attribute 'zones'. Did you mean: 'zone'?
+2026-12-17 14:28:54,629 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:28:58,339 | INFO     | sqlalchemy.engine.Engine | select pg_catalog.version()
+2026-12-17 14:28:58,340 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-17 14:28:58,345 | INFO     | sqlalchemy.engine.Engine | select current_schema()
+2026-12-17 14:28:58,346 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-17 14:28:58,351 | INFO     | sqlalchemy.engine.Engine | show standard_conforming_strings
+2026-12-17 14:28:58,352 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-17 14:28:58,367 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-12-17 14:28:58,375 | INFO     | sqlalchemy.engine.Engine | SELECT livreurs.id, livreurs.name, livreurs.last_name, livreurs.telephone, livreurs.vehicule, livreurs.zone_id 
+FROM livreurs
+2026-12-17 14:28:58,377 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00201s] {}
+2026-12-17 14:28:58,386 | INFO     | sqlalchemy.engine.Engine | ROLLBACK
+2026-12-17 14:36:18,702 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:37:14,278 | INFO     | sqlalchemy.engine.Engine | select pg_catalog.version()
+2026-12-17 14:37:14,279 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-17 14:37:14,284 | INFO     | sqlalchemy.engine.Engine | select current_schema()
+2026-12-17 14:37:14,285 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-17 14:37:14,289 | INFO     | sqlalchemy.engine.Engine | show standard_conforming_strings
+2026-12-17 14:37:14,291 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-17 14:37:14,300 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-12-17 14:37:14,306 | INFO     | sqlalchemy.engine.Engine | INSERT INTO livreurs (id, name, last_name, telephone, vehicule, zone_id) VALUES (%(id)s::UUID, %(name)s::VARCHAR, %(last_name)s::VARCHAR, %(telephone)s::VARCHAR, %(vehicule)s::VARCHAR, %(zone_id)s::UUID)
+2026-12-17 14:37:14,307 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00241s] {'id': UUID('478d0f0c-ea67-4794-ab53-a19b76c2fcde'), 'name': 'oussama', 'last_name': 'yamani', 'telephone': '0612342517', 'vehicule': 'centTrois', 'zone_id': UUID('8269fdea-a9c0-4fc8-bfcf-c647ede9d33e')}
+2026-12-17 14:37:14,319 | INFO     | sqlalchemy.engine.Engine | COMMIT
+2026-12-17 14:37:14,325 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-12-17 14:37:14,330 | INFO     | sqlalchemy.engine.Engine | SELECT livreurs.id, livreurs.name, livreurs.last_name, livreurs.telephone, livreurs.vehicule, livreurs.zone_id 
+FROM livreurs 
+WHERE livreurs.id = %(pk_1)s::UUID
+2026-12-17 14:37:14,332 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00134s] {'pk_1': UUID('478d0f0c-ea67-4794-ab53-a19b76c2fcde')}
+2026-12-17 14:37:14,341 | INFO     | sqlalchemy.engine.Engine | ROLLBACK
+2026-12-17 14:37:27,647 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-12-17 14:37:27,655 | INFO     | sqlalchemy.engine.Engine | SELECT livreurs.id, livreurs.name, livreurs.last_name, livreurs.telephone, livreurs.vehicule, livreurs.zone_id 
+FROM livreurs
+2026-12-17 14:37:27,656 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00153s] {}
+2026-12-17 14:37:27,665 | INFO     | sqlalchemy.engine.Engine | SELECT zones.id, zones.name, zones.code_postal 
+FROM zones 
+WHERE zones.id IN (%(primary_keys_1)s::UUID)
+2026-12-17 14:37:27,665 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00132s] {'primary_keys_1': UUID('8269fdea-a9c0-4fc8-bfcf-c647ede9d33e')}
+2026-12-17 14:37:27,674 | INFO     | sqlalchemy.engine.Engine | ROLLBACK
+2026-12-17 14:41:13,023 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:41:48,737 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:41:50,821 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:43:31,804 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:43:35,785 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:43:38,512 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:43:40,721 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:43:44,421 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:43:48,777 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:43:51,927 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:44:02,670 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:44:05,214 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:44:08,885 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:44:14,729 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:44:20,748 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:44:25,482 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:44:28,058 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:48:59,667 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:49:02,698 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:49:05,174 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:49:07,768 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:49:11,943 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:49:14,904 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 14:49:16,902 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 15:55:26,540 | INFO     | sqlalchemy.engine.Engine | select pg_catalog.version()
+2026-12-17 15:55:26,542 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-17 15:55:26,551 | INFO     | sqlalchemy.engine.Engine | select current_schema()
+2026-12-17 15:55:26,552 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-17 15:55:26,557 | INFO     | sqlalchemy.engine.Engine | show standard_conforming_strings
+2026-12-17 15:55:26,558 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-17 15:55:26,575 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-12-17 15:55:26,588 | INFO     | sqlalchemy.engine.Engine | SELECT livreurs.id, livreurs.name, livreurs.last_name, livreurs.telephone, livreurs.vehicule, livreurs.zone_id 
+FROM livreurs
+2026-12-17 15:55:26,589 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00130s] {}
+2026-12-17 15:55:26,608 | INFO     | sqlalchemy.engine.Engine | SELECT zones.id, zones.name, zones.code_postal 
+FROM zones 
+WHERE zones.id IN (%(primary_keys_1)s::UUID)
+2026-12-17 15:55:26,609 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00183s] {'primary_keys_1': UUID('8269fdea-a9c0-4fc8-bfcf-c647ede9d33e')}
+2026-12-17 15:55:26,625 | INFO     | sqlalchemy.engine.Engine | ROLLBACK
+2026-12-17 15:55:33,559 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-12-17 15:55:33,564 | INFO     | sqlalchemy.engine.Engine | SELECT zones.id, zones.name, zones.code_postal 
+FROM zones
+2026-12-17 15:55:33,565 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00142s] {}
+2026-12-17 15:55:33,576 | INFO     | sqlalchemy.engine.Engine | SELECT colis.id_zone, colis.id, colis.numero_suivi, colis.description, colis.poids, colis.statut, colis.priorite, colis.ville_destination, colis.date_creation, colis.chemin_preuve_livraison, colis.id_client_expediteur, colis.id_destinataire, colis.id_livreur 
+FROM colis 
+WHERE colis.id_zone IN (%(primary_keys_1)s::UUID)
+2026-12-17 15:55:33,577 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00172s] {'primary_keys_1': UUID('8269fdea-a9c0-4fc8-bfcf-c647ede9d33e')}
+2026-12-17 15:55:33,588 | INFO     | sqlalchemy.engine.Engine | SELECT livreurs.zone_id, livreurs.id, livreurs.name, livreurs.last_name, livreurs.telephone, livreurs.vehicule 
+FROM livreurs 
+WHERE livreurs.zone_id IN (%(primary_keys_1)s::UUID)
+2026-12-17 15:55:33,589 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00153s] {'primary_keys_1': UUID('8269fdea-a9c0-4fc8-bfcf-c647ede9d33e')}
+2026-12-17 15:55:33,603 | INFO     | sqlalchemy.engine.Engine | ROLLBACK
+2026-12-17 15:56:07,706 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 15:56:12,457 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 15:56:45,690 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 15:57:14,134 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 15:57:16,843 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 15:57:52,431 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 15:57:57,436 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 15:57:57,754 | INFO     | sqlalchemy.engine.Engine | select pg_catalog.version()
+2026-12-17 15:57:57,756 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-17 15:57:57,760 | INFO     | sqlalchemy.engine.Engine | select current_schema()
+2026-12-17 15:57:57,760 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-17 15:57:57,762 | INFO     | sqlalchemy.engine.Engine | show standard_conforming_strings
+2026-12-17 15:57:57,763 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-17 15:57:57,773 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-12-17 15:57:57,776 | INFO     | sqlalchemy.engine.Engine | SELECT zones.id, zones.name, zones.code_postal 
+FROM zones
+2026-12-17 15:57:57,778 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00141s] {}
+2026-12-17 15:57:57,795 | INFO     | sqlalchemy.engine.Engine | SELECT colis.id_zone, colis.id, colis.numero_suivi, colis.description, colis.poids, colis.statut, colis.priorite, colis.ville_destination, colis.date_creation, colis.chemin_preuve_livraison, colis.id_client_expediteur, colis.id_destinataire, colis.id_livreur 
+FROM colis 
+WHERE colis.id_zone IN (%(primary_keys_1)s::UUID)
+2026-12-17 15:57:57,796 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00185s] {'primary_keys_1': UUID('8269fdea-a9c0-4fc8-bfcf-c647ede9d33e')}
+2026-12-17 15:57:57,810 | INFO     | sqlalchemy.engine.Engine | SELECT livreurs.zone_id, livreurs.id, livreurs.name, livreurs.last_name, livreurs.telephone, livreurs.vehicule 
+FROM livreurs 
+WHERE livreurs.zone_id IN (%(primary_keys_1)s::UUID)
+2026-12-17 15:57:57,812 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00193s] {'primary_keys_1': UUID('8269fdea-a9c0-4fc8-bfcf-c647ede9d33e')}
+2026-12-17 15:57:57,826 | INFO     | sqlalchemy.engine.Engine | ROLLBACK
+2026-12-17 15:59:20,378 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 15:59:53,028 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 15:59:53,347 | INFO     | sqlalchemy.engine.Engine | select pg_catalog.version()
+2026-12-17 15:59:53,348 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-17 15:59:53,351 | INFO     | sqlalchemy.engine.Engine | select current_schema()
+2026-12-17 15:59:53,351 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-17 15:59:53,353 | INFO     | sqlalchemy.engine.Engine | show standard_conforming_strings
+2026-12-17 15:59:53,353 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-17 15:59:53,361 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-12-17 15:59:53,364 | INFO     | sqlalchemy.engine.Engine | SELECT zones.id, zones.name, zones.code_postal 
+FROM zones
+2026-12-17 15:59:53,365 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00139s] {}
+2026-12-17 15:59:53,377 | INFO     | sqlalchemy.engine.Engine | SELECT colis.id_zone, colis.id, colis.numero_suivi, colis.description, colis.poids, colis.statut, colis.priorite, colis.ville_destination, colis.date_creation, colis.chemin_preuve_livraison, colis.id_client_expediteur, colis.id_destinataire, colis.id_livreur 
+FROM colis 
+WHERE colis.id_zone IN (%(primary_keys_1)s::UUID)
+2026-12-17 15:59:53,378 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00174s] {'primary_keys_1': UUID('8269fdea-a9c0-4fc8-bfcf-c647ede9d33e')}
+2026-12-17 15:59:53,387 | INFO     | sqlalchemy.engine.Engine | SELECT livreurs.zone_id, livreurs.id, livreurs.name, livreurs.last_name, livreurs.telephone, livreurs.vehicule 
+FROM livreurs 
+WHERE livreurs.zone_id IN (%(primary_keys_1)s::UUID)
+2026-12-17 15:59:53,387 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00097s] {'primary_keys_1': UUID('8269fdea-a9c0-4fc8-bfcf-c647ede9d33e')}
+2026-12-17 15:59:53,396 | INFO     | sqlalchemy.engine.Engine | ROLLBACK
+2026-12-17 15:59:53,398 | ERROR    | app.core.exception_handlers | Unhandled exception occurred
+Traceback (most recent call last):
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 164, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 2965, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 1922, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 3051, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 1951, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 1379, in handle
+    await effective_context.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 179, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 165, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 769, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 388, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\src\app\modules\zone\routes.py", line 11, in get_all
+    zones = ser.get_all_zones()
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\src\app\modules\zone\services.py", line 22, in get_all_zones
+    zones_response.append( ZoneResponse.model_validate(zone))
+                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\pydantic\main.py", line 792, in model_validate
+    return cls.__pydantic_validator__.validate_python(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        obj,
+        ^^^^
+    ...<5 lines>...
+        by_name=by_name,
+        ^^^^^^^^^^^^^^^^
+    )
+    ^
+pydantic_core._pydantic_core.ValidationError: 1 validation error for ZoneResponse
+livreurrrs
+  Field required [type=missing, input_value=<app.modules.zone.model.Z...t at 0x000001B9D2D50AD0>, input_type=Zone]
+    For further information visit https://errors.pydantic.dev/2.14/v/missing
+2026-12-17 16:00:02,404 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 16:00:02,574 | INFO     | sqlalchemy.engine.Engine | select pg_catalog.version()
+2026-12-17 16:00:02,575 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-17 16:00:02,577 | INFO     | sqlalchemy.engine.Engine | select current_schema()
+2026-12-17 16:00:02,577 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-17 16:00:02,578 | INFO     | sqlalchemy.engine.Engine | show standard_conforming_strings
+2026-12-17 16:00:02,578 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-17 16:00:02,585 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-12-17 16:00:02,587 | INFO     | sqlalchemy.engine.Engine | SELECT zones.id, zones.name, zones.code_postal 
+FROM zones
+2026-12-17 16:00:02,588 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00048s] {}
+2026-12-17 16:00:02,595 | INFO     | sqlalchemy.engine.Engine | SELECT colis.id_zone, colis.id, colis.numero_suivi, colis.description, colis.poids, colis.statut, colis.priorite, colis.ville_destination, colis.date_creation, colis.chemin_preuve_livraison, colis.id_client_expediteur, colis.id_destinataire, colis.id_livreur 
+FROM colis 
+WHERE colis.id_zone IN (%(primary_keys_1)s::UUID)
+2026-12-17 16:00:02,595 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00054s] {'primary_keys_1': UUID('8269fdea-a9c0-4fc8-bfcf-c647ede9d33e')}
+2026-12-17 16:00:02,602 | INFO     | sqlalchemy.engine.Engine | SELECT livreurs.zone_id, livreurs.id, livreurs.name, livreurs.last_name, livreurs.telephone, livreurs.vehicule 
+FROM livreurs 
+WHERE livreurs.zone_id IN (%(primary_keys_1)s::UUID)
+2026-12-17 16:00:02,602 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00063s] {'primary_keys_1': UUID('8269fdea-a9c0-4fc8-bfcf-c647ede9d33e')}
+2026-12-17 16:00:02,607 | INFO     | sqlalchemy.engine.Engine | ROLLBACK
+2026-12-17 16:00:16,383 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 16:00:28,998 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 16:00:31,331 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 16:08:24,855 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 16:10:24,793 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 16:12:30,393 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 16:12:32,512 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 16:12:37,956 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 16:13:17,104 | INFO     | sqlalchemy.engine.Engine | select pg_catalog.version()
+2026-12-17 16:13:17,105 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-17 16:13:17,111 | INFO     | sqlalchemy.engine.Engine | select current_schema()
+2026-12-17 16:13:17,112 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-17 16:13:17,115 | INFO     | sqlalchemy.engine.Engine | show standard_conforming_strings
+2026-12-17 16:13:17,116 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-17 16:13:17,128 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-12-17 16:13:17,135 | INFO     | sqlalchemy.engine.Engine | SELECT zones.id, zones.name, zones.code_postal 
+FROM zones
+2026-12-17 16:13:17,137 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00216s] {}
+2026-12-17 16:13:17,153 | INFO     | sqlalchemy.engine.Engine | SELECT colis.id_zone, colis.id, colis.numero_suivi, colis.description, colis.poids, colis.statut, colis.priorite, colis.ville_destination, colis.date_creation, colis.chemin_preuve_livraison, colis.id_client_expediteur, colis.id_destinataire, colis.id_livreur 
+FROM colis 
+WHERE colis.id_zone IN (%(primary_keys_1)s::UUID)
+2026-12-17 16:13:17,154 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00183s] {'primary_keys_1': UUID('8269fdea-a9c0-4fc8-bfcf-c647ede9d33e')}
+2026-12-17 16:13:17,168 | INFO     | sqlalchemy.engine.Engine | SELECT livreurs.zone_id, livreurs.id, livreurs.name, livreurs.last_name, livreurs.telephone, livreurs.vehicule 
+FROM livreurs 
+WHERE livreurs.zone_id IN (%(primary_keys_1)s::UUID)
+2026-12-17 16:13:17,169 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00198s] {'primary_keys_1': UUID('8269fdea-a9c0-4fc8-bfcf-c647ede9d33e')}
+2026-12-17 16:13:17,180 | INFO     | sqlalchemy.engine.Engine | ROLLBACK
+2026-12-17 16:13:27,680 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-12-17 16:13:27,687 | INFO     | sqlalchemy.engine.Engine | SELECT livreurs.id, livreurs.name, livreurs.last_name, livreurs.telephone, livreurs.vehicule, livreurs.zone_id 
+FROM livreurs
+2026-12-17 16:13:27,688 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00144s] {}
+2026-12-17 16:13:27,697 | INFO     | sqlalchemy.engine.Engine | SELECT zones.id, zones.name, zones.code_postal 
+FROM zones 
+WHERE zones.id IN (%(primary_keys_1)s::UUID)
+2026-12-17 16:13:27,698 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00213s] {'primary_keys_1': UUID('8269fdea-a9c0-4fc8-bfcf-c647ede9d33e')}
+2026-12-17 16:13:27,703 | INFO     | sqlalchemy.engine.Engine | ROLLBACK
+2026-12-17 16:13:32,204 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-12-17 16:13:32,206 | INFO     | sqlalchemy.engine.Engine | SELECT zones.id, zones.name, zones.code_postal 
+FROM zones
+2026-12-17 16:13:32,207 | INFO     | sqlalchemy.engine.Engine | [cached since 15.07s ago] {}
+2026-12-17 16:13:32,213 | INFO     | sqlalchemy.engine.Engine | SELECT colis.id_zone, colis.id, colis.numero_suivi, colis.description, colis.poids, colis.statut, colis.priorite, colis.ville_destination, colis.date_creation, colis.chemin_preuve_livraison, colis.id_client_expediteur, colis.id_destinataire, colis.id_livreur 
+FROM colis 
+WHERE colis.id_zone IN (%(primary_keys_1)s::UUID)
+2026-12-17 16:13:32,214 | INFO     | sqlalchemy.engine.Engine | [cached since 15.06s ago] {'primary_keys_1': UUID('8269fdea-a9c0-4fc8-bfcf-c647ede9d33e')}
+2026-12-17 16:13:32,219 | INFO     | sqlalchemy.engine.Engine | SELECT livreurs.zone_id, livreurs.id, livreurs.name, livreurs.last_name, livreurs.telephone, livreurs.vehicule 
+FROM livreurs 
+WHERE livreurs.zone_id IN (%(primary_keys_1)s::UUID)
+2026-12-17 16:13:32,220 | INFO     | sqlalchemy.engine.Engine | [cached since 15.05s ago] {'primary_keys_1': UUID('8269fdea-a9c0-4fc8-bfcf-c647ede9d33e')}
+2026-12-17 16:13:32,226 | INFO     | sqlalchemy.engine.Engine | ROLLBACK
+2026-12-17 16:14:23,865 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 16:16:02,655 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 16:16:06,772 | INFO     | sqlalchemy.engine.Engine | select pg_catalog.version()
+2026-12-17 16:16:06,773 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-17 16:16:06,779 | INFO     | sqlalchemy.engine.Engine | select current_schema()
+2026-12-17 16:16:06,780 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-17 16:16:06,786 | INFO     | sqlalchemy.engine.Engine | show standard_conforming_strings
+2026-12-17 16:16:06,787 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-17 16:16:06,800 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-12-17 16:16:06,811 | INFO     | sqlalchemy.engine.Engine | SELECT livreurs.id, livreurs.name, livreurs.last_name, livreurs.telephone, livreurs.vehicule, livreurs.zone_id 
+FROM livreurs
+2026-12-17 16:16:06,812 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00143s] {}
+2026-12-17 16:16:06,829 | INFO     | sqlalchemy.engine.Engine | SELECT zones.id, zones.name, zones.code_postal 
+FROM zones 
+WHERE zones.id IN (%(primary_keys_1)s::UUID)
+2026-12-17 16:16:06,830 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00216s] {'primary_keys_1': UUID('8269fdea-a9c0-4fc8-bfcf-c647ede9d33e')}
+2026-12-17 16:16:06,842 | INFO     | sqlalchemy.engine.Engine | ROLLBACK
+2026-12-17 16:16:25,119 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 16:16:37,817 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 16:17:28,443 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 16:17:30,693 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 16:17:36,970 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 16:17:39,562 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 16:17:42,197 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 16:17:52,503 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 16:17:55,340 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 16:17:58,084 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 16:18:03,100 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 16:18:09,328 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 16:18:11,937 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 16:18:15,680 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 16:18:18,908 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 16:18:21,407 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 16:18:26,271 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 16:18:36,990 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 16:18:39,366 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 16:18:43,660 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 16:18:50,049 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 16:18:52,250 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 16:18:59,343 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 16:19:02,750 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 16:19:05,149 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 16:19:48,077 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 16:20:13,289 | INFO     | sqlalchemy.engine.Engine | select pg_catalog.version()
+2026-12-17 16:20:13,290 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-17 16:20:13,296 | INFO     | sqlalchemy.engine.Engine | select current_schema()
+2026-12-17 16:20:13,297 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-17 16:20:13,301 | INFO     | sqlalchemy.engine.Engine | show standard_conforming_strings
+2026-12-17 16:20:13,302 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-17 16:20:13,312 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-12-17 16:20:13,318 | INFO     | sqlalchemy.engine.Engine | SELECT livreurs.id, livreurs.name, livreurs.last_name, livreurs.telephone, livreurs.vehicule, livreurs.zone_id 
+FROM livreurs
+2026-12-17 16:20:13,319 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00121s] {}
+2026-12-17 16:20:13,333 | INFO     | sqlalchemy.engine.Engine | SELECT zones.id, zones.name, zones.code_postal 
+FROM zones 
+WHERE zones.id IN (%(primary_keys_1)s::UUID)
+2026-12-17 16:20:13,335 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00277s] {'primary_keys_1': UUID('8269fdea-a9c0-4fc8-bfcf-c647ede9d33e')}
+2026-12-17 16:20:13,349 | INFO     | sqlalchemy.engine.Engine | ROLLBACK
+2026-12-17 16:20:51,873 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 16:20:54,474 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 16:20:57,119 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 16:24:56,833 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 16:24:57,233 | INFO     | sqlalchemy.engine.Engine | select pg_catalog.version()
+2026-12-17 16:24:57,234 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-17 16:24:57,237 | INFO     | sqlalchemy.engine.Engine | select current_schema()
+2026-12-17 16:24:57,238 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-17 16:24:57,240 | INFO     | sqlalchemy.engine.Engine | show standard_conforming_strings
+2026-12-17 16:24:57,241 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-17 16:24:57,249 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-12-17 16:24:57,258 | INFO     | sqlalchemy.engine.Engine | SELECT livreurs.id, livreurs.name, livreurs.last_name, livreurs.telephone, livreurs.vehicule, livreurs.zone_id 
+FROM livreurs
+2026-12-17 16:24:57,258 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00112s] {}
+2026-12-17 16:24:57,271 | INFO     | sqlalchemy.engine.Engine | SELECT zones.id, zones.name, zones.code_postal 
+FROM zones 
+WHERE zones.id IN (%(primary_keys_1)s::UUID)
+2026-12-17 16:24:57,272 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00203s] {'primary_keys_1': UUID('8269fdea-a9c0-4fc8-bfcf-c647ede9d33e')}
+2026-12-17 16:24:57,283 | INFO     | sqlalchemy.engine.Engine | ROLLBACK
+2026-12-17 16:25:07,625 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-12-17 16:25:07,629 | INFO     | sqlalchemy.engine.Engine | SELECT zones.id, zones.name, zones.code_postal 
+FROM zones
+2026-12-17 16:25:07,630 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00122s] {}
+2026-12-17 16:25:07,637 | INFO     | sqlalchemy.engine.Engine | SELECT colis.id_zone, colis.id, colis.numero_suivi, colis.description, colis.poids, colis.statut, colis.priorite, colis.ville_destination, colis.date_creation, colis.chemin_preuve_livraison, colis.id_client_expediteur, colis.id_destinataire, colis.id_livreur 
+FROM colis 
+WHERE colis.id_zone IN (%(primary_keys_1)s::UUID)
+2026-12-17 16:25:07,638 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00145s] {'primary_keys_1': UUID('8269fdea-a9c0-4fc8-bfcf-c647ede9d33e')}
+2026-12-17 16:25:07,649 | INFO     | sqlalchemy.engine.Engine | SELECT livreurs.zone_id, livreurs.id, livreurs.name, livreurs.last_name, livreurs.telephone, livreurs.vehicule 
+FROM livreurs 
+WHERE livreurs.zone_id IN (%(primary_keys_1)s::UUID)
+2026-12-17 16:25:07,650 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00125s] {'primary_keys_1': UUID('8269fdea-a9c0-4fc8-bfcf-c647ede9d33e')}
+2026-12-17 16:25:07,657 | INFO     | sqlalchemy.engine.Engine | ROLLBACK
+2026-12-17 16:26:24,228 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 16:29:21,953 | INFO     | app.main | Smart Tawsile application started
+2026-12-17 16:29:27,980 | INFO     | sqlalchemy.engine.Engine | select pg_catalog.version()
+2026-12-17 16:29:27,981 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-17 16:29:27,987 | INFO     | sqlalchemy.engine.Engine | select current_schema()
+2026-12-17 16:29:27,988 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-17 16:29:27,991 | INFO     | sqlalchemy.engine.Engine | show standard_conforming_strings
+2026-12-17 16:29:27,993 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-17 16:29:28,007 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-12-17 16:29:28,019 | INFO     | sqlalchemy.engine.Engine | SELECT livreurs.id, livreurs.name, livreurs.last_name, livreurs.telephone, livreurs.vehicule, livreurs.zone_id 
+FROM livreurs
+2026-12-17 16:29:28,020 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00152s] {}
+2026-12-17 16:29:28,031 | INFO     | sqlalchemy.engine.Engine | SELECT zones.id, zones.name, zones.code_postal 
+FROM zones 
+WHERE zones.id IN (%(primary_keys_1)s::UUID)
+2026-12-17 16:29:28,033 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00190s] {'primary_keys_1': UUID('8269fdea-a9c0-4fc8-bfcf-c647ede9d33e')}
+2026-12-17 16:29:28,046 | INFO     | sqlalchemy.engine.Engine | ROLLBACK
