@@ -4,6 +4,7 @@ from sqlalchemy.orm import Session, selectinload
 
 from .model import Zone
 from .schemas import ZoneCreate, ZoneUpdate
+from app.core.pagination import PaginationResponse, paginate
 
 class ZoneRepo:
     
@@ -22,15 +23,16 @@ class ZoneRepo:
         return zone
 
 
-    def get_all_zones(self) -> list[Zone]:
+
+
+    def get_all_zones(self, page: int = 1, page_size: int = 10) -> PaginationResponse[Zone]:
         stmt = select(Zone).options(
             selectinload(Zone.livreurs),
             selectinload(Zone.colis),
         )
-        self.db.commit()
-        result = self.db.scalars(stmt).all()
-
-        return list(result)
+        
+        paginated_result = paginate(self.db, stmt, page, page_size)
+        return paginated_result
 
 
     def get_zone_by_id(self, zone_id: int) -> Zone | None:

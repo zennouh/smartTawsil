@@ -26,7 +26,7 @@ class LivreurUpdate(BaseModel):
 
 class LivreurResponse(LivreurBase):
     id: UUID
-    zone : LivreurZoneResponse | None = None
+    # zone : LivreurZoneResponse | None = None
 
     model_config = ConfigDict(from_attributes=True)
 
