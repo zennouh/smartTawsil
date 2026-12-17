@@ -1,25 +1,1042 @@
-2026-12-14 19:47:20,999 | INFO     | app.main | Smart Tawsile application started
-2026-12-14 19:47:44,150 | INFO     | app.main | Smart Tawsile application started
-2026-12-14 19:47:51,080 | INFO     | app.main | Smart Tawsile application started
-2026-12-14 19:47:53,994 | INFO     | app.main | Smart Tawsile application started
-2026-12-14 19:47:57,679 | INFO     | app.main | Smart Tawsile application started
-2026-12-14 19:48:31,746 | INFO     | app.main | Smart Tawsile application started
-2026-12-14 19:48:36,696 | INFO     | app.main | Smart Tawsile application started
-2026-12-14 19:48:41,135 | INFO     | app.main | Smart Tawsile application started
-2026-12-14 19:48:43,150 | INFO     | app.main | Smart Tawsile application started
-2026-12-14 19:48:48,662 | INFO     | app.main | Smart Tawsile application started
-2026-12-14 19:48:51,416 | INFO     | app.main | Smart Tawsile application started
-2026-12-14 19:48:53,578 | INFO     | app.main | Smart Tawsile application started
-2026-12-14 19:48:59,978 | INFO     | app.main | Smart Tawsile application started
-2026-12-14 19:49:04,524 | INFO     | app.main | Smart Tawsile application started
-2026-12-14 19:49:07,818 | INFO     | app.main | Smart Tawsile application started
-2026-12-14 20:01:11,870 | INFO     | app.main | Smart Tawsile application started
-2026-12-14 20:01:14,578 | INFO     | app.main | Smart Tawsile application started
-2026-12-14 20:01:16,698 | INFO     | app.main | Smart Tawsile application started
-2026-12-14 20:02:18,934 | INFO     | app.main | Smart Tawsile application started
-2026-12-14 20:02:22,032 | INFO     | app.main | Smart Tawsile application started
-2026-12-14 20:02:24,913 | INFO     | app.main | Smart Tawsile application started
-2026-12-14 20:02:30,218 | INFO     | app.main | Smart Tawsile application started
-2026-12-14 20:02:32,391 | INFO     | app.main | Smart Tawsile application started
-2026-12-14 20:03:03,940 | INFO     | app.main | Smart Tawsile application started
-2026-12-14 20:03:13,755 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:01:13,019 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:09:19,565 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:11:08,339 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:11:14,481 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:11:22,211 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:11:25,709 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:11:28,453 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:11:32,136 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:11:45,824 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:13:36,169 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:13:38,844 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:13:41,709 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:16:19,565 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:16:25,823 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:16:28,481 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:16:33,223 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:16:43,654 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:16:46,080 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:16:48,038 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:16:55,919 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:16:59,022 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:17:02,225 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:17:03,938 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:17:07,595 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:20:17,139 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:20:21,620 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:20:24,906 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:20:36,301 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:20:43,370 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:20:45,505 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:20:47,207 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:20:49,216 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:21:12,558 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:21:14,112 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:21:18,743 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:21:20,371 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:21:28,837 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:21:31,709 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:21:33,641 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:26:20,663 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:26:45,017 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:26:56,915 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:27:04,340 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:27:11,972 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:27:13,729 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:27:21,375 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:27:24,201 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:27:34,363 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:27:36,661 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:27:38,277 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:27:43,155 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:27:50,268 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:27:52,496 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:27:56,719 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:27:58,802 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:28:03,082 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:28:22,137 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:28:24,302 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:28:26,869 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:28:33,406 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:28:42,779 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:28:46,649 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:28:49,829 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:28:55,436 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:28:58,566 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:29:00,980 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:29:04,468 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:29:13,653 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:29:16,863 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:29:19,014 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:29:22,376 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:29:24,615 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:38:18,897 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:39:01,431 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:39:05,099 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:39:10,529 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:39:13,181 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:39:19,089 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:39:22,882 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:39:25,144 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:39:27,711 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:39:29,348 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:39:49,244 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:39:51,502 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:39:58,835 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:40:01,086 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:40:04,616 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:40:06,830 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:40:23,177 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:40:25,858 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:40:32,013 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:40:34,946 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:40:38,030 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:40:40,703 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:48:46,582 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:48:50,165 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:48:53,153 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:48:55,386 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:49:09,218 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:49:12,362 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:49:16,155 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:49:19,728 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:49:22,596 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:49:25,373 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:49:28,417 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:49:32,549 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:49:56,414 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:50:00,184 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:50:38,219 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:50:41,744 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:50:47,815 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:50:50,569 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:50:53,933 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:50:57,867 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:51:02,915 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:51:07,929 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:52:06,227 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:52:48,024 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:52:50,033 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:52:58,637 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:53:06,377 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:53:14,120 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:53:17,787 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:53:21,072 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:53:23,635 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:53:26,430 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:53:32,088 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:53:41,997 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:53:44,872 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:53:47,290 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:53:49,640 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:53:53,178 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:53:55,343 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:54:00,277 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:54:04,619 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:54:10,272 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:54:14,695 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:54:17,428 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:54:20,892 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:54:25,308 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:54:31,573 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:54:34,348 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:54:37,176 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:54:41,355 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:54:43,690 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:55:33,089 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:55:36,130 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:55:39,038 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:55:50,482 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:55:53,027 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:55:56,118 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:56:17,608 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:56:20,264 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:56:23,037 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:56:26,034 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:56:28,450 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:56:30,537 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:56:33,752 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:56:55,797 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:56:58,217 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:57:00,691 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:57:08,543 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:57:11,089 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:57:19,993 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:57:22,117 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:57:36,456 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:57:39,126 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:57:42,089 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:57:53,509 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:58:06,259 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:58:09,091 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:58:11,816 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:58:14,451 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:58:19,112 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:58:23,207 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:58:26,352 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:58:30,065 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:58:32,917 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:58:35,629 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:58:38,347 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:58:40,523 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:58:45,360 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:59:03,570 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:59:46,318 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:59:49,890 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 11:59:56,394 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 12:00:03,919 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 12:00:10,075 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 12:00:29,040 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 12:00:32,937 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 12:00:35,061 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 12:00:40,617 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 12:00:42,653 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 12:00:52,774 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 12:00:54,799 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 12:01:02,473 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 12:02:14,412 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 12:02:17,204 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 12:02:22,166 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 12:02:27,505 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 12:02:30,839 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 12:02:33,359 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 12:02:38,807 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 12:10:55,992 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 12:10:57,810 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 12:11:14,124 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 12:11:20,628 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 12:11:22,265 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 14:14:20,302 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 14:14:22,879 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 14:14:30,101 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 14:15:27,648 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 14:15:29,740 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 14:15:31,748 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 14:15:33,976 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 14:15:36,072 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 14:15:39,867 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 14:15:50,044 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 14:15:54,289 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 14:16:00,731 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 14:16:02,581 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 14:19:03,543 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 14:19:06,287 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 14:48:34,624 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 14:49:22,625 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 16:39:55,257 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 16:39:59,910 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 16:40:57,777 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 16:41:01,077 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 16:41:04,614 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 16:41:06,381 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 16:41:08,499 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 16:41:11,321 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 16:41:21,258 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 16:41:23,636 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 16:41:28,336 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 16:41:30,936 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 16:41:40,794 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 16:41:42,453 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 16:42:13,091 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 16:42:15,604 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 16:42:25,280 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 16:42:31,016 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 16:42:34,009 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 16:42:47,796 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 16:42:50,605 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 16:42:52,830 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 16:43:08,935 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 16:43:12,058 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 22:00:30,347 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 22:00:32,989 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 22:00:34,718 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 22:01:16,635 | ERROR    | app.core.exception_handlers | Unhandled exception occurred
+Traceback (most recent call last):
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 164, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 2965, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 1922, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 3051, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 1951, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 1379, in handle
+    await effective_context.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 179, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 165, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 535, in app
+    solved_result = await solve_dependencies(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\dependencies\utils.py", line 805, in solve_dependencies
+    solved = await run_in_threadpool(call, **solved_result.values)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\src\app\modules\zone\dependencies.py", line 27, in get_zone_service
+    return ZoneService(repository)
+TypeError: ZoneService() takes no arguments
+2026-12-16 22:01:24,164 | ERROR    | app.core.exception_handlers | Unhandled exception occurred
+Traceback (most recent call last):
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 164, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 2965, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 1922, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 3051, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 1951, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 1379, in handle
+    await effective_context.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 179, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 165, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 535, in app
+    solved_result = await solve_dependencies(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\dependencies\utils.py", line 805, in solve_dependencies
+    solved = await run_in_threadpool(call, **solved_result.values)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\src\app\modules\zone\dependencies.py", line 27, in get_zone_service
+    return ZoneService(repository)
+TypeError: ZoneService() takes no arguments
+2026-12-16 22:01:24,905 | ERROR    | app.core.exception_handlers | Unhandled exception occurred
+Traceback (most recent call last):
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 164, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 2965, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 1922, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 3051, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 1951, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 1379, in handle
+    await effective_context.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 179, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 165, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 535, in app
+    solved_result = await solve_dependencies(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\dependencies\utils.py", line 805, in solve_dependencies
+    solved = await run_in_threadpool(call, **solved_result.values)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\src\app\modules\zone\dependencies.py", line 27, in get_zone_service
+    return ZoneService(repository)
+TypeError: ZoneService() takes no arguments
+2026-12-16 22:01:39,905 | ERROR    | app.core.exception_handlers | Unhandled exception occurred
+Traceback (most recent call last):
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 164, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 2965, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 1922, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 3051, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 1951, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 1379, in handle
+    await effective_context.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 179, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 165, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 535, in app
+    solved_result = await solve_dependencies(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\dependencies\utils.py", line 805, in solve_dependencies
+    solved = await run_in_threadpool(call, **solved_result.values)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\src\app\modules\zone\dependencies.py", line 27, in get_zone_service
+    return ZoneService(repository)
+TypeError: ZoneService() takes no arguments
+2026-12-16 22:02:12,679 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 22:02:14,536 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 22:02:16,398 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 22:02:20,138 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 22:02:52,616 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 22:02:56,545 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 22:02:58,581 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 22:03:00,764 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 22:03:05,500 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 22:03:09,600 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 22:03:11,980 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 22:03:14,285 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 22:03:16,425 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 22:03:18,742 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 22:03:41,171 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 22:03:45,312 | ERROR    | app.core.exception_handlers | Unhandled exception occurred
+Traceback (most recent call last):
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 164, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 2965, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 1922, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 3051, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 1951, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 1379, in handle
+    await effective_context.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 179, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 165, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 535, in app
+    solved_result = await solve_dependencies(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\dependencies\utils.py", line 805, in solve_dependencies
+    solved = await run_in_threadpool(call, **solved_result.values)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\src\app\modules\zone\dependencies.py", line 27, in get_zone_service
+    return ZoneService(repository)
+TypeError: ZoneService.__init__() takes 1 positional argument but 2 were given
+2026-12-16 22:06:08,379 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 22:07:02,751 | INFO     | sqlalchemy.engine.Engine | select pg_catalog.version()
+2026-12-16 22:07:02,752 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-16 22:07:02,756 | INFO     | sqlalchemy.engine.Engine | select current_schema()
+2026-12-16 22:07:02,756 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-16 22:07:02,758 | INFO     | sqlalchemy.engine.Engine | show standard_conforming_strings
+2026-12-16 22:07:02,758 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-16 22:07:02,767 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-12-16 22:07:02,771 | INFO     | sqlalchemy.engine.Engine | ROLLBACK
+2026-12-16 22:07:02,772 | ERROR    | app.core.exception_handlers | Unhandled exception occurred
+Traceback (most recent call last):
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\orm\clsregistry.py", line 569, in _resolve_name
+    rval = d[token]
+           ~^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\util\_collections.py", line 316, in __missing__
+    self[key] = val = self.creator(key)
+                      ~~~~~~~~~~~~^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\orm\clsregistry.py", line 516, in _access_cls
+    return self.fallback[key]
+           ~~~~~~~~~~~~~^^^^^
+KeyError: 'Livreur'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 164, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 2965, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 1922, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 3051, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 1951, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 1379, in handle
+    await effective_context.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 179, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 165, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 769, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 388, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\src\app\modules\zone\routes.py", line 10, in get_zones
+    zones = ser.get_all_zones()
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\src\app\modules\zone\services.py", line 17, in get_all_zones
+    return self.repo.get_all_zones()
+           ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\src\app\modules\zone\repository.py", line 28, in get_all_zones
+    return list(self.db.scalars(stmt).all())
+                ~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2676, in scalars
+    return self._execute_internal(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        statement,
+        ^^^^^^^^^^
+    ...<4 lines>...
+        **kw,
+        ^^^^^
+    ).scalars()
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2445, in _execute_internal
+    compile_state_cls.orm_execute_statement(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self,
+        ^^^^^
+    ...<4 lines>...
+        conn,
+        ^^^^^
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\orm\context.py", line 367, in orm_execute_statement
+    result = conn.execute(
+        statement, params or {}, execution_options=execution_options
+    )
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1494, in execute
+    return meth(
+        self,
+        distilled_parameters,
+        execution_options or NO_OPTIONS,
+    )
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\sql\elements.py", line 534, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self, distilled_params, execution_options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1705, in _execute_clauseelement
+    elem._compile_w_cache(
+    ~~~~~~~~~~~~~~~~~~~~~^
+        dialect=dialect,
+        ^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        linting=self.dialect.compiler_linting | compiler.WARN_LINTING,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\sql\elements.py", line 734, in _compile_w_cache
+    compiled_sql = self._compiler(
+        dialect,
+    ...<4 lines>...
+        **kw,
+    )
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\sql\elements.py", line 331, in _compiler
+    return dialect.statement_compiler(dialect, self, **kw)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\sql\compiler.py", line 1569, in __init__
+    Compiled.__init__(self, dialect, statement, **kwargs)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\sql\compiler.py", line 962, in __init__
+    self.string = self.process(self.statement, **compile_kwargs)
+                  ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\sql\compiler.py", line 998, in process
+    return obj._compiler_dispatch(self, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\sql\visitors.py", line 128, in _compiler_dispatch
+    return meth(self, **kw)  # type: ignore[no-any-return]  # noqa: E501
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\sql\compiler.py", line 5230, in visit_select
+    compile_state = select_stmt._compile_state_factory(
+        select_stmt, self, asfrom=asfrom, lateral=lateral, **kwargs
+    )
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\sql\base.py", line 936, in create_for_statement
+    return klass.create_for_statement(statement, compiler, **kw)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\orm\context.py", line 512, in create_for_statement
+    return cls._create_orm_context(
+           ~~~~~~~~~~~~~~~~~~~~~~~^
+        cast("Union[Select, FromStatement]", statement),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        **kw,
+        ^^^^^
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\orm\context.py", line 1285, in _create_orm_context
+    _QueryEntity.to_compile_state(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self,
+        ^^^^^
+    ...<2 lines>...
+        is_current_entities=True,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\orm\context.py", line 2963, in to_compile_state
+    _MapperEntity(
+    ~~~~~~~~~~~~~^
+        compile_state,
+        ^^^^^^^^^^^^^^
+    ...<2 lines>...
+        is_current_entities,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\orm\context.py", line 3043, in __init__
+    entity._post_inspect
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 1455, in __get__
+    obj.__dict__[self.__name__] = result = self.fget(obj)
+                                           ~~~~~~~~~^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\orm\mapper.py", line 2713, in _post_inspect
+    self._check_configure()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\orm\mapper.py", line 2350, in _check_configure
+    _configure_registries({self.registry}, cascade=True)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\orm\mapper.py", line 4307, in _configure_registries
+    registries_configured = list(
+        _do_configure_registries(registries, cascade)
+    )
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\orm\mapper.py", line 4356, in _do_configure_registries
+    mapper._post_configure_properties()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\orm\mapper.py", line 2367, in _post_configure_properties
+    prop.init()
+    ~~~~~~~~~^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\orm\interfaces.py", line 695, in init
+    self.do_init()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\orm\relationships.py", line 1724, in do_init
+    self._setup_entity()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\orm\relationships.py", line 1982, in _setup_entity
+    self._clsregistry_resolve_name(argument)(),
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\orm\clsregistry.py", line 573, in _resolve_name
+    self._raise_for_name(name, err)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\orm\clsregistry.py", line 549, in _raise_for_name
+    raise exc.InvalidRequestError(
+    ...<10 lines>...
+    ) from err
+sqlalchemy.exc.InvalidRequestError: When initializing mapper Mapper[Zone(zones)], expression 'Livreur' failed to locate a name ('Livreur'). If this is a class name, consider adding this relationship() to the <class 'app.modules.zone.model.Zone'> class after both dependent classes have been defined.
+2026-12-16 22:07:41,108 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 22:07:42,815 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 22:07:52,146 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 22:07:53,985 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 22:08:31,003 | INFO     | sqlalchemy.engine.Engine | select pg_catalog.version()
+2026-12-16 22:08:31,003 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-16 22:08:31,005 | INFO     | sqlalchemy.engine.Engine | select current_schema()
+2026-12-16 22:08:31,005 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-16 22:08:31,006 | INFO     | sqlalchemy.engine.Engine | show standard_conforming_strings
+2026-12-16 22:08:31,006 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-16 22:08:31,012 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-12-16 22:08:31,014 | INFO     | sqlalchemy.engine.Engine | ROLLBACK
+2026-12-16 22:08:31,015 | ERROR    | app.core.exception_handlers | Unhandled exception occurred
+Traceback (most recent call last):
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\orm\clsregistry.py", line 569, in _resolve_name
+    rval = d[token]
+           ~^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\util\_collections.py", line 316, in __missing__
+    self[key] = val = self.creator(key)
+                      ~~~~~~~~~~~~^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\orm\clsregistry.py", line 516, in _access_cls
+    return self.fallback[key]
+           ~~~~~~~~~~~~~^^^^^
+KeyError: 'Livreur'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 164, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 2965, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 1922, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 3051, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 1951, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 1379, in handle
+    await effective_context.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 179, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 165, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 769, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 388, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\src\app\modules\zone\routes.py", line 10, in get_zones
+    zones = ser.get_all_zones()
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\src\app\modules\zone\services.py", line 17, in get_all_zones
+    return self.repo.get_all_zones()
+           ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\src\app\modules\zone\repository.py", line 28, in get_all_zones
+    return list(self.db.scalars(stmt).all())
+                ~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2676, in scalars
+    return self._execute_internal(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        statement,
+        ^^^^^^^^^^
+    ...<4 lines>...
+        **kw,
+        ^^^^^
+    ).scalars()
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2445, in _execute_internal
+    compile_state_cls.orm_execute_statement(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self,
+        ^^^^^
+    ...<4 lines>...
+        conn,
+        ^^^^^
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\orm\context.py", line 367, in orm_execute_statement
+    result = conn.execute(
+        statement, params or {}, execution_options=execution_options
+    )
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1494, in execute
+    return meth(
+        self,
+        distilled_parameters,
+        execution_options or NO_OPTIONS,
+    )
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\sql\elements.py", line 534, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self, distilled_params, execution_options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1705, in _execute_clauseelement
+    elem._compile_w_cache(
+    ~~~~~~~~~~~~~~~~~~~~~^
+        dialect=dialect,
+        ^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        linting=self.dialect.compiler_linting | compiler.WARN_LINTING,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\sql\elements.py", line 734, in _compile_w_cache
+    compiled_sql = self._compiler(
+        dialect,
+    ...<4 lines>...
+        **kw,
+    )
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\sql\elements.py", line 331, in _compiler
+    return dialect.statement_compiler(dialect, self, **kw)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\sql\compiler.py", line 1569, in __init__
+    Compiled.__init__(self, dialect, statement, **kwargs)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\sql\compiler.py", line 962, in __init__
+    self.string = self.process(self.statement, **compile_kwargs)
+                  ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\sql\compiler.py", line 998, in process
+    return obj._compiler_dispatch(self, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\sql\visitors.py", line 128, in _compiler_dispatch
+    return meth(self, **kw)  # type: ignore[no-any-return]  # noqa: E501
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\sql\compiler.py", line 5230, in visit_select
+    compile_state = select_stmt._compile_state_factory(
+        select_stmt, self, asfrom=asfrom, lateral=lateral, **kwargs
+    )
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\sql\base.py", line 936, in create_for_statement
+    return klass.create_for_statement(statement, compiler, **kw)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\orm\context.py", line 512, in create_for_statement
+    return cls._create_orm_context(
+           ~~~~~~~~~~~~~~~~~~~~~~~^
+        cast("Union[Select, FromStatement]", statement),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        **kw,
+        ^^^^^
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\orm\context.py", line 1285, in _create_orm_context
+    _QueryEntity.to_compile_state(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self,
+        ^^^^^
+    ...<2 lines>...
+        is_current_entities=True,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\orm\context.py", line 2963, in to_compile_state
+    _MapperEntity(
+    ~~~~~~~~~~~~~^
+        compile_state,
+        ^^^^^^^^^^^^^^
+    ...<2 lines>...
+        is_current_entities,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\orm\context.py", line 3043, in __init__
+    entity._post_inspect
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 1455, in __get__
+    obj.__dict__[self.__name__] = result = self.fget(obj)
+                                           ~~~~~~~~~^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\orm\mapper.py", line 2713, in _post_inspect
+    self._check_configure()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\orm\mapper.py", line 2350, in _check_configure
+    _configure_registries({self.registry}, cascade=True)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\orm\mapper.py", line 4307, in _configure_registries
+    registries_configured = list(
+        _do_configure_registries(registries, cascade)
+    )
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\orm\mapper.py", line 4356, in _do_configure_registries
+    mapper._post_configure_properties()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\orm\mapper.py", line 2367, in _post_configure_properties
+    prop.init()
+    ~~~~~~~~~^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\orm\interfaces.py", line 695, in init
+    self.do_init()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\orm\relationships.py", line 1724, in do_init
+    self._setup_entity()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\orm\relationships.py", line 1982, in _setup_entity
+    self._clsregistry_resolve_name(argument)(),
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\orm\clsregistry.py", line 573, in _resolve_name
+    self._raise_for_name(name, err)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\orm\clsregistry.py", line 549, in _raise_for_name
+    raise exc.InvalidRequestError(
+    ...<10 lines>...
+    ) from err
+sqlalchemy.exc.InvalidRequestError: When initializing mapper Mapper[Zone(zones)], expression 'Livreur' failed to locate a name ('Livreur'). If this is a class name, consider adding this relationship() to the <class 'app.modules.zone.model.Zone'> class after both dependent classes have been defined.
+2026-12-16 22:09:59,677 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 22:10:26,839 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 22:10:36,515 | INFO     | app.main | Smart Tawsile application started
+2026-12-16 22:10:52,073 | INFO     | sqlalchemy.engine.Engine | select pg_catalog.version()
+2026-12-16 22:10:52,073 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-16 22:10:52,075 | INFO     | sqlalchemy.engine.Engine | select current_schema()
+2026-12-16 22:10:52,076 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-16 22:10:52,078 | INFO     | sqlalchemy.engine.Engine | show standard_conforming_strings
+2026-12-16 22:10:52,078 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-16 22:10:52,084 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-12-16 22:10:52,107 | INFO     | sqlalchemy.engine.Engine | SELECT zones.id, zones.name, zones.code_postal 
+FROM zones
+2026-12-16 22:10:52,107 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00079s] {}
+2026-12-16 22:10:52,116 | INFO     | sqlalchemy.engine.Engine | ROLLBACK
