@@ -1,4 +1,7 @@
-from fastapi import FastAPI
+# run app: uvicorn app.main:app --reload
+# mirror edit: alembic revision --autogenerate -m "message"
+# apply migration: alembic upgrade head
+from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from app.core import SmartTawsilException,logging_setup
 import logging
@@ -13,14 +16,19 @@ app = FastAPI()
 logger.info("Smart Tawsile application started")
 
 
-@app.exception_handler(SmartTawsilException)
+@app.get("/")
+async def root():
+    return {"message": "Smart Tawsil API is running"}
+
+@app.exception_handler(Exception)
 async def handler(
-    exc: SmartTawsilException
+    request: Request,
+    exc: Exception
 ):
     return JSONResponse(
-        status_code=exc.status_code,
+        status_code=500,
           content={
             "error": True,
-            "message": exc.message
+            "message": str(exc)
         }
     )
