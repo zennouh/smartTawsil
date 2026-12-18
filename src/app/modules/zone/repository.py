@@ -1,4 +1,6 @@
 
+from uuid import UUID
+
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
 
@@ -23,19 +25,41 @@ class ZoneRepo:
         return zone
 
 
+    def update_zone(self, zone: Zone, zone_update: ZoneUpdate) -> Zone:
+        update_data = zone_update.model_dump(exclude_unset=True)
+
+        for key, value in update_data.items():
+            setattr(zone, key, value)
+
+        self.db.commit()
+        self.db.refresh(zone)
+
+        return zone
 
 
-    def get_all_zones(self, page: int = 1, page_size: int = 10) -> PaginationResponse[Zone]:
+
+
+    def search_zones(self, query: str, order: str = "asc", page: int = 1, page_size: int = 10) -> PaginationResponse[Zone]:
         stmt = select(Zone).options(
             selectinload(Zone.livreurs),
             selectinload(Zone.colis),
-        )
+        ).filter(Zone.name.contains(query)).order_by(Zone.name.asc() if order == "asc" else Zone.name.desc())
+
+        paginated_result = paginate(self.db, stmt, page, page_size)
+        return paginated_result
+
+
+    def get_all_zones(self, page: int = 1, page_size: int = 10, order: str = "asc") -> PaginationResponse[Zone]:
+        stmt = select(Zone).options(
+            selectinload(Zone.livreurs),
+            selectinload(Zone.colis),
+        ).order_by(Zone.name.asc() if order == "asc" else Zone.name.desc())
         
         paginated_result = paginate(self.db, stmt, page, page_size)
         return paginated_result
 
 
-    def get_zone_by_id(self, zone_id: int) -> Zone | None:
+    def get_zone_by_id(self, zone_id: UUID) -> Zone | None:
         return self.db.get(Zone, zone_id)
 
 

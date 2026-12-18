@@ -1,3 +1,5 @@
+from uuid import UUID
+
 from pydantic import BaseModel, ConfigDict, Field
 from app.modules.livreur.schemas import LivreurResponse
 
@@ -13,6 +15,7 @@ class ZoneUpdate(BaseModel):
     
     
 class ZoneResponse(BaseModel):
+    id: UUID
     name: str | None = None
     code_postal: int | None = None    
     livreurs: list[LivreurResponse]

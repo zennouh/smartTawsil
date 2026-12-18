@@ -24,5 +24,5 @@ async def general_exception_handler(
     logger.exception("Unhandled exception occurred")
     return JSONResponse(
         status_code=500,
-        content={"detail": "Internal server error"}
+        content={"detail": str(exc)}
     )

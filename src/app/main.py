@@ -7,10 +7,13 @@ from fastapi.responses import JSONResponse
 from app.core import (SmartTawsilException,
                       logging_setup, smart_tawsil_exception_handler, general_exception_handler)
 # Register all ORM models before routes can trigger mapper configuration.
-from app.modules.clientexpediteur import ClientExp
-from app.modules.colis import Colis
-from app.modules.destinataire import Destinataire
-from app.modules.historiquelivraison import HistoriqueLivraison
+from app.modules.clientexpediteur import ClientExp, client_expediteur_router
+from app.modules.colis import Colis, colis_router
+from app.modules.destinataire import Destinataire, destinataire_router
+from app.modules.historiquelivraison import (
+    HistoriqueLivraison,
+    historique_livraison_router,
+)
 from app.modules.livreur import Livreur
 from app.modules.zone import zone_router
 from app.modules.livreur import livreur_router
@@ -27,6 +30,10 @@ app = FastAPI()
 
 app.include_router(zone_router)
 app.include_router(livreur_router)
+app.include_router(client_expediteur_router)
+app.include_router(colis_router)
+app.include_router(destinataire_router)
+app.include_router(historique_livraison_router)
 
 logger.info("Smart Tawsile application started")
 
