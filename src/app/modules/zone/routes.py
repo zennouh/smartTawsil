@@ -1,18 +1,27 @@
 from fastapi import APIRouter, status
 from .schemas import  ZoneCreate, ZoneUpdate
 from .dependencies import ZoneServiceDep
+from typing import Optional
 import uuid
 
 zone_router = APIRouter(prefix="/zones", tags=["zones"])
 
 
 @zone_router.get("/")
-async def get_all(ser:ZoneServiceDep, page:int = 1, page_size:int = 10):
-    zones = ser.get_all_zones(page, page_size)
+async def get_all(ser:ZoneServiceDep, order: Optional[str] = "asc", page:Optional[int] = 1, page_size:Optional[int] = 10):
+    zones = ser.get_all_zones(page, page_size, order)
     return {
         "message": "zones got",
         "data": zones
     }
+    
+@zone_router.get("/search")
+async def search(ser: ZoneServiceDep, query: str, order: Optional[str] = "asc", page: Optional[int] = 1, page_size: Optional[int] = 10):
+    zones = ser.search_zones(query, order, page, page_size)
+    return {
+        "message": "zones found",
+        "data": zones
+    }    
 
 
 @zone_router.get("/{zone_id}")

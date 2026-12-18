@@ -19,11 +19,21 @@ class ColisRepo:
         self.db.commit()
         self.db.refresh(colis)
         return colis
+    
+    def search_colis(self, query: str, filter: dict, order: str = "asc", page: int = 1, page_size: int = 10) -> PaginationResponse[Colis]:
+        stmt = select(Colis)
+        for key, value in filter.items():
+            stmt = stmt.filter(getattr(Colis, key) == value)
+        stmt = stmt.filter(Colis.description.contains(query)).order_by(Colis.description.asc() if order == "asc" else Colis.description.desc())
+        return paginate(self.db, stmt, page, page_size)
 
     def get_all_colis(
-        self, page: int = 1, page_size: int = 10
+        self, filter: dict, order: str = "asc", page: int = 1, page_size: int = 10
     ) -> PaginationResponse[Colis]:
-        return paginate(self.db, select(Colis), page, page_size)
+        stmt = select(Colis).order_by(Colis.date_creation.asc() if order == "asc" else Colis.date_creation.desc())
+        for key, value in filter.items():
+            stmt = stmt.filter(getattr(Colis, key) == value)
+        return paginate(self.db, stmt, page, page_size)
 
     def get_colis_by_id(self, colis_id: UUID) -> Colis | None:
         return self.db.get(Colis, colis_id)

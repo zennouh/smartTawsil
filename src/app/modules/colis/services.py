@@ -14,10 +14,15 @@ class ColisService:
     def create_colis(self, colis_data: ColisCreate) -> ColisResponse:
         return ColisResponse.model_validate(self.repo.create_colis(colis_data))
 
+    def search_colis(self, query: str, filter: dict,order: str = "asc", page: int = 1, page_size: int = 10) -> PaginationResponse[ColisResponse]:
+        result = self.repo.search_colis(query, filter, order, page, page_size)
+        result.data = [ColisResponse.model_validate(colis) for colis in result.data]
+        return result
+
     def get_all_colis(
-        self, page: int = 1, page_size: int = 10
+        self, filter: dict, order: str = "asc", page: int = 1, page_size: int = 10
     ) -> PaginationResponse[ColisResponse]:
-        result = self.repo.get_all_colis(page, page_size)
+        result = self.repo.get_all_colis(filter, order, page, page_size)
         result.data = [ColisResponse.model_validate(colis) for colis in result.data]
         return result
 

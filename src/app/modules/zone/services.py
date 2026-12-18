@@ -19,9 +19,16 @@ class ZoneService:
         response = ZoneResponse.model_validate(zone)
         return response
 
+    def search_zones(self, query: str, order: str = "asc", page: int = 1, page_size: int = 10)-> PaginationResponse[ZoneResponse]:
+        pagination_response: PaginationResponse[Zone] = self.repo.search_zones(query, order, page, page_size)
+        zones_response = []
+        for zone in pagination_response.data:
+            zones_response.append( ZoneResponse.model_validate(zone))
+        pagination_response.data = zones_response    
+        return pagination_response
 
-    def get_all_zones(self, page: int = 1, page_size: int = 10)-> PaginationResponse[ZoneResponse]:
-        pagination_response: PaginationResponse[Zone] = self.repo.get_all_zones(page, page_size)
+    def get_all_zones(self, page: int = 1, page_size: int = 10, order: str = "asc")-> PaginationResponse[ZoneResponse]:
+        pagination_response: PaginationResponse[Zone] = self.repo.get_all_zones(page, page_size, order)
         zones_response = []
         for zone in pagination_response.data:
             zones_response.append( ZoneResponse.model_validate(zone))
