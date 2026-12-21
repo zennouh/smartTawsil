@@ -11,6 +11,9 @@ class Livreur(Base):
         primary_key=True,
         default=uuid.uuid4,
     )
+    user_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("users.id"), unique=True, nullable=True
+    )
     name: Mapped[str] = mapped_column(
         String(200),
         nullable=False,
@@ -40,3 +43,4 @@ class Livreur(Base):
     colis: Mapped[list["Colis"]] = relationship(
         back_populates="livreur"
     )
+    user: Mapped["User | None"] = relationship(back_populates="delivery_person")

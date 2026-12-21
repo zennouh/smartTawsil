@@ -1,7 +1,7 @@
 from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field
-from app.modules.livreur.schemas import LivreurResponse
+from app.modules.delivery.schemas import LivreurResponse
 
 class ZoneCreate(BaseModel):
     name: str = Field(min_length=5)

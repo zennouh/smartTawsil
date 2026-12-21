@@ -51,7 +51,7 @@ Le système prend en charge quatre acteurs principaux :
 | Client expéditeur       | Création des demandes de livraison et consultation de ses colis.                            |
 | Destinataire            | Consultation du statut et de l'historique d'un colis via son numéro de suivi.               |
 
-**Remarque :** L'authentification n'est pas incluse dans cette version. L'identification des acteurs se fait à travers leurs identifiants dans les URLs.
+**Authentication:** managers sign in through `POST /auth/login` using their email in the OAuth2 `username` field. The API returns a bearer JWT containing the user id, role, issued-at date, and expiration date.
 
 ## ⚙️ Fonctionnalités principales
 
@@ -365,9 +365,23 @@ Créer un fichier `.env` à la racine du projet :
 
 ```env
 DATABASE_URL=postgresql://username:password@localhost:5432/smarttawsil
+JWT_SECRET_KEY=generate-a-unique-secret-for-each-environment
+JWT_EXPIRE_MINUTES=60
 ```
 
 Adapter les informations de connexion selon votre configuration PostgreSQL.
+
+Generate the JWT secret locally and never commit it:
+
+```bash
+python -c "import secrets; print(secrets.token_urlsafe(48))"
+```
+
+Create the first manager after running the migrations:
+
+```bash
+python -m app.scripts.create_manager --email admin@smartlogi.ma
+```
 
 ## 🗄️ Migrations de base de données
 

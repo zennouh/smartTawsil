@@ -31,6 +31,12 @@ class AccessDeniedException(SmartTawsilException):
         super().__init__(message, 403)
 
 
+class AuthenticationException(SmartTawsilException):
+
+    def __init__(self, message="Authentication failed"):
+        super().__init__(message, status.HTTP_401_UNAUTHORIZED)
+
+
 class BusinessRuleException(SmartTawsilException):
 
     def __init__(self, message="Business rule violation"):

@@ -5,6 +5,7 @@ from .exceptions import (
     NotFoundException,
     ConflictException, 
     AccessDeniedException,
+    AuthenticationException,
     BusinessRuleException
 )
 from .exception_handlers import general_exception_handler, smart_tawsil_exception_handler
