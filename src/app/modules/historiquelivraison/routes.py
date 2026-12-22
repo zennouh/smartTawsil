@@ -1,12 +1,16 @@
 from uuid import UUID
 
-from fastapi import APIRouter, status
+from fastapi import APIRouter, Depends, status
+
+from app.core.authorization import MANAGER_ROLE, require_roles
 
 from .dependencies import HistoriqueLivraisonServiceDep
 from .schemas import HistoriqueLivraisonCreate, HistoriqueLivraisonUpdate
 
 historique_livraison_router = APIRouter(
-    prefix="/historiques-livraisons", tags=["historiques-livraisons"]
+    prefix="/historiques-livraisons",
+    tags=["historiques-livraisons"],
+    dependencies=[Depends(require_roles(MANAGER_ROLE))],
 )
 
 

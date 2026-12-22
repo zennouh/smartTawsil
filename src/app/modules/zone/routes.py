@@ -1,12 +1,20 @@
 import uuid
 from typing import Literal
 
-from fastapi import APIRouter, status
+from fastapi import APIRouter, Depends, status
+
+from app.core.authorization import MANAGER_ROLE, require_roles
 
 from .dependencies import ZoneServiceDep
 from .schemas import ZoneCreate, ZoneUpdate
 
-zone_router = APIRouter(prefix="/zones", tags=["zones"])
+zone_router = APIRouter(
+    prefix="/zones",
+    tags=["zones"],
+    # Zones are operational configuration, so every zone endpoint is a
+    # manager action. Individual profile endpoints use owner checks instead.
+    dependencies=[Depends(require_roles(MANAGER_ROLE))],
+)
 
 
 @zone_router.get("")

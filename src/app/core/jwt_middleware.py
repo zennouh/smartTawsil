@@ -11,10 +11,7 @@ class JWTMiddleware:
     public_paths = frozenset({
         "/auth/login",
         "/auth/signup",
-        "/docs",
-        "/docs/oauth2-redirect",
-        "/openapi.json",
-        "/redoc",
+        "/docs"
     })
 
     def __init__(self, app: Callable[..., Awaitable[None]]) -> None:

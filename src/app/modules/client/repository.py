@@ -28,6 +28,10 @@ class ClientExpRepo:
     def get_client_expediteur_by_id(self, client_id: UUID) -> ClientExp | None:
         return self.db.get(ClientExp, client_id)
 
+    def get_client_expediteur_by_user_id(self, user_id: UUID) -> ClientExp | None:
+        stmt = select(ClientExp).where(ClientExp.user_id == user_id)
+        return self.db.scalar(stmt)
+
     def update_client_expediteur(
         self, client: ClientExp, client_update: ClientExpUpdate
     ) -> ClientExp:

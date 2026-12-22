@@ -34,6 +34,10 @@ class LivreurRepo:
     def get_livreur_by_id(self, livreur_id: UUID) -> Livreur | None:
         return self.db.get(Livreur, livreur_id)
 
+    def get_livreur_by_user_id(self, user_id: UUID) -> Livreur | None:
+        stmt = select(Livreur).where(Livreur.user_id == user_id)
+        return self.db.scalar(stmt)
+
 
     def update_livreur(
         self,

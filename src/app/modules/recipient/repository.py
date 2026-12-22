@@ -28,6 +28,10 @@ class DestinataireRepo:
     def get_destinataire_by_id(self, destinataire_id: UUID) -> Destinataire | None:
         return self.db.get(Destinataire, destinataire_id)
 
+    def get_destinataire_by_user_id(self, user_id: UUID) -> Destinataire | None:
+        stmt = select(Destinataire).where(Destinataire.user_id == user_id)
+        return self.db.scalar(stmt)
+
     def update_destinataire(
         self, destinataire: Destinataire, destinataire_update: DestinataireUpdate
     ) -> Destinataire:

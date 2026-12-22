@@ -1,14 +1,20 @@
 from typing import Literal
 from uuid import UUID
 
-from fastapi import APIRouter, status
+from fastapi import APIRouter, Depends, status
 
 from app.core import PrioriteEnum, StatutEnum
+from app.core.authorization import MANAGER_ROLE, require_roles
 
 from .dependencies import ColisServiceDep
 from .schemas import ColisCreate, ColisUpdate
 
-colis_router = APIRouter(prefix="/colis", tags=["colis"])
+colis_router = APIRouter(
+    prefix="/colis",
+    tags=["colis"],
+    # Parcel creation, assignment, and global search are operational actions.
+    dependencies=[Depends(require_roles(MANAGER_ROLE))],
+)
 
 
 @colis_router.get("")
