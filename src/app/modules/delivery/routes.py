@@ -1,62 +1,81 @@
+from typing import Literal
+from uuid import UUID
+
 from fastapi import APIRouter, status
 
-from .schemas import LivreurCreate, LivreurUpdate
+from app.core import PrioriteEnum, StatutEnum
 from app.core.authorization import ManagerUserDep
+from app.core.pagination import PaginationParamsDep, PaginationResponse
+from app.modules.colis.dependencies import ColisServiceDep
+from app.modules.colis.schemas import ColisResponse, ColisSortField
 
-from .dependencies import (
-    AccessibleLivreurDep,
-    CurrentLivreurDep,
-    LivreurServiceDep,
-)
-from .schemas import LivreurResponse
-import uuid
+from .dependencies import AccessibleLivreurDep, CurrentLivreurDep, LivreurServiceDep
+from .schemas import LivreurResponse, LivreurUpdate
 
 livreur_router = APIRouter(prefix="/livreurs", tags=["livreurs"])
 
-# manager
-@livreur_router.get("")
-def get_all(ser: LivreurServiceDep, _: ManagerUserDep):
-    return ser.get_all_livreurs()
+
+@livreur_router.get("", response_model=PaginationResponse[LivreurResponse])
+def get_all(
+    service: LivreurServiceDep,
+    _: ManagerUserDep,
+    pagination: PaginationParamsDep,
+    query: str | None = None,
+):
+    return service.get_all_livreurs(
+        query=query,
+        page=pagination.page,
+        page_size=pagination.page_size,
+    )
 
 
 @livreur_router.get("/me", response_model=LivreurResponse)
 def get_me(livreur: CurrentLivreurDep):
-    """Return the profile belonging to the authenticated delivery person."""
     return LivreurResponse.model_validate(livreur)
 
-#owner
-@livreur_router.get("/{livreur_id}")
-def get_one(
-    livreur_id: uuid.UUID,
-    ser: LivreurServiceDep,
-    _: AccessibleLivreurDep,
+
+@livreur_router.get("/{livreur_id}", response_model=LivreurResponse)
+def get_one(livreur: AccessibleLivreurDep):
+    return LivreurResponse.model_validate(livreur)
+
+
+@livreur_router.get(
+    "/{livreur_id}/colis",
+    response_model=PaginationResponse[ColisResponse],
+)
+def get_livreur_colis(
+    livreur: AccessibleLivreurDep,
+    colis_service: ColisServiceDep,
+    pagination: PaginationParamsDep,
+    statut: StatutEnum | None = None,
+    priorite: PrioriteEnum | None = None,
+    zone_id: UUID | None = None,
+    ville: str | None = None,
+    sort_by: ColisSortField = "date_creation",
+    order: Literal["asc", "desc"] = "desc",
 ):
-    return ser.get_livreur_by_id(livreur_id)
+    return colis_service.get_all_colis(
+        livreur_id=livreur.id,
+        statut=statut,
+        priorite=priorite,
+        zone_id=zone_id,
+        ville=ville,
+        sort_by=sort_by,
+        order=order,
+        page=pagination.page,
+        page_size=pagination.page_size,
+    )
 
-# #
-# @livreur_router.post("", status_code=status.HTTP_201_CREATED)
-# def create(livreur_data: LivreurCreate, ser: LivreurServiceDep):
-#     return ser.create_livreur(livreur_data)
-    
 
-
-# owner
-@livreur_router.patch("/{livreur_id}")
+@livreur_router.patch("/{livreur_id}", response_model=LivreurResponse)
 def update(
-    livreur_id: uuid.UUID,
     update_data: LivreurUpdate,
-    ser: LivreurServiceDep,
-    _: AccessibleLivreurDep,
+    livreur: AccessibleLivreurDep,
+    service: LivreurServiceDep,
 ):
-    return ser.update_livreur(livreur_id, update_data)
+    return service.update_livreur(livreur, update_data)
 
 
-#owner
 @livreur_router.delete("/{livreur_id}", status_code=status.HTTP_204_NO_CONTENT)
-def delete(
-    livreur_id: uuid.UUID,
-    ser: LivreurServiceDep,
-    _: ManagerUserDep,
-):
-    ser.delete_livreur(livreur_id)
-    return None
+def delete(livreur_id: UUID, service: LivreurServiceDep, _: ManagerUserDep):
+    service.delete_livreur(livreur_id)

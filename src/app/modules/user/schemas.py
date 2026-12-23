@@ -1,10 +1,13 @@
-from uuid import UUID
 from datetime import datetime
 from typing import Literal
+from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, EmailStr, Field, model_validator
+from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator, model_validator
+
+from app.core.security import MAX_PASSWORD_BYTES
 
 from .enum import SignupType, UserRole
+
 
 class UserResponse(BaseModel):
     id: UUID
@@ -23,19 +26,25 @@ class TokenResponse(BaseModel):
 class SignupRequest(BaseModel):
     """Details shared by all self-service account types.
 
-    ``adress`` is intentionally spelled to match the existing client and
-    recipient database columns and API schemas.
+    ``adress`` matches the existing client and recipient DB columns and schemas.
     """
 
     type: SignupType
     email: EmailStr
-    password: str = Field(min_length=8, max_length=128)
+    password: str = Field(min_length=8, max_length=72)
     name: str = Field(min_length=2, max_length=200)
     last_name: str = Field(min_length=2, max_length=200)
     telephone: str = Field(min_length=9, max_length=200)
     adress: str | None = Field(default=None, min_length=1, max_length=200)
     vehicule: str | None = Field(default=None, min_length=1, max_length=200)
     zone_id: UUID | None = None
+
+    @field_validator("password")
+    @classmethod
+    def validate_password_bytes(cls, value: str) -> str:
+        if len(value.encode("utf-8")) > MAX_PASSWORD_BYTES:
+            raise ValueError(f"password cannot exceed {MAX_PASSWORD_BYTES} bytes")
+        return value
 
     @model_validator(mode="after")
     def validate_type_details(self) -> "SignupRequest":

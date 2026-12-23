@@ -1,58 +1,59 @@
-
 from uuid import UUID
 
-from sqlalchemy import select
-from sqlalchemy.orm import Session, selectinload
+from sqlalchemy import or_, select
+
+from app.core import StatutEnum
+from app.core.pagination import PaginationResponse
+from app.core.repository import BaseRepository
+from app.modules.colis.model import Colis
+from app.modules.zone.model import Zone
 
 from .model import Livreur
-from .schemas import LivreurCreate, LivreurUpdate
-
-class LivreurRepo:
-    
-    db: Session
-    
-    def __init__(self, db: Session):
-        self.db = db
-        
-    def create_livreur(self, livreur_data: LivreurCreate) -> Livreur:
-        livreur = Livreur(**livreur_data.model_dump())
-        self.db.add(livreur)
-        self.db.commit()
-        self.db.refresh(livreur)
-        return livreur
 
 
-    def get_all_livreurs(self) -> list[Livreur]:
-        stmt = select(Livreur).options(
-            selectinload(Livreur.zone),
-        )
-        result = self.db.scalars(stmt).all()
-        return list(result)
+class LivreurRepo(BaseRepository[Livreur]):
+    model = Livreur
 
+    def get_by_user_id(self, user_id: UUID) -> Livreur | None:
+        return self.db.scalar(select(Livreur).where(Livreur.user_id == user_id))
 
-
-    def get_livreur_by_id(self, livreur_id: UUID) -> Livreur | None:
-        return self.db.get(Livreur, livreur_id)
-
-    def get_livreur_by_user_id(self, user_id: UUID) -> Livreur | None:
-        stmt = select(Livreur).where(Livreur.user_id == user_id)
-        return self.db.scalar(stmt)
-
-
-    def update_livreur(
+    def list_livreurs(
         self,
-        livreur: Livreur,
-        livreur_update: LivreurUpdate
-    ) -> Livreur:
+        *,
+        query: str | None = None,
+        page: int = 1,
+        page_size: int = 10,
+    ) -> PaginationResponse[Livreur]:
+        stmt = select(Livreur).order_by(Livreur.name.asc(), Livreur.last_name.asc())
+        if query:
+            stmt = stmt.where(
+                or_(
+                    Livreur.name.icontains(query),
+                    Livreur.last_name.icontains(query),
+                    Livreur.telephone.icontains(query),
+                    Livreur.vehicule.icontains(query),
+                )
+            )
+        return self.get_paginated(page, page_size, stmt)
 
-        update_data = livreur_update.model_dump(exclude_unset=True)
-        for key, value in update_data.items():
-            setattr(livreur, key, value)
-        self.db.commit()
-        self.db.refresh(livreur)
-        return livreur
+    def zone_exists(self, zone_id: UUID) -> bool:
+        return self.db.get(Zone, zone_id) is not None
 
+    def has_colis(self, livreur_id: UUID) -> bool:
+        return (
+            self.db.scalar(
+                select(Colis.id).where(Colis.id_livreur == livreur_id).limit(1)
+            )
+            is not None
+        )
 
-    def delete_livreur(self, livreur: Livreur) -> None:
-        self.db.delete(livreur)
-        self.db.commit()
+    def has_undelivered_colis(self, livreur_id: UUID) -> bool:
+        stmt = (
+            select(Colis.id)
+            .where(
+                Colis.id_livreur == livreur_id,
+                Colis.statut != StatutEnum.LIVRE.value,
+            )
+            .limit(1)
+        )
+        return self.db.scalar(stmt) is not None

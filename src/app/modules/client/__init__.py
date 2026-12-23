@@ -1,3 +1,4 @@
 from .model import ClientExp
-from .routes import client_expediteur_router
-from .schemas import ClientExpCreate, ClientExpUpdate, ClientExpResponse
+from .schemas import ClientExpCreate, ClientExpResponse, ClientExpUpdate
+
+__all__ = ["ClientExp", "ClientExpCreate", "ClientExpResponse", "ClientExpUpdate"]

@@ -1,85 +1,35 @@
-
 from uuid import UUID
 
 from sqlalchemy import select
-from sqlalchemy.orm import Session, selectinload
+from sqlalchemy.orm import selectinload
+
+from app.core.pagination import PaginationResponse
+from app.core.repository import BaseRepository
+from app.modules.colis.model import Colis
+from app.modules.delivery.model import Livreur
 
 from .model import Zone
-from .schemas import ZoneCreate, ZoneUpdate
-from app.core.pagination import PaginationResponse, paginate
-
-class ZoneRepo:
-    
-    db: Session
-    
-    def __init__(self, db: Session):
-        self.db = db
-        
-    def create_zone(self, zone_data: ZoneCreate) -> Zone:
-        zone = Zone(**zone_data.model_dump())
-
-        self.db.add(zone)
-        self.db.commit()
-        self.db.refresh(zone)
-
-        return zone
 
 
-    def update_zone(self, zone: Zone, zone_update: ZoneUpdate) -> Zone:
-        update_data = zone_update.model_dump(exclude_unset=True)
+class ZoneRepo(BaseRepository[Zone]):
+    model = Zone
 
-        for key, value in update_data.items():
-            setattr(zone, key, value)
-
-        self.db.commit()
-        self.db.refresh(zone)
-
-        return zone
-
-
-
-
-    def search_zones(self, query: str, order: str = "asc", page: int = 1, page_size: int = 10) -> PaginationResponse[Zone]:
-        stmt = select(Zone).options(
-            selectinload(Zone.livreurs),
-            selectinload(Zone.colis),
-        ).filter(Zone.name.contains(query)).order_by(Zone.name.asc() if order == "asc" else Zone.name.desc())
-
-        paginated_result = paginate(self.db, stmt, page, page_size)
-        return paginated_result
-
-
-    def get_all_zones(self, page: int = 1, page_size: int = 10, order: str = "asc") -> PaginationResponse[Zone]:
-        stmt = select(Zone).options(
-            selectinload(Zone.livreurs),
-            selectinload(Zone.colis),
-        ).order_by(Zone.name.asc() if order == "asc" else Zone.name.desc())
-        
-        paginated_result = paginate(self.db, stmt, page, page_size)
-        return paginated_result
-
-
-    def get_zone_by_id(self, zone_id: UUID) -> Zone | None:
-        return self.db.get(Zone, zone_id)
-
-
-    def update_zone(
+    def list_zones(
         self,
-        zone: Zone,
-        zone_update: ZoneUpdate
-    ) -> Zone:
+        *,
+        query: str | None = None,
+        order: str = "asc",
+        page: int = 1,
+        page_size: int = 10,
+    ) -> PaginationResponse[Zone]:
+        order_col = Zone.name.asc() if order == "asc" else Zone.name.desc()
+        stmt = select(Zone).options(selectinload(Zone.livreurs)).order_by(order_col)
+        if query:
+            stmt = stmt.where(Zone.name.icontains(query))
+        return self.get_paginated(page, page_size, stmt)
 
-        update_data = zone_update.model_dump(exclude_unset=True)
+    def has_livreurs(self, zone_id: UUID) -> bool:
+        return self.db.scalar(select(Livreur.id).where(Livreur.zone_id == zone_id).limit(1)) is not None
 
-        for key, value in update_data.items():
-            setattr(zone, key, value)
-
-        self.db.commit()
-        self.db.refresh(zone)
-
-        return zone
-
-
-    def delete_zone(self, zone: Zone) -> None:
-        self.db.delete(zone)
-        self.db.commit()
+    def has_colis(self, zone_id: UUID) -> bool:
+        return self.db.scalar(select(Colis.id).where(Colis.id_zone == zone_id).limit(1)) is not None

@@ -3,13 +3,10 @@ from uuid import UUID
 
 from fastapi import Depends
 
-from app.core import NotFoundException
-from app.core.authorization import (
-    CLIENT_ROLE,
-    CurrentUserDep,
-    require_manager_or_owner,
-)
+from app.core import AccessDeniedException, NotFoundException
+from app.core.authorization import CurrentUserDep, require_manager_or_owner
 from app.core.database import DbSession
+from app.core.enum import UserRole
 
 from .model import ClientExp
 from .repository import ClientExpRepo
@@ -30,11 +27,13 @@ def get_accessible_client(
     repository: ClientExpRepositoryDep,
     current_user: CurrentUserDep,
 ) -> ClientExp:
-    client = repository.get_client_expediteur_by_id(client_id)
+    client = repository.get_by_id(client_id)
     if client is None:
-        raise NotFoundException(f"There is no client expediteur with this id: {client_id}")
+        raise NotFoundException(
+            f"There is no client expediteur with this id: {client_id}"
+        )
 
-    require_manager_or_owner(current_user, client.user_id, CLIENT_ROLE)
+    require_manager_or_owner(current_user, client.user_id, UserRole.CLIENT)
     return client
 
 
@@ -45,12 +44,10 @@ def get_current_client(
     repository: ClientExpRepositoryDep,
     current_user: CurrentUserDep,
 ) -> ClientExp:
-    if current_user.role != CLIENT_ROLE:
-        from app.core import AccessDeniedException
-
+    if current_user.role != UserRole.CLIENT:
         raise AccessDeniedException("Only client accounts have a client profile")
 
-    client = repository.get_client_expediteur_by_user_id(current_user.id)
+    client = repository.get_by_user_id(current_user.id)
     if client is None:
         raise NotFoundException("Client profile not found")
     return client

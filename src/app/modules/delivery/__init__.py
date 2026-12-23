@@ -1,3 +1,4 @@
 from .model import Livreur
-from .routes import livreur_router
-from .schemas import LivreurCreate, LivreurUpdate, LivreurResponse
+from .schemas import LivreurCreate, LivreurResponse, LivreurUpdate
+
+__all__ = ["Livreur", "LivreurCreate", "LivreurResponse", "LivreurUpdate"]

@@ -1,73 +1,69 @@
-
 from uuid import UUID
 
-from app.core.pagination import PaginationResponse
-from app.modules.zone.model import Zone
+from sqlalchemy.exc import IntegrityError
 
+from app.core import ConflictException, NotFoundException
+from app.core.pagination import PaginationResponse
+
+from .model import Zone
 from .repository import ZoneRepo
-from app.core import NotFoundException
 from .schemas import ZoneCreate, ZoneResponse, ZoneUpdate
 
+
 class ZoneService:
-    
-    repo: ZoneRepo
-    def __init__(self, repo: ZoneRepo):
+    def __init__(self, repo: ZoneRepo) -> None:
         self.repo = repo
-    
-    def create_zone(self, zone_data: ZoneCreate)-> ZoneResponse:
-        zone = self.repo.create_zone(zone_data)
-        response = ZoneResponse.model_validate(zone)
-        return response
 
-    def search_zones(self, query: str, order: str = "asc", page: int = 1, page_size: int = 10)-> PaginationResponse[ZoneResponse]:
-        pagination_response: PaginationResponse[Zone] = self.repo.search_zones(query, order, page, page_size)
-        zones_response = []
-        for zone in pagination_response.data:
-            zones_response.append( ZoneResponse.model_validate(zone))
-        pagination_response.data = zones_response    
-        return pagination_response
-
-    def get_all_zones(self, page: int = 1, page_size: int = 10, order: str = "asc")-> PaginationResponse[ZoneResponse]:
-        pagination_response: PaginationResponse[Zone] = self.repo.get_all_zones(page, page_size, order)
-        zones_response = []
-        for zone in pagination_response.data:
-            zones_response.append( ZoneResponse.model_validate(zone))
-        pagination_response.data = zones_response    
-        return pagination_response
-
-
-    def get_zone_by_id(self, zone_id: UUID):
-        zone = self.repo.get_zone_by_id(zone_id)
-
+    def _get_or_404(self, zone_id: UUID) -> Zone:
+        zone = self.repo.get_by_id(zone_id)
         if zone is None:
-            raise NotFoundException(
-                f"There is no zone with this id: {zone_id}"
-            )
-
+            raise NotFoundException(f"There is no zone with this id: {zone_id}")
         return zone
 
+    def create_zone(self, zone_data: ZoneCreate) -> ZoneResponse:
+        try:
+            zone = self.repo.create(zone_data.model_dump())
+        except IntegrityError as exc:
+            self.repo.rollback()
+            raise ConflictException(
+                "A zone with this name or code_postal already exists."
+            ) from exc
+        return ZoneResponse.model_validate(zone)
 
-    def update_zone(
+    def get_all_zones(
         self,
-        zone_id: UUID,
-        zone_update: ZoneUpdate
-    )-> ZoneResponse:
-        zone = self.repo.get_zone_by_id(zone_id)
+        *,
+        query: str | None = None,
+        order: str = "asc",
+        page: int = 1,
+        page_size: int = 10,
+    ) -> PaginationResponse[ZoneResponse]:
+        result = self.repo.list_zones(
+            query=query,
+            order=order,
+            page=page,
+            page_size=page_size,
+        )
+        return result.to_schema(ZoneResponse)
 
-        if zone is None:
-            raise NotFoundException(
-                f"There is no zone with this id: {zone_id}"
-            )
-        zone_response = self.repo.update_zone(zone, zone_update)
-        return ZoneResponse.model_validate(zone_response)
+    def get_zone_by_id(self, zone_id: UUID) -> ZoneResponse:
+        return ZoneResponse.model_validate(self._get_or_404(zone_id))
 
+    def update_zone(self, zone_id: UUID, zone_update: ZoneUpdate) -> ZoneResponse:
+        zone = self._get_or_404(zone_id)
+        try:
+            updated = self.repo.update(zone, zone_update.model_dump(exclude_unset=True))
+        except IntegrityError as exc:
+            self.repo.rollback()
+            raise ConflictException(
+                "A zone with this name or code_postal already exists."
+            ) from exc
+        return ZoneResponse.model_validate(updated)
 
     def delete_zone(self, zone_id: UUID) -> None:
-            zone = self.repo.get_zone_by_id(zone_id)
-
-            if zone is None:
-                raise NotFoundException(
-                    f"There is no zone with this id: {zone_id}"
-                )
-
-            self.repo.delete_zone(zone)
+        zone = self._get_or_404(zone_id)
+        if self.repo.has_livreurs(zone_id):
+            raise ConflictException("Cannot delete a zone that still has delivery persons.")
+        if self.repo.has_colis(zone_id):
+            raise ConflictException("Cannot delete a zone that is linked to parcels.")
+        self.repo.delete(zone)

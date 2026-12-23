@@ -1,6 +1,12 @@
 from enum import Enum
 
 
+class UserRole(str, Enum):
+    MANAGER = "MANAGER"
+    DELIVERY_PERSON = "DELIVERY_PERSON"
+    CLIENT = "CLIENT"
+    RECIPIENT = "RECIPIENT"
+
 
 class StatutEnum(str, Enum):
     CREE = "CREE"

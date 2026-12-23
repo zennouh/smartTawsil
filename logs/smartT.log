@@ -6166,3 +6166,1049 @@ Traceback (most recent call last):
 TypeError: Response.__call__() missing 1 required positional argument: 'send'
 2026-12-21 20:17:48,661 | INFO     | httpx2 | HTTP Request: GET http://testserver/zones "HTTP/1.1 500 Internal Server Error"
 2026-12-21 20:17:48,791 | INFO     | httpx2 | HTTP Request: GET http://testserver/openapi.json "HTTP/1.1 200 OK"
+2026-12-23 12:06:54,672 | INFO     | app.main | Smart Tawsile application started
+2026-12-23 17:24:42,467 | INFO     | sqlalchemy.engine.Engine | select pg_catalog.version()
+2026-12-23 17:24:42,468 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-23 17:24:42,499 | INFO     | sqlalchemy.engine.Engine | select current_schema()
+2026-12-23 17:24:42,499 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-23 17:24:42,503 | INFO     | sqlalchemy.engine.Engine | show standard_conforming_strings
+2026-12-23 17:24:42,503 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-23 17:24:42,548 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-12-23 17:24:42,583 | INFO     | sqlalchemy.engine.Engine | SELECT users.id, users.email, users.password_hash, users.role, users.created_at 
+FROM users 
+WHERE users.email = %(email_1)s::VARCHAR
+2026-12-23 17:24:42,583 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00065s] {'email_1': 'test@example.com'}
+2026-12-23 17:24:42,591 | INFO     | sqlalchemy.engine.Engine | ROLLBACK
+2026-12-23 17:24:42,593 | ERROR    | app.core.exception_handlers | Unhandled exception occurred
+Traceback (most recent call last):
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1977, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 1192, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\psycopg\cursor.py", line 117, in execute
+    raise ex.with_traceback(None)
+psycopg.errors.UndefinedTable: relation "users" does not exist
+LINE 2: FROM users 
+             ^
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 164, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\src\app\core\jwt_middleware.py", line 27, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 2965, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 1922, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 3051, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 1951, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 1379, in handle
+    await effective_context.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 179, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 165, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 769, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 390, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+        _run_sync_endpoint, function=dependant.call, arguments=values
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\telemetry\_api.py", line 251, in _run_sync_endpoint
+    return function(**arguments)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\src\app\modules\user\routes.py", line 14, in signup
+    return service.signup(signup_data)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\src\app\modules\user\service.py", line 36, in signup
+    if self.repo.get_by_email(email) is not None:
+       ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\src\app\modules\user\repository.py", line 36, in get_by_email
+    return self.db.scalar(stmt)
+           ~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2616, in scalar
+    return self._execute_internal(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        statement,
+        ^^^^^^^^^^
+    ...<4 lines>...
+        **kw,
+        ^^^^^
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2445, in _execute_internal
+    compile_state_cls.orm_execute_statement(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self,
+        ^^^^^
+    ...<4 lines>...
+        conn,
+        ^^^^^
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\orm\context.py", line 367, in orm_execute_statement
+    result = conn.execute(
+        statement, params or {}, execution_options=execution_options
+    )
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1494, in execute
+    return meth(
+        self,
+        distilled_parameters,
+        execution_options or NO_OPTIONS,
+    )
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\sql\elements.py", line 534, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self, distilled_params, execution_options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1714, in _execute_clauseelement
+    ret = self._execute_context(
+        dialect,
+    ...<9 lines>...
+        param_dict=param_dict,
+    )
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1868, in _execute_context
+    return self._exec_single_context(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        dialect, context, statement, parameters
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1996, in _exec_single_context
+    self._handle_dbapi_exception(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        e, str_statement, effective_parameters, cursor, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2351, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1977, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 1192, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\psycopg\cursor.py", line 117, in execute
+    raise ex.with_traceback(None)
+sqlalchemy.exc.ProgrammingError: (psycopg.errors.UndefinedTable) relation "users" does not exist
+LINE 2: FROM users 
+             ^
+[SQL: SELECT users.id, users.email, users.password_hash, users.role, users.created_at 
+FROM users 
+WHERE users.email = %(email_1)s::VARCHAR]
+[parameters: {'email_1': 'test@example.com'}]
+(Background on this error at: https://sqlalche.me/e/21/f405)
+2026-12-23 17:24:58,967 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-12-23 17:24:58,968 | INFO     | sqlalchemy.engine.Engine | SELECT users.id, users.email, users.password_hash, users.role, users.created_at 
+FROM users 
+WHERE users.email = %(email_1)s::VARCHAR
+2026-12-23 17:24:58,968 | INFO     | sqlalchemy.engine.Engine | [cached since 16.39s ago] {'email_1': 'test@example.com'}
+2026-12-23 17:24:58,970 | INFO     | sqlalchemy.engine.Engine | ROLLBACK
+2026-12-23 17:24:58,971 | ERROR    | app.core.exception_handlers | Unhandled exception occurred
+Traceback (most recent call last):
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1977, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 1192, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\psycopg\cursor.py", line 117, in execute
+    raise ex.with_traceback(None)
+psycopg.errors.UndefinedTable: relation "users" does not exist
+LINE 2: FROM users 
+             ^
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 164, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\src\app\core\jwt_middleware.py", line 27, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 2965, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 1922, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 3051, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 1951, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 1379, in handle
+    await effective_context.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 179, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 165, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 769, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 390, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+        _run_sync_endpoint, function=dependant.call, arguments=values
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\telemetry\_api.py", line 251, in _run_sync_endpoint
+    return function(**arguments)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\src\app\modules\user\routes.py", line 14, in signup
+    return service.signup(signup_data)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\src\app\modules\user\service.py", line 36, in signup
+    if self.repo.get_by_email(email) is not None:
+       ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\src\app\modules\user\repository.py", line 36, in get_by_email
+    return self.db.scalar(stmt)
+           ~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2616, in scalar
+    return self._execute_internal(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        statement,
+        ^^^^^^^^^^
+    ...<4 lines>...
+        **kw,
+        ^^^^^
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2445, in _execute_internal
+    compile_state_cls.orm_execute_statement(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self,
+        ^^^^^
+    ...<4 lines>...
+        conn,
+        ^^^^^
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\orm\context.py", line 367, in orm_execute_statement
+    result = conn.execute(
+        statement, params or {}, execution_options=execution_options
+    )
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1494, in execute
+    return meth(
+        self,
+        distilled_parameters,
+        execution_options or NO_OPTIONS,
+    )
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\sql\elements.py", line 534, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self, distilled_params, execution_options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1714, in _execute_clauseelement
+    ret = self._execute_context(
+        dialect,
+    ...<9 lines>...
+        param_dict=param_dict,
+    )
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1868, in _execute_context
+    return self._exec_single_context(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        dialect, context, statement, parameters
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1996, in _exec_single_context
+    self._handle_dbapi_exception(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        e, str_statement, effective_parameters, cursor, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2351, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1977, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 1192, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\psycopg\cursor.py", line 117, in execute
+    raise ex.with_traceback(None)
+sqlalchemy.exc.ProgrammingError: (psycopg.errors.UndefinedTable) relation "users" does not exist
+LINE 2: FROM users 
+             ^
+[SQL: SELECT users.id, users.email, users.password_hash, users.role, users.created_at 
+FROM users 
+WHERE users.email = %(email_1)s::VARCHAR]
+[parameters: {'email_1': 'test@example.com'}]
+(Background on this error at: https://sqlalche.me/e/21/f405)
+2026-12-23 17:25:32,239 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-12-23 17:25:32,239 | INFO     | sqlalchemy.engine.Engine | SELECT users.id, users.email, users.password_hash, users.role, users.created_at 
+FROM users 
+WHERE users.email = %(email_1)s::VARCHAR
+2026-12-23 17:25:32,240 | INFO     | sqlalchemy.engine.Engine | [cached since 49.66s ago] {'email_1': 'test@example.com'}
+2026-12-23 17:25:32,241 | INFO     | sqlalchemy.engine.Engine | ROLLBACK
+2026-12-23 17:25:32,242 | ERROR    | app.core.exception_handlers | Unhandled exception occurred
+Traceback (most recent call last):
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1977, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 1192, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\psycopg\cursor.py", line 117, in execute
+    raise ex.with_traceback(None)
+psycopg.errors.UndefinedTable: relation "users" does not exist
+LINE 2: FROM users 
+             ^
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 164, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\src\app\core\jwt_middleware.py", line 27, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 2965, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 1922, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 3051, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 1951, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 1379, in handle
+    await effective_context.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 179, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 165, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 769, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 390, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+        _run_sync_endpoint, function=dependant.call, arguments=values
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\telemetry\_api.py", line 251, in _run_sync_endpoint
+    return function(**arguments)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\src\app\modules\user\routes.py", line 14, in signup
+    return service.signup(signup_data)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\src\app\modules\user\service.py", line 36, in signup
+    if self.repo.get_by_email(email) is not None:
+       ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\src\app\modules\user\repository.py", line 36, in get_by_email
+    return self.db.scalar(stmt)
+           ~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2616, in scalar
+    return self._execute_internal(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        statement,
+        ^^^^^^^^^^
+    ...<4 lines>...
+        **kw,
+        ^^^^^
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2445, in _execute_internal
+    compile_state_cls.orm_execute_statement(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self,
+        ^^^^^
+    ...<4 lines>...
+        conn,
+        ^^^^^
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\orm\context.py", line 367, in orm_execute_statement
+    result = conn.execute(
+        statement, params or {}, execution_options=execution_options
+    )
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1494, in execute
+    return meth(
+        self,
+        distilled_parameters,
+        execution_options or NO_OPTIONS,
+    )
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\sql\elements.py", line 534, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self, distilled_params, execution_options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1714, in _execute_clauseelement
+    ret = self._execute_context(
+        dialect,
+    ...<9 lines>...
+        param_dict=param_dict,
+    )
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1868, in _execute_context
+    return self._exec_single_context(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        dialect, context, statement, parameters
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1996, in _exec_single_context
+    self._handle_dbapi_exception(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        e, str_statement, effective_parameters, cursor, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2351, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1977, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 1192, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\psycopg\cursor.py", line 117, in execute
+    raise ex.with_traceback(None)
+sqlalchemy.exc.ProgrammingError: (psycopg.errors.UndefinedTable) relation "users" does not exist
+LINE 2: FROM users 
+             ^
+[SQL: SELECT users.id, users.email, users.password_hash, users.role, users.created_at 
+FROM users 
+WHERE users.email = %(email_1)s::VARCHAR]
+[parameters: {'email_1': 'test@example.com'}]
+(Background on this error at: https://sqlalche.me/e/21/f405)
+2026-12-23 17:27:27,281 | INFO     | app.main | Smart Tawsile application started
+2026-12-23 17:27:29,365 | INFO     | sqlalchemy.engine.Engine | select pg_catalog.version()
+2026-12-23 17:27:29,366 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-23 17:27:29,369 | INFO     | sqlalchemy.engine.Engine | select current_schema()
+2026-12-23 17:27:29,370 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-23 17:27:29,373 | INFO     | sqlalchemy.engine.Engine | show standard_conforming_strings
+2026-12-23 17:27:29,373 | INFO     | sqlalchemy.engine.Engine | [raw sql] {}
+2026-12-23 17:27:29,378 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-12-23 17:27:29,420 | INFO     | sqlalchemy.engine.Engine | SELECT users.id, users.email, users.password_hash, users.role, users.created_at 
+FROM users 
+WHERE users.email = %(email_1)s::VARCHAR
+2026-12-23 17:27:29,422 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00207s] {'email_1': 'test@example.com'}
+2026-12-23 17:27:29,845 | INFO     | sqlalchemy.engine.Engine | INSERT INTO users (id, email, password_hash, role, created_at) VALUES (%(id)s::UUID, %(email)s::VARCHAR, %(password_hash)s::VARCHAR, %(role)s, %(created_at)s::TIMESTAMP WITH TIME ZONE)
+2026-12-23 17:27:29,846 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00087s] {'id': UUID('ea6ff1a4-51ef-44d5-bc12-c57e3737f01a'), 'email': 'test@example.com', 'password_hash': '$2b$12$sAZtyb5s8jzYD3rD95xYbO.7a7TyS/V1bOzKjffT4FKVTM2.LepZW', 'role': 'CLIENT', 'created_at': datetime.datetime(2026, 12, 23, 17, 27, 29, 845304, tzinfo=datetime.timezone.utc)}
+2026-12-23 17:27:29,851 | INFO     | sqlalchemy.engine.Engine | INSERT INTO client_expediteurs (id, user_id, name, last_name, email, telephone, adress) VALUES (%(id)s::UUID, %(user_id)s::UUID, %(name)s::VARCHAR, %(last_name)s::VARCHAR, %(email)s::VARCHAR, %(telephone)s::VARCHAR, %(adress)s::VARCHAR)
+2026-12-23 17:27:29,852 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00156s] {'id': UUID('f491d408-d3b1-443c-a061-e09e466537a5'), 'user_id': UUID('ea6ff1a4-51ef-44d5-bc12-c57e3737f01a'), 'name': 'Test', 'last_name': 'User', 'email': 'test@example.com', 'telephone': '0612345678', 'adress': '123 Test Street'}
+2026-12-23 17:27:29,862 | INFO     | sqlalchemy.engine.Engine | COMMIT
+2026-12-23 17:27:29,866 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-12-23 17:27:29,873 | INFO     | sqlalchemy.engine.Engine | SELECT users.id, users.email, users.password_hash, users.role, users.created_at 
+FROM users 
+WHERE users.id = %(pk_1)s::UUID
+2026-12-23 17:27:29,874 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00140s] {'pk_1': UUID('ea6ff1a4-51ef-44d5-bc12-c57e3737f01a')}
+2026-12-23 17:27:29,891 | INFO     | sqlalchemy.engine.Engine | ROLLBACK
+2026-12-23 19:45:58,789 | INFO     | app.main | Smart Tawsile application started
+2026-12-23 19:46:11,017 | INFO     | app.main | Smart Tawsile application started
+2026-12-23 19:47:13,742 | INFO     | app.main | Smart Tawsile application started
+2026-12-23 19:47:18,247 | INFO     | app.main | Smart Tawsile application started
+2026-12-23 19:47:34,812 | INFO     | app.main | Smart Tawsile application started
+2026-12-23 19:54:39,573 | INFO     | app.main | Smart Tawsile application started
+2026-12-23 19:55:08,486 | INFO     | app.main | SmartTawsil application started
+2026-12-23 19:55:12,942 | INFO     | app.main | SmartTawsil application started
+2026-12-23 19:55:33,211 | INFO     | app.main | SmartTawsil application started
+2026-12-23 19:55:33,522 | INFO     | httpx2 | HTTP Request: GET http://testserver/openapi.json "HTTP/1.1 200 OK"
+2026-12-23 19:55:33,531 | INFO     | httpx2 | HTTP Request: GET http://testserver/docs "HTTP/1.1 200 OK"
+2026-12-23 19:55:33,538 | INFO     | httpx2 | HTTP Request: GET http://testserver/redoc "HTTP/1.1 200 OK"
+2026-12-23 19:55:33,543 | INFO     | httpx2 | HTTP Request: GET http://testserver/openapi.json "HTTP/1.1 200 OK"
+2026-12-23 19:55:33,552 | WARNING  | app.core.exception_handlers | Request rejected (401) on GET /zones: Missing bearer token
+2026-12-23 19:55:33,553 | INFO     | httpx2 | HTTP Request: GET http://testserver/zones "HTTP/1.1 401 Unauthorized"
+2026-12-23 19:55:33,560 | WARNING  | app.core.exception_handlers | Request rejected (401) on GET /zones: Invalid or expired token
+2026-12-23 19:55:33,560 | INFO     | httpx2 | HTTP Request: GET http://testserver/zones "HTTP/1.1 401 Unauthorized"
+2026-12-23 19:55:33,569 | WARNING  | app.core.exception_handlers | Request rejected (401) on GET /zones: Invalid or expired token
+2026-12-23 19:55:33,569 | INFO     | httpx2 | HTTP Request: GET http://testserver/zones "HTTP/1.1 401 Unauthorized"
+2026-12-23 19:55:34,407 | WARNING  | app.core.exception_handlers | Request rejected (401) on POST /auth/login: Invalid email or password
+2026-12-23 19:55:34,408 | INFO     | httpx2 | HTTP Request: POST http://testserver/auth/login "HTTP/1.1 401 Unauthorized"
+2026-12-23 19:55:34,866 | INFO     | httpx2 | HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+2026-12-23 19:55:34,884 | INFO     | httpx2 | HTTP Request: GET http://testserver/zones?page=0 "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 19:55:34,894 | INFO     | httpx2 | HTTP Request: GET http://testserver/zones?page_size=0 "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 19:55:34,909 | INFO     | httpx2 | HTTP Request: GET http://testserver/zones?page_size=101 "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 19:55:34,936 | INFO     | httpx2 | HTTP Request: POST http://testserver/zones "HTTP/1.1 201 Created"
+2026-12-23 19:55:34,951 | INFO     | httpx2 | HTTP Request: GET http://testserver/zones/c4559240-2691-4b33-a73f-521932028b1f "HTTP/1.1 200 OK"
+2026-12-23 19:55:34,979 | INFO     | httpx2 | HTTP Request: GET http://testserver/zones?query=casa&order=desc "HTTP/1.1 200 OK"
+2026-12-23 19:55:34,994 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/zones/c4559240-2691-4b33-a73f-521932028b1f "HTTP/1.1 200 OK"
+2026-12-23 19:55:35,010 | INFO     | httpx2 | HTTP Request: POST http://testserver/auth/signup "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 19:55:35,025 | WARNING  | app.core.exception_handlers | Request rejected (404) on POST /auth/signup: There is no zone with this id: e6c2142d-0ea6-45a1-b736-0ac3f38f9617
+2026-12-23 19:55:35,026 | INFO     | httpx2 | HTTP Request: POST http://testserver/auth/signup "HTTP/1.1 404 Not Found"
+2026-12-23 19:55:35,428 | INFO     | httpx2 | HTTP Request: POST http://testserver/auth/signup "HTTP/1.1 201 Created"
+2026-12-23 19:55:35,444 | WARNING  | app.core.exception_handlers | Request rejected (409) on POST /auth/signup: A user with this email already exists.
+2026-12-23 19:55:35,445 | INFO     | httpx2 | HTTP Request: POST http://testserver/auth/signup "HTTP/1.1 409 Conflict"
+2026-12-23 19:55:35,810 | INFO     | httpx2 | HTTP Request: POST http://testserver/auth/signup "HTTP/1.1 201 Created"
+2026-12-23 19:55:36,330 | INFO     | httpx2 | HTTP Request: POST http://testserver/auth/signup "HTTP/1.1 201 Created"
+2026-12-23 19:55:36,744 | INFO     | httpx2 | HTTP Request: POST http://testserver/auth/signup "HTTP/1.1 201 Created"
+2026-12-23 19:55:36,765 | INFO     | httpx2 | HTTP Request: GET http://testserver/clients/me "HTTP/1.1 200 OK"
+2026-12-23 19:55:36,786 | INFO     | httpx2 | HTTP Request: GET http://testserver/destinataires/me "HTTP/1.1 200 OK"
+2026-12-23 19:55:36,809 | INFO     | httpx2 | HTTP Request: GET http://testserver/livreurs/me "HTTP/1.1 200 OK"
+2026-12-23 19:55:36,820 | WARNING  | app.core.exception_handlers | Request rejected (403) on GET /livreurs/me: Only delivery accounts have a delivery profile
+2026-12-23 19:55:36,821 | INFO     | httpx2 | HTTP Request: GET http://testserver/livreurs/me "HTTP/1.1 403 Forbidden"
+2026-12-23 19:55:36,844 | WARNING  | app.core.exception_handlers | Request rejected (403) on GET /clients/me: Only client accounts have a client profile
+2026-12-23 19:55:36,844 | INFO     | httpx2 | HTTP Request: GET http://testserver/clients/me "HTTP/1.1 403 Forbidden"
+2026-12-23 19:55:36,862 | WARNING  | app.core.exception_handlers | Request rejected (403) on GET /destinataires/me: Only recipient accounts have a recipient profile
+2026-12-23 19:55:36,863 | INFO     | httpx2 | HTTP Request: GET http://testserver/destinataires/me "HTTP/1.1 403 Forbidden"
+2026-12-23 19:55:36,888 | INFO     | httpx2 | HTTP Request: GET http://testserver/clients/e65cf516-aada-4d0a-ab09-2b34007a63c0 "HTTP/1.1 200 OK"
+2026-12-23 19:55:36,916 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/clients/e65cf516-aada-4d0a-ab09-2b34007a63c0 "HTTP/1.1 200 OK"
+2026-12-23 19:55:36,957 | WARNING  | app.core.exception_handlers | Request rejected (403) on GET /clients/e65cf516-aada-4d0a-ab09-2b34007a63c0: You do not have permission to access this resource
+2026-12-23 19:55:36,957 | INFO     | httpx2 | HTTP Request: GET http://testserver/clients/e65cf516-aada-4d0a-ab09-2b34007a63c0 "HTTP/1.1 403 Forbidden"
+2026-12-23 19:55:36,973 | WARNING  | app.core.exception_handlers | Request rejected (403) on PATCH /clients/e65cf516-aada-4d0a-ab09-2b34007a63c0: You do not have permission to access this resource
+2026-12-23 19:55:36,974 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/clients/e65cf516-aada-4d0a-ab09-2b34007a63c0 "HTTP/1.1 403 Forbidden"
+2026-12-23 19:55:36,991 | WARNING  | app.core.exception_handlers | Request rejected (403) on GET /clients: You do not have permission for this action
+2026-12-23 19:55:36,992 | INFO     | httpx2 | HTTP Request: GET http://testserver/clients "HTTP/1.1 403 Forbidden"
+2026-12-23 19:55:37,008 | WARNING  | app.core.exception_handlers | Request rejected (403) on DELETE /clients/e65cf516-aada-4d0a-ab09-2b34007a63c0: You do not have permission for this action
+2026-12-23 19:55:37,009 | INFO     | httpx2 | HTTP Request: DELETE http://testserver/clients/e65cf516-aada-4d0a-ab09-2b34007a63c0 "HTTP/1.1 403 Forbidden"
+2026-12-23 19:55:37,018 | WARNING  | app.core.exception_handlers | Request rejected (403) on GET /zones: You do not have permission for this action
+2026-12-23 19:55:37,019 | INFO     | httpx2 | HTTP Request: GET http://testserver/zones "HTTP/1.1 403 Forbidden"
+2026-12-23 19:55:37,033 | WARNING  | app.core.exception_handlers | Request rejected (403) on GET /colis: You do not have permission for this action
+2026-12-23 19:55:37,034 | INFO     | httpx2 | HTTP Request: GET http://testserver/colis "HTTP/1.1 403 Forbidden"
+2026-12-23 19:55:37,051 | WARNING  | app.core.exception_handlers | Request rejected (403) on GET /historiques-livraisons: You do not have permission for this action
+2026-12-23 19:55:37,052 | INFO     | httpx2 | HTTP Request: GET http://testserver/historiques-livraisons "HTTP/1.1 403 Forbidden"
+2026-12-23 19:55:37,078 | INFO     | httpx2 | HTTP Request: GET http://testserver/clients "HTTP/1.1 200 OK"
+2026-12-23 19:55:37,100 | INFO     | httpx2 | HTTP Request: GET http://testserver/destinataires "HTTP/1.1 200 OK"
+2026-12-23 19:55:37,119 | INFO     | httpx2 | HTTP Request: GET http://testserver/livreurs "HTTP/1.1 200 OK"
+2026-12-23 19:55:37,135 | INFO     | httpx2 | HTTP Request: GET http://testserver/clients/e65cf516-aada-4d0a-ab09-2b34007a63c0 "HTTP/1.1 200 OK"
+2026-12-23 19:55:37,148 | INFO     | httpx2 | HTTP Request: GET http://testserver/destinataires/be3f4037-a2f2-4b1b-adba-0e821a38e0a6 "HTTP/1.1 200 OK"
+2026-12-23 19:55:37,158 | INFO     | httpx2 | HTTP Request: GET http://testserver/livreurs/4f33634c-24bb-434b-b4ad-e23b2101dc7e "HTTP/1.1 200 OK"
+2026-12-23 19:55:37,177 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis "HTTP/1.1 201 Created"
+2026-12-23 19:55:37,199 | INFO     | httpx2 | HTTP Request: GET http://testserver/colis?query=laptop&priorite=HAUTE&statut=CREE "HTTP/1.1 200 OK"
+2026-12-23 19:55:37,218 | INFO     | httpx2 | HTTP Request: POST http://testserver/historiques-livraisons "HTTP/1.1 201 Created"
+2026-12-23 19:55:37,236 | INFO     | httpx2 | HTTP Request: GET http://testserver/historiques-livraisons "HTTP/1.1 200 OK"
+2026-12-23 19:55:37,251 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/historiques-livraisons/77d4b621-8023-4286-8791-eac3006b6747 "HTTP/1.1 200 OK"
+2026-12-23 19:55:37,265 | INFO     | httpx2 | HTTP Request: DELETE http://testserver/historiques-livraisons/77d4b621-8023-4286-8791-eac3006b6747 "HTTP/1.1 204 No Content"
+2026-12-23 19:55:37,282 | INFO     | httpx2 | HTTP Request: DELETE http://testserver/colis/0eb5241a-8d7b-468a-9a06-320e71059175 "HTTP/1.1 204 No Content"
+2026-12-23 19:55:37,295 | WARNING  | app.core.exception_handlers | Request rejected (404) on GET /colis/0eb5241a-8d7b-468a-9a06-320e71059175: There is no colis with this id: 0eb5241a-8d7b-468a-9a06-320e71059175
+2026-12-23 19:55:37,295 | INFO     | httpx2 | HTTP Request: GET http://testserver/colis/0eb5241a-8d7b-468a-9a06-320e71059175 "HTTP/1.1 404 Not Found"
+2026-12-23 19:55:37,305 | ERROR    | app.core.exception_handlers | Unhandled exception on GET /_boom
+Traceback (most recent call last):
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 164, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 2965, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 1381, in handle
+    await super().handle(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\routing.py", line 289, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 179, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 165, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 769, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 390, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+        _run_sync_endpoint, function=dependant.call, arguments=values
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\telemetry\_api.py", line 251, in _run_sync_endpoint
+    return function(**arguments)
+  File "C:\Users\Youcode\.gemini\antigravity\brain\066e35e9-4bf8-43cf-837a-a41cf650bc87\scratch\verify_app.py", line 324, in boom
+    raise RuntimeError("secret-db-password")
+RuntimeError: secret-db-password
+2026-12-23 19:55:37,327 | INFO     | httpx2 | HTTP Request: GET http://testserver/_boom "HTTP/1.1 500 Internal Server Error"
+2026-12-23 19:59:23,664 | INFO     | app.main | SmartTawsil application started
+2026-12-23 20:00:03,035 | INFO     | app.main | SmartTawsil application started
+2026-12-23 20:00:03,844 | INFO     | httpx2 | HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+2026-12-23 20:00:03,882 | INFO     | httpx2 | HTTP Request: POST http://testserver/zones "HTTP/1.1 201 Created"
+2026-12-23 20:00:04,295 | INFO     | httpx2 | HTTP Request: POST http://testserver/auth/signup "HTTP/1.1 201 Created"
+2026-12-23 20:00:04,332 | INFO     | httpx2 | HTTP Request: GET http://testserver/clients/me "HTTP/1.1 200 OK"
+2026-12-23 20:00:04,747 | INFO     | httpx2 | HTTP Request: POST http://testserver/auth/signup "HTTP/1.1 201 Created"
+2026-12-23 20:00:04,776 | INFO     | httpx2 | HTTP Request: GET http://testserver/destinataires/me "HTTP/1.1 200 OK"
+2026-12-23 20:00:05,202 | INFO     | httpx2 | HTTP Request: POST http://testserver/auth/signup "HTTP/1.1 201 Created"
+2026-12-23 20:00:05,217 | INFO     | httpx2 | HTTP Request: GET http://testserver/livreurs/me "HTTP/1.1 200 OK"
+2026-12-23 20:00:05,243 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/clients/79f4818b-0030-43c2-9d3f-21fd82f34ad5 "HTTP/1.1 200 OK"
+2026-12-23 20:00:05,624 | INFO     | httpx2 | HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+2026-12-23 20:00:05,635 | WARNING  | app.core.exception_handlers | Request rejected (409) on PATCH /clients/79f4818b-0030-43c2-9d3f-21fd82f34ad5: Email is already in use.
+2026-12-23 20:00:05,636 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/clients/79f4818b-0030-43c2-9d3f-21fd82f34ad5 "HTTP/1.1 409 Conflict"
+2026-12-23 20:00:05,660 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/destinataires/bc9c95a1-e452-4f0c-8626-a92b5d323ba3 "HTTP/1.1 200 OK"
+2026-12-23 20:00:06,083 | INFO     | httpx2 | HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+2026-12-23 20:00:06,114 | INFO     | httpx2 | HTTP Request: DELETE http://testserver/clients/79f4818b-0030-43c2-9d3f-21fd82f34ad5 "HTTP/1.1 204 No Content"
+2026-12-23 20:00:06,142 | INFO     | httpx2 | HTTP Request: DELETE http://testserver/destinataires/bc9c95a1-e452-4f0c-8626-a92b5d323ba3 "HTTP/1.1 204 No Content"
+2026-12-23 20:00:06,165 | INFO     | httpx2 | HTTP Request: DELETE http://testserver/livreurs/63fa2688-92fb-4062-a27f-bd9bc021c3fe "HTTP/1.1 204 No Content"
+2026-12-23 20:04:59,911 | INFO     | app.main | SmartTawsil application started
+2026-12-23 20:05:16,296 | INFO     | app.main | SmartTawsil application started
+2026-12-23 20:05:36,742 | INFO     | app.main | SmartTawsil application started
+2026-12-23 20:05:50,060 | INFO     | app.main | SmartTawsil application started
+2026-12-23 20:05:50,130 | INFO     | httpx2 | HTTP Request: GET http://testserver/suivi/SL-2026-000123 "HTTP/1.1 200 OK"
+2026-12-23 20:05:50,137 | WARNING  | app.core.exception_handlers | Request rejected (404) on GET /suivi/SL-UNKNOWN: Aucun colis trouve avec le numero: SL-UNKNOWN
+2026-12-23 20:05:50,138 | INFO     | httpx2 | HTTP Request: GET http://testserver/suivi/SL-UNKNOWN "HTTP/1.1 404 Not Found"
+2026-12-23 20:05:50,146 | ERROR    | app.modules.chatbot.client_ia | Groq indisponible : cle API manquante
+2026-12-23 20:05:50,147 | ERROR    | app.core.exception_handlers | Application error on POST /chatbot/messages
+Traceback (most recent call last):
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 165, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 769, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 390, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+        _run_sync_endpoint, function=dependant.call, arguments=values
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\telemetry\_api.py", line 251, in _run_sync_endpoint
+    return function(**arguments)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\src\app\modules\chatbot\routes.py", line 11, in envoyer_message
+    return service.repondre(data)
+           ~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\src\app\modules\chatbot\services.py", line 50, in repondre
+    reponse = self.client_ia.envoyer(messages)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\src\app\modules\chatbot\client_ia.py", line 28, in envoyer
+    raise ServiceUnavailableException("Le service chatbot n'est pas configure.")
+app.core.exceptions.ServiceUnavailableException: Le service chatbot n'est pas configure.
+2026-12-23 20:05:50,154 | INFO     | httpx2 | HTTP Request: POST http://testserver/chatbot/messages "HTTP/1.1 503 Service Unavailable"
+2026-12-23 20:05:50,162 | INFO     | httpx2 | HTTP Request: GET http://testserver/suivi/SL-2026-000123 "HTTP/1.1 200 OK"
+2026-12-23 20:05:50,169 | INFO     | httpx2 | HTTP Request: POST http://testserver/chatbot/messages "HTTP/1.1 200 OK"
+2026-12-23 20:05:50,177 | INFO     | httpx2 | HTTP Request: POST http://testserver/chatbot/messages "HTTP/1.1 200 OK"
+2026-12-23 20:05:50,184 | WARNING  | app.core.exception_handlers | Request rejected (404) on POST /chatbot/messages: Aucun colis trouve avec le numero: SL-INCONNU
+2026-12-23 20:05:50,185 | INFO     | httpx2 | HTTP Request: POST http://testserver/chatbot/messages "HTTP/1.1 404 Not Found"
+2026-12-23 20:05:50,193 | INFO     | httpx2 | HTTP Request: POST http://testserver/chatbot/messages "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 20:05:50,199 | INFO     | httpx2 | HTTP Request: POST http://testserver/chatbot/messages "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 20:05:50,205 | INFO     | httpx2 | HTTP Request: POST http://testserver/chatbot/messages "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 20:05:50,210 | INFO     | httpx2 | HTTP Request: POST http://testserver/chatbot/messages "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 20:05:50,212 | ERROR    | app.modules.chatbot.client_ia | Groq indisponible : cle API manquante
+2026-12-23 20:05:50,213 | ERROR    | app.modules.chatbot.client_ia | Groq indisponible : delai depasse (5s)
+2026-12-23 20:05:50,213 | ERROR    | app.modules.chatbot.client_ia | Groq indisponible : cle API refusee (HTTP 401)
+2026-12-23 20:05:50,214 | ERROR    | app.modules.chatbot.client_ia | Groq indisponible : quota depasse (HTTP 429)
+2026-12-23 20:05:50,214 | ERROR    | app.modules.chatbot.client_ia | Groq indisponible : impossible de joindre le service
+2026-12-23 20:05:50,214 | ERROR    | app.modules.chatbot.client_ia | Groq indisponible : reponse dans un format inattendu
+2026-12-23 20:05:50,215 | ERROR    | app.modules.chatbot.client_ia | Groq indisponible : reponse vide
+2026-12-23 20:10:26,062 | INFO     | app.main | SmartTawsil application started
+2026-12-23 20:10:44,008 | INFO     | app.main | SmartTawsil application started
+2026-12-23 20:10:58,094 | INFO     | app.main | SmartTawsil application started
+2026-12-23 20:11:30,206 | INFO     | app.main | SmartTawsil application started
+2026-12-23 20:12:21,000 | INFO     | app.main | SmartTawsil application started
+2026-12-23 20:12:25,354 | INFO     | app.main | SmartTawsil application started
+2026-12-23 20:12:26,102 | INFO     | httpx2 | HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+2026-12-23 20:12:26,137 | INFO     | httpx2 | HTTP Request: POST http://testserver/zones "HTTP/1.1 201 Created"
+2026-12-23 20:12:26,153 | WARNING  | app.core.exception_handlers | Request rejected (409) on POST /zones: A zone with this name or code_postal already exists.
+2026-12-23 20:12:26,153 | INFO     | httpx2 | HTTP Request: POST http://testserver/zones "HTTP/1.1 409 Conflict"
+2026-12-23 20:12:26,169 | INFO     | httpx2 | HTTP Request: POST http://testserver/zones "HTTP/1.1 201 Created"
+2026-12-23 20:12:26,481 | INFO     | httpx2 | HTTP Request: POST http://testserver/auth/signup "HTTP/1.1 201 Created"
+2026-12-23 20:12:26,567 | INFO     | httpx2 | HTTP Request: GET http://testserver/clients/me "HTTP/1.1 200 OK"
+2026-12-23 20:12:26,938 | INFO     | httpx2 | HTTP Request: POST http://testserver/auth/signup "HTTP/1.1 201 Created"
+2026-12-23 20:12:26,957 | INFO     | httpx2 | HTTP Request: GET http://testserver/destinataires/me "HTTP/1.1 200 OK"
+2026-12-23 20:12:27,290 | INFO     | httpx2 | HTTP Request: POST http://testserver/auth/signup "HTTP/1.1 201 Created"
+2026-12-23 20:12:27,303 | INFO     | httpx2 | HTTP Request: GET http://testserver/livreurs/me "HTTP/1.1 200 OK"
+2026-12-23 20:12:27,651 | INFO     | httpx2 | HTTP Request: POST http://testserver/auth/signup "HTTP/1.1 201 Created"
+2026-12-23 20:12:27,664 | INFO     | httpx2 | HTTP Request: GET http://testserver/livreurs/me "HTTP/1.1 200 OK"
+2026-12-23 20:12:27,691 | INFO     | httpx2 | HTTP Request: GET http://testserver/clients?query=alaoui "HTTP/1.1 200 OK"
+2026-12-23 20:12:27,709 | INFO     | httpx2 | HTTP Request: GET http://testserver/livreurs?query=moto "HTTP/1.1 200 OK"
+2026-12-23 20:12:27,729 | WARNING  | app.core.exception_handlers | Request rejected (409) on DELETE /zones/fcb0bacc-6987-41c4-b8d0-539f329fdf5b: Cannot delete a zone that still has delivery persons.
+2026-12-23 20:12:27,729 | INFO     | httpx2 | HTTP Request: DELETE http://testserver/zones/fcb0bacc-6987-41c4-b8d0-539f329fdf5b "HTTP/1.1 409 Conflict"
+2026-12-23 20:12:27,767 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 20:12:27,775 | WARNING  | app.core.exception_handlers | Request rejected (403) on POST /colis: Clients can only create parcels for their own account.
+2026-12-23 20:12:27,775 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis "HTTP/1.1 403 Forbidden"
+2026-12-23 20:12:27,797 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis "HTTP/1.1 201 Created"
+2026-12-23 20:12:27,817 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis "HTTP/1.1 201 Created"
+2026-12-23 20:12:27,838 | INFO     | httpx2 | HTTP Request: GET http://testserver/colis/d603aa47-cc20-48c1-ade1-afb60b3c6474/historique "HTTP/1.1 200 OK"
+2026-12-23 20:12:27,854 | INFO     | httpx2 | HTTP Request: POST http://testserver/historiques-livraisons "HTTP/1.1 405 Method Not Allowed"
+2026-12-23 20:12:27,866 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/historiques-livraisons/b9ee4e86-bd5a-4769-a4f3-091cad1303e9 "HTTP/1.1 405 Method Not Allowed"
+2026-12-23 20:12:27,874 | INFO     | httpx2 | HTTP Request: DELETE http://testserver/historiques-livraisons/b9ee4e86-bd5a-4769-a4f3-091cad1303e9 "HTTP/1.1 405 Method Not Allowed"
+2026-12-23 20:12:27,889 | WARNING  | app.core.exception_handlers | Request rejected (409) on DELETE /clients/778d685a-e07e-4aef-91e4-e17b28ab18d3: Cannot delete a client linked to parcels.
+2026-12-23 20:12:27,890 | INFO     | httpx2 | HTTP Request: DELETE http://testserver/clients/778d685a-e07e-4aef-91e4-e17b28ab18d3 "HTTP/1.1 409 Conflict"
+2026-12-23 20:12:27,905 | WARNING  | app.core.exception_handlers | Request rejected (409) on DELETE /destinataires/2d069609-59a4-471a-9ac6-29de70963265: Cannot delete a recipient linked to parcels.
+2026-12-23 20:12:27,906 | INFO     | httpx2 | HTTP Request: DELETE http://testserver/destinataires/2d069609-59a4-471a-9ac6-29de70963265 "HTTP/1.1 409 Conflict"
+2026-12-23 20:12:27,920 | WARNING  | app.core.exception_handlers | Request rejected (409) on DELETE /zones/fcb0bacc-6987-41c4-b8d0-539f329fdf5b: Cannot delete a zone that still has delivery persons.
+2026-12-23 20:12:27,921 | INFO     | httpx2 | HTTP Request: DELETE http://testserver/zones/fcb0bacc-6987-41c4-b8d0-539f329fdf5b "HTTP/1.1 409 Conflict"
+2026-12-23 20:12:27,933 | WARNING  | app.core.exception_handlers | Request rejected (409) on POST /colis/d603aa47-cc20-48c1-ade1-afb60b3c6474/statut: A delivery person must be assigned to this parcel first.
+2026-12-23 20:12:27,934 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/d603aa47-cc20-48c1-ade1-afb60b3c6474/statut "HTTP/1.1 409 Conflict"
+2026-12-23 20:12:27,946 | WARNING  | app.core.exception_handlers | Request rejected (422) on POST /colis/d603aa47-cc20-48c1-ade1-afb60b3c6474/affecter: The delivery person does not belong to the parcel's zone.
+2026-12-23 20:12:27,947 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/d603aa47-cc20-48c1-ade1-afb60b3c6474/affecter "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 20:12:27,967 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/d603aa47-cc20-48c1-ade1-afb60b3c6474/affecter "HTTP/1.1 200 OK"
+2026-12-23 20:12:27,982 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/colis/d603aa47-cc20-48c1-ade1-afb60b3c6474 "HTTP/1.1 200 OK"
+2026-12-23 20:12:27,998 | INFO     | httpx2 | HTTP Request: GET http://testserver/colis/d603aa47-cc20-48c1-ade1-afb60b3c6474/historique "HTTP/1.1 200 OK"
+2026-12-23 20:12:28,016 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/colis/d603aa47-cc20-48c1-ade1-afb60b3c6474 "HTTP/1.1 200 OK"
+2026-12-23 20:12:28,037 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/d603aa47-cc20-48c1-ade1-afb60b3c6474/affecter "HTTP/1.1 200 OK"
+2026-12-23 20:12:28,053 | WARNING  | app.core.exception_handlers | Request rejected (409) on DELETE /livreurs/ee9d81fd-d219-4448-a03a-c673af662cba: Cannot delete a delivery person linked to parcels.
+2026-12-23 20:12:28,053 | INFO     | httpx2 | HTTP Request: DELETE http://testserver/livreurs/ee9d81fd-d219-4448-a03a-c673af662cba "HTTP/1.1 409 Conflict"
+2026-12-23 20:12:28,072 | WARNING  | app.core.exception_handlers | Request rejected (409) on PATCH /livreurs/ee9d81fd-d219-4448-a03a-c673af662cba: Cannot change delivery person zone while they have undelivered parcels.
+2026-12-23 20:12:28,073 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/livreurs/ee9d81fd-d219-4448-a03a-c673af662cba "HTTP/1.1 409 Conflict"
+2026-12-23 20:12:28,090 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/colis/d603aa47-cc20-48c1-ade1-afb60b3c6474 "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 20:12:28,101 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/colis/d603aa47-cc20-48c1-ade1-afb60b3c6474 "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 20:12:28,117 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/colis/d603aa47-cc20-48c1-ade1-afb60b3c6474 "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 20:12:28,127 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/colis/d603aa47-cc20-48c1-ade1-afb60b3c6474 "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 20:12:28,135 | WARNING  | app.core.exception_handlers | Request rejected (403) on POST /colis/d603aa47-cc20-48c1-ade1-afb60b3c6474/statut: You are not the delivery person assigned to this parcel.
+2026-12-23 20:12:28,135 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/d603aa47-cc20-48c1-ade1-afb60b3c6474/statut "HTTP/1.1 403 Forbidden"
+2026-12-23 20:12:28,145 | WARNING  | app.core.exception_handlers | Request rejected (403) on POST /colis/d603aa47-cc20-48c1-ade1-afb60b3c6474/statut: Only the assigned delivery person can perform this action.
+2026-12-23 20:12:28,145 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/d603aa47-cc20-48c1-ade1-afb60b3c6474/statut "HTTP/1.1 403 Forbidden"
+2026-12-23 20:12:28,158 | WARNING  | app.core.exception_handlers | Request rejected (409) on POST /colis/d603aa47-cc20-48c1-ade1-afb60b3c6474/statut: Invalid status transition from CREE to EN_STOCK.
+2026-12-23 20:12:28,159 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/d603aa47-cc20-48c1-ade1-afb60b3c6474/statut "HTTP/1.1 409 Conflict"
+2026-12-23 20:12:28,178 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/d603aa47-cc20-48c1-ade1-afb60b3c6474/statut "HTTP/1.1 200 OK"
+2026-12-23 20:12:28,192 | WARNING  | app.core.exception_handlers | Request rejected (409) on PATCH /colis/d603aa47-cc20-48c1-ade1-afb60b3c6474: Only priority can be modified once the parcel is no longer in CREE status.
+2026-12-23 20:12:28,192 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/colis/d603aa47-cc20-48c1-ade1-afb60b3c6474 "HTTP/1.1 409 Conflict"
+2026-12-23 20:12:28,209 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/colis/d603aa47-cc20-48c1-ade1-afb60b3c6474 "HTTP/1.1 200 OK"
+2026-12-23 20:12:28,224 | WARNING  | app.core.exception_handlers | Request rejected (409) on DELETE /colis/d603aa47-cc20-48c1-ade1-afb60b3c6474: Only parcels in CREE status can be deleted.
+2026-12-23 20:12:28,225 | INFO     | httpx2 | HTTP Request: DELETE http://testserver/colis/d603aa47-cc20-48c1-ade1-afb60b3c6474 "HTTP/1.1 409 Conflict"
+2026-12-23 20:12:28,241 | WARNING  | app.core.exception_handlers | Request rejected (409) on POST /colis/d603aa47-cc20-48c1-ade1-afb60b3c6474/preuve: Proof of delivery can only be uploaded when the parcel is EN_TRANSIT.
+2026-12-23 20:12:28,242 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/d603aa47-cc20-48c1-ade1-afb60b3c6474/preuve "HTTP/1.1 409 Conflict"
+2026-12-23 20:12:28,252 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/d603aa47-cc20-48c1-ade1-afb60b3c6474/statut "HTTP/1.1 200 OK"
+2026-12-23 20:12:28,267 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/d603aa47-cc20-48c1-ade1-afb60b3c6474/statut "HTTP/1.1 200 OK"
+2026-12-23 20:12:28,281 | WARNING  | app.core.exception_handlers | Request rejected (422) on POST /colis/d603aa47-cc20-48c1-ade1-afb60b3c6474/statut: A proof of delivery must be uploaded before marking the parcel as LIVRE.
+2026-12-23 20:12:28,281 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/d603aa47-cc20-48c1-ade1-afb60b3c6474/statut "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 20:12:28,298 | WARNING  | app.core.exception_handlers | Request rejected (422) on POST /colis/d603aa47-cc20-48c1-ade1-afb60b3c6474/preuve: Invalid proof file: only JPEG, PNG, or PDF files up to 5 MB are allowed.
+2026-12-23 20:12:28,299 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/d603aa47-cc20-48c1-ade1-afb60b3c6474/preuve "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 20:12:28,319 | WARNING  | app.core.exception_handlers | Request rejected (422) on POST /colis/d603aa47-cc20-48c1-ade1-afb60b3c6474/preuve: Invalid proof file: only JPEG, PNG, or PDF files up to 5 MB are allowed.
+2026-12-23 20:12:28,320 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/d603aa47-cc20-48c1-ade1-afb60b3c6474/preuve "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 20:12:28,346 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/d603aa47-cc20-48c1-ade1-afb60b3c6474/preuve "HTTP/1.1 200 OK"
+2026-12-23 20:12:28,373 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/d603aa47-cc20-48c1-ade1-afb60b3c6474/preuve "HTTP/1.1 200 OK"
+2026-12-23 20:12:28,393 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/d603aa47-cc20-48c1-ade1-afb60b3c6474/statut "HTTP/1.1 200 OK"
+2026-12-23 20:12:28,414 | WARNING  | app.core.exception_handlers | Request rejected (409) on PATCH /colis/d603aa47-cc20-48c1-ade1-afb60b3c6474: A delivered parcel can no longer be modified.
+2026-12-23 20:12:28,415 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/colis/d603aa47-cc20-48c1-ade1-afb60b3c6474 "HTTP/1.1 409 Conflict"
+2026-12-23 20:12:28,435 | WARNING  | app.core.exception_handlers | Request rejected (409) on POST /colis/d603aa47-cc20-48c1-ade1-afb60b3c6474/affecter: Delivery person assignment is only allowed for CREE, COLLECTE, or EN_STOCK parcels.
+2026-12-23 20:12:28,436 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/d603aa47-cc20-48c1-ade1-afb60b3c6474/affecter "HTTP/1.1 409 Conflict"
+2026-12-23 20:12:28,464 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/livreurs/ee9d81fd-d219-4448-a03a-c673af662cba "HTTP/1.1 200 OK"
+2026-12-23 20:12:28,505 | INFO     | httpx2 | HTTP Request: GET http://testserver/clients/778d685a-e07e-4aef-91e4-e17b28ab18d3/colis "HTTP/1.1 200 OK"
+2026-12-23 20:12:28,547 | INFO     | httpx2 | HTTP Request: GET http://testserver/clients/778d685a-e07e-4aef-91e4-e17b28ab18d3/colis?statut=LIVRE "HTTP/1.1 200 OK"
+2026-12-23 20:12:28,579 | INFO     | httpx2 | HTTP Request: GET http://testserver/livreurs/ee9d81fd-d219-4448-a03a-c673af662cba/colis?zone_id=fcb0bacc-6987-41c4-b8d0-539f329fdf5b "HTTP/1.1 200 OK"
+2026-12-23 20:12:28,603 | INFO     | httpx2 | HTTP Request: GET http://testserver/colis?ville=rabat&priorite=NORMALE "HTTP/1.1 200 OK"
+2026-12-23 20:12:28,619 | INFO     | httpx2 | HTTP Request: DELETE http://testserver/colis/bd783f30-9b2d-4724-9e92-6a0e79141a9c "HTTP/1.1 204 No Content"
+2026-12-23 20:12:28,636 | INFO     | httpx2 | HTTP Request: GET http://testserver/suivi/SL-2026-000001 "HTTP/1.1 200 OK"
+2026-12-23 20:12:28,653 | INFO     | httpx2 | HTTP Request: POST http://testserver/chatbot/messages "HTTP/1.1 200 OK"
+2026-12-23 20:13:34,822 | INFO     | app.main | SmartTawsil application started
+2026-12-23 21:23:06,601 | INFO     | app.main | SmartTawsil application started
+2026-12-23 21:23:07,438 | INFO     | httpx2 | HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+2026-12-23 21:23:07,480 | INFO     | httpx2 | HTTP Request: POST http://testserver/zones "HTTP/1.1 201 Created"
+2026-12-23 21:23:07,491 | WARNING  | app.core.exception_handlers | Request rejected (409) on POST /zones: A zone with this name or code_postal already exists.
+2026-12-23 21:23:07,492 | INFO     | httpx2 | HTTP Request: POST http://testserver/zones "HTTP/1.1 409 Conflict"
+2026-12-23 21:23:07,502 | INFO     | httpx2 | HTTP Request: POST http://testserver/zones "HTTP/1.1 201 Created"
+2026-12-23 21:23:08,048 | INFO     | httpx2 | HTTP Request: POST http://testserver/auth/signup "HTTP/1.1 201 Created"
+2026-12-23 21:23:08,086 | INFO     | httpx2 | HTTP Request: GET http://testserver/clients/me "HTTP/1.1 200 OK"
+2026-12-23 21:23:08,465 | INFO     | httpx2 | HTTP Request: POST http://testserver/auth/signup "HTTP/1.1 201 Created"
+2026-12-23 21:23:08,484 | INFO     | httpx2 | HTTP Request: GET http://testserver/destinataires/me "HTTP/1.1 200 OK"
+2026-12-23 21:23:08,864 | INFO     | httpx2 | HTTP Request: POST http://testserver/auth/signup "HTTP/1.1 201 Created"
+2026-12-23 21:23:08,885 | INFO     | httpx2 | HTTP Request: GET http://testserver/livreurs/me "HTTP/1.1 200 OK"
+2026-12-23 21:23:09,332 | INFO     | httpx2 | HTTP Request: POST http://testserver/auth/signup "HTTP/1.1 201 Created"
+2026-12-23 21:23:09,348 | INFO     | httpx2 | HTTP Request: GET http://testserver/livreurs/me "HTTP/1.1 200 OK"
+2026-12-23 21:23:09,397 | INFO     | httpx2 | HTTP Request: GET http://testserver/livreurs?page=1&page_size=1 "HTTP/1.1 200 OK"
+2026-12-23 21:23:09,431 | INFO     | httpx2 | HTTP Request: GET http://testserver/livreurs?query=moto "HTTP/1.1 200 OK"
+2026-12-23 21:23:09,459 | INFO     | httpx2 | HTTP Request: GET http://testserver/clients?query=alaoui "HTTP/1.1 200 OK"
+2026-12-23 21:23:09,477 | WARNING  | app.core.exception_handlers | Request rejected (409) on DELETE /zones/56bc1e41-f871-4122-a129-bcd5f9f4570b: Cannot delete a zone that still has delivery persons.
+2026-12-23 21:23:09,479 | INFO     | httpx2 | HTTP Request: DELETE http://testserver/zones/56bc1e41-f871-4122-a129-bcd5f9f4570b "HTTP/1.1 409 Conflict"
+2026-12-23 21:23:09,594 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 21:23:09,610 | WARNING  | app.core.exception_handlers | Request rejected (403) on POST /colis: Clients can only create parcels for their own account.
+2026-12-23 21:23:09,612 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis "HTTP/1.1 403 Forbidden"
+2026-12-23 21:23:09,636 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis "HTTP/1.1 201 Created"
+2026-12-23 21:23:09,657 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis "HTTP/1.1 201 Created"
+2026-12-23 21:23:09,681 | INFO     | httpx2 | HTTP Request: GET http://testserver/colis?sort_by=poids&order=asc "HTTP/1.1 200 OK"
+2026-12-23 21:23:09,709 | INFO     | httpx2 | HTTP Request: GET http://testserver/clients/50f6ce34-2fb6-4b09-b0ce-04ad49a33840/colis?sort_by=poids&order=desc "HTTP/1.1 200 OK"
+2026-12-23 21:23:09,730 | INFO     | httpx2 | HTTP Request: GET http://testserver/colis/a34b18a8-14ef-4a94-b72e-cfe2a987b51d/historique "HTTP/1.1 200 OK"
+2026-12-23 21:23:09,743 | INFO     | httpx2 | HTTP Request: POST http://testserver/historiques-livraisons "HTTP/1.1 405 Method Not Allowed"
+2026-12-23 21:23:09,750 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/historiques-livraisons/5010c75b-89b9-488c-b4f1-e4bdd4c3a2f0 "HTTP/1.1 405 Method Not Allowed"
+2026-12-23 21:23:09,758 | INFO     | httpx2 | HTTP Request: DELETE http://testserver/historiques-livraisons/5010c75b-89b9-488c-b4f1-e4bdd4c3a2f0 "HTTP/1.1 405 Method Not Allowed"
+2026-12-23 21:23:09,769 | WARNING  | app.core.exception_handlers | Request rejected (409) on DELETE /clients/50f6ce34-2fb6-4b09-b0ce-04ad49a33840: Cannot delete a client linked to parcels.
+2026-12-23 21:23:09,770 | INFO     | httpx2 | HTTP Request: DELETE http://testserver/clients/50f6ce34-2fb6-4b09-b0ce-04ad49a33840 "HTTP/1.1 409 Conflict"
+2026-12-23 21:23:09,783 | WARNING  | app.core.exception_handlers | Request rejected (409) on DELETE /destinataires/d583ffd7-2836-4a31-b565-b008cf7d3cf5: Cannot delete a recipient linked to parcels.
+2026-12-23 21:23:09,784 | INFO     | httpx2 | HTTP Request: DELETE http://testserver/destinataires/d583ffd7-2836-4a31-b565-b008cf7d3cf5 "HTTP/1.1 409 Conflict"
+2026-12-23 21:23:09,798 | WARNING  | app.core.exception_handlers | Request rejected (409) on POST /colis/a34b18a8-14ef-4a94-b72e-cfe2a987b51d/statut: A delivery person must be assigned to this parcel first.
+2026-12-23 21:23:09,799 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/a34b18a8-14ef-4a94-b72e-cfe2a987b51d/statut "HTTP/1.1 409 Conflict"
+2026-12-23 21:23:09,819 | WARNING  | app.core.exception_handlers | Request rejected (422) on POST /colis/a34b18a8-14ef-4a94-b72e-cfe2a987b51d/affecter: The delivery person does not belong to the parcel's zone.
+2026-12-23 21:23:09,820 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/a34b18a8-14ef-4a94-b72e-cfe2a987b51d/affecter "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 21:23:09,833 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/a34b18a8-14ef-4a94-b72e-cfe2a987b51d/affecter "HTTP/1.1 200 OK"
+2026-12-23 21:23:09,847 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/colis/a34b18a8-14ef-4a94-b72e-cfe2a987b51d "HTTP/1.1 200 OK"
+2026-12-23 21:23:09,857 | INFO     | httpx2 | HTTP Request: GET http://testserver/colis/a34b18a8-14ef-4a94-b72e-cfe2a987b51d/historique "HTTP/1.1 200 OK"
+2026-12-23 21:23:09,867 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/colis/a34b18a8-14ef-4a94-b72e-cfe2a987b51d "HTTP/1.1 200 OK"
+2026-12-23 21:23:09,890 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/a34b18a8-14ef-4a94-b72e-cfe2a987b51d/affecter "HTTP/1.1 200 OK"
+2026-12-23 21:23:09,901 | WARNING  | app.core.exception_handlers | Request rejected (409) on DELETE /livreurs/5b0c4eae-e2c0-4b08-b4db-fdd314bfb7f8: Cannot delete a delivery person linked to parcels.
+2026-12-23 21:23:09,901 | INFO     | httpx2 | HTTP Request: DELETE http://testserver/livreurs/5b0c4eae-e2c0-4b08-b4db-fdd314bfb7f8 "HTTP/1.1 409 Conflict"
+2026-12-23 21:23:09,912 | WARNING  | app.core.exception_handlers | Request rejected (409) on PATCH /livreurs/5b0c4eae-e2c0-4b08-b4db-fdd314bfb7f8: Cannot change delivery person zone while they have undelivered parcels.
+2026-12-23 21:23:09,913 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/livreurs/5b0c4eae-e2c0-4b08-b4db-fdd314bfb7f8 "HTTP/1.1 409 Conflict"
+2026-12-23 21:23:09,922 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/colis/a34b18a8-14ef-4a94-b72e-cfe2a987b51d "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 21:23:09,930 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/colis/a34b18a8-14ef-4a94-b72e-cfe2a987b51d "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 21:23:09,938 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/colis/a34b18a8-14ef-4a94-b72e-cfe2a987b51d "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 21:23:09,946 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/colis/a34b18a8-14ef-4a94-b72e-cfe2a987b51d "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 21:23:09,954 | WARNING  | app.core.exception_handlers | Request rejected (403) on POST /colis/a34b18a8-14ef-4a94-b72e-cfe2a987b51d/statut: You are not the delivery person assigned to this parcel.
+2026-12-23 21:23:09,955 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/a34b18a8-14ef-4a94-b72e-cfe2a987b51d/statut "HTTP/1.1 403 Forbidden"
+2026-12-23 21:23:09,964 | WARNING  | app.core.exception_handlers | Request rejected (409) on POST /colis/a34b18a8-14ef-4a94-b72e-cfe2a987b51d/statut: Invalid status transition from CREE to EN_STOCK.
+2026-12-23 21:23:09,965 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/a34b18a8-14ef-4a94-b72e-cfe2a987b51d/statut "HTTP/1.1 409 Conflict"
+2026-12-23 21:23:09,975 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/a34b18a8-14ef-4a94-b72e-cfe2a987b51d/statut "HTTP/1.1 200 OK"
+2026-12-23 21:23:09,984 | WARNING  | app.core.exception_handlers | Request rejected (409) on PATCH /colis/a34b18a8-14ef-4a94-b72e-cfe2a987b51d: Only priority can be modified once the parcel is no longer in CREE status.
+2026-12-23 21:23:09,984 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/colis/a34b18a8-14ef-4a94-b72e-cfe2a987b51d "HTTP/1.1 409 Conflict"
+2026-12-23 21:23:09,995 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/colis/a34b18a8-14ef-4a94-b72e-cfe2a987b51d "HTTP/1.1 200 OK"
+2026-12-23 21:23:10,003 | WARNING  | app.core.exception_handlers | Request rejected (409) on DELETE /colis/a34b18a8-14ef-4a94-b72e-cfe2a987b51d: Only parcels in CREE status can be deleted.
+2026-12-23 21:23:10,004 | INFO     | httpx2 | HTTP Request: DELETE http://testserver/colis/a34b18a8-14ef-4a94-b72e-cfe2a987b51d "HTTP/1.1 409 Conflict"
+2026-12-23 21:23:10,013 | WARNING  | app.core.exception_handlers | Request rejected (409) on POST /colis/a34b18a8-14ef-4a94-b72e-cfe2a987b51d/preuve: Proof of delivery can only be uploaded when the parcel is EN_TRANSIT.
+2026-12-23 21:23:10,014 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/a34b18a8-14ef-4a94-b72e-cfe2a987b51d/preuve "HTTP/1.1 409 Conflict"
+2026-12-23 21:23:10,023 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/a34b18a8-14ef-4a94-b72e-cfe2a987b51d/statut "HTTP/1.1 200 OK"
+2026-12-23 21:23:10,034 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/a34b18a8-14ef-4a94-b72e-cfe2a987b51d/statut "HTTP/1.1 200 OK"
+2026-12-23 21:23:10,044 | WARNING  | app.core.exception_handlers | Request rejected (422) on POST /colis/a34b18a8-14ef-4a94-b72e-cfe2a987b51d/statut: A proof of delivery must be uploaded before marking the parcel as LIVRE.
+2026-12-23 21:23:10,044 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/a34b18a8-14ef-4a94-b72e-cfe2a987b51d/statut "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 21:23:10,051 | WARNING  | app.core.exception_handlers | Request rejected (422) on POST /colis/a34b18a8-14ef-4a94-b72e-cfe2a987b51d/preuve: Invalid proof file: only JPEG, PNG, or PDF files up to 5 MB are allowed.
+2026-12-23 21:23:10,052 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/a34b18a8-14ef-4a94-b72e-cfe2a987b51d/preuve "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 21:23:10,065 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/a34b18a8-14ef-4a94-b72e-cfe2a987b51d/preuve "HTTP/1.1 200 OK"
+2026-12-23 21:23:10,080 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/a34b18a8-14ef-4a94-b72e-cfe2a987b51d/preuve "HTTP/1.1 200 OK"
+2026-12-23 21:23:10,092 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/a34b18a8-14ef-4a94-b72e-cfe2a987b51d/statut "HTTP/1.1 200 OK"
+2026-12-23 21:23:10,100 | WARNING  | app.core.exception_handlers | Request rejected (409) on PATCH /colis/a34b18a8-14ef-4a94-b72e-cfe2a987b51d: A delivered parcel can no longer be modified.
+2026-12-23 21:23:10,100 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/colis/a34b18a8-14ef-4a94-b72e-cfe2a987b51d "HTTP/1.1 409 Conflict"
+2026-12-23 21:23:10,113 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/livreurs/5b0c4eae-e2c0-4b08-b4db-fdd314bfb7f8 "HTTP/1.1 200 OK"
+2026-12-23 21:23:10,129 | INFO     | httpx2 | HTTP Request: GET http://testserver/livreurs/5b0c4eae-e2c0-4b08-b4db-fdd314bfb7f8/colis?zone_id=56bc1e41-f871-4122-a129-bcd5f9f4570b&sort_by=statut&order=asc "HTTP/1.1 200 OK"
+2026-12-23 21:23:10,142 | INFO     | httpx2 | HTTP Request: DELETE http://testserver/colis/f9cbecc4-b8ff-4f13-9fb2-d6ba0c7e857d "HTTP/1.1 204 No Content"
+2026-12-23 21:23:10,169 | INFO     | httpx2 | HTTP Request: POST http://testserver/chatbot/messages "HTTP/1.1 200 OK"
+2026-12-23 21:23:10,180 | INFO     | httpx2 | HTTP Request: POST http://testserver/chatbot/messages "HTTP/1.1 200 OK"
+2026-12-23 21:23:10,189 | WARNING  | app.core.exception_handlers | Request rejected (404) on POST /chatbot/messages: Aucun colis trouve avec le numero: SL-INCONNU
+2026-12-23 21:23:10,190 | INFO     | httpx2 | HTTP Request: POST http://testserver/chatbot/messages "HTTP/1.1 404 Not Found"
+2026-12-23 21:23:10,196 | INFO     | httpx2 | HTTP Request: POST http://testserver/chatbot/messages "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 21:23:10,203 | INFO     | httpx2 | HTTP Request: POST http://testserver/chatbot/messages "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 21:23:10,213 | INFO     | httpx2 | HTTP Request: POST http://testserver/chatbot/messages "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 21:23:10,222 | INFO     | httpx2 | HTTP Request: POST http://testserver/chatbot/messages "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 21:23:10,264 | ERROR    | app.modules.chatbot.client_ia | Groq indisponible : cle API manquante
+2026-12-23 21:23:10,265 | ERROR    | app.modules.chatbot.client_ia | Groq indisponible : delai depasse (5s)
+2026-12-23 21:23:10,265 | ERROR    | app.modules.chatbot.client_ia | Groq indisponible : cle API refusee (HTTP 401)
+2026-12-23 21:23:10,266 | ERROR    | app.modules.chatbot.client_ia | Groq indisponible : quota depasse (HTTP 429)
+2026-12-23 21:23:10,266 | ERROR    | app.modules.chatbot.client_ia | Groq indisponible : impossible de joindre le service
+2026-12-23 21:23:10,266 | ERROR    | app.modules.chatbot.client_ia | Groq indisponible : reponse dans un format inattendu
+2026-12-23 21:23:10,267 | ERROR    | app.modules.chatbot.client_ia | Groq indisponible : reponse vide
+2026-12-23 21:23:10,307 | INFO     | httpx2 | HTTP Request: GET http://testserver/suivi/SL-2026-000123 "HTTP/1.1 200 OK"
+2026-12-23 21:23:10,319 | WARNING  | app.core.exception_handlers | Request rejected (404) on GET /suivi/SL-UNKNOWN: Aucun colis trouve avec le numero: SL-UNKNOWN
+2026-12-23 21:23:10,319 | INFO     | httpx2 | HTTP Request: GET http://testserver/suivi/SL-UNKNOWN "HTTP/1.1 404 Not Found"
+2026-12-23 21:23:10,328 | ERROR    | app.modules.chatbot.client_ia | Groq indisponible : cle API manquante
+2026-12-23 21:23:10,329 | ERROR    | app.core.exception_handlers | Application error on POST /chatbot/messages
+Traceback (most recent call last):
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 165, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 769, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 390, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+        _run_sync_endpoint, function=dependant.call, arguments=values
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\telemetry\_api.py", line 251, in _run_sync_endpoint
+    return function(**arguments)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\src\app\modules\chatbot\routes.py", line 11, in envoyer_message
+    return service.repondre(data)
+           ~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\src\app\modules\chatbot\services.py", line 50, in repondre
+    reponse = self.client_ia.envoyer(messages)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\src\app\modules\chatbot\client_ia.py", line 28, in envoyer
+    raise ServiceUnavailableException("Le service chatbot n'est pas configure.")
+app.core.exceptions.ServiceUnavailableException: Le service chatbot n'est pas configure.
+2026-12-23 21:23:10,340 | INFO     | httpx2 | HTTP Request: POST http://testserver/chatbot/messages "HTTP/1.1 503 Service Unavailable"
+2026-12-23 21:23:10,348 | INFO     | httpx2 | HTTP Request: GET http://testserver/suivi/SL-2026-000123 "HTTP/1.1 200 OK"

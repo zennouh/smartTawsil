@@ -1,77 +1,69 @@
-"""FastAPI dependencies for role- and resource-based authorization."""
+"""FastAPI dependencies for JWT authentication and role/ownership authorization."""
 
 from dataclasses import dataclass
 from typing import Annotated
 from uuid import UUID
 
-from fastapi import Depends, Request
+from fastapi import Depends
+from fastapi.security import OAuth2PasswordBearer
 
+from .enum import UserRole
 from .exceptions import AccessDeniedException, AuthenticationException
+from .security import decode_access_token
 
-
-MANAGER_ROLE = "MANAGER"
-CLIENT_ROLE = "CLIENT"
-RECIPIENT_ROLE = "RECIPIENT"
-DELIVERY_PERSON_ROLE = "DELIVERY_PERSON"
-VALID_ROLES = frozenset({
-    MANAGER_ROLE,
-    CLIENT_ROLE,
-    RECIPIENT_ROLE,
-    DELIVERY_PERSON_ROLE,
-})
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login", auto_error=False)
 
 
 @dataclass(frozen=True)
 class CurrentUser:
-    """The identity represented by an already verified JWT."""
+    """Identity extracted from a verified bearer JWT."""
 
     id: UUID
-    role: str
+    role: UserRole
 
 
-def get_current_user(request: Request) -> CurrentUser:
-    payload = getattr(request.state, "jwt_payload", None)
-    if not isinstance(payload, dict):
-        raise AuthenticationException("Authentication credentials are missing")
+def get_current_user(
+    token: Annotated[str | None, Depends(oauth2_scheme)],
+) -> CurrentUser:
+    if not token:
+        raise AuthenticationException("Missing bearer token")
+
+    payload = decode_access_token(token)
+    if payload is None:
+        raise AuthenticationException("Invalid or expired token")
 
     try:
-        current_user = CurrentUser(
+        return CurrentUser(
             id=UUID(str(payload["sub"])),
-            role=str(payload["role"]),
+            role=UserRole(payload["role"]),
         )
     except (KeyError, TypeError, ValueError):
         raise AuthenticationException("Invalid authentication token")
-
-    if current_user.role not in VALID_ROLES:
-        raise AuthenticationException("Invalid authentication token")
-
-    return current_user
 
 
 CurrentUserDep = Annotated[CurrentUser, Depends(get_current_user)]
 
 
-def require_roles(*allowed_roles: str):
+def require_roles(*allowed_roles: UserRole):
+    allowed = frozenset(allowed_roles)
+
     def dependency(current_user: CurrentUserDep) -> CurrentUser:
-        if current_user.role not in allowed_roles:
+        if current_user.role not in allowed:
             raise AccessDeniedException("You do not have permission for this action")
         return current_user
 
     return dependency
 
 
-ManagerUserDep = Annotated[
-    CurrentUser,
-    Depends(require_roles(MANAGER_ROLE)),
-]
+ManagerUserDep = Annotated[CurrentUser, Depends(require_roles(UserRole.MANAGER))]
 
 
 def require_manager_or_owner(
     current_user: CurrentUser,
     owner_user_id: UUID | None,
-    owner_role: str,
+    owner_role: UserRole,
 ) -> None:
-    if current_user.role == MANAGER_ROLE:
+    if current_user.role == UserRole.MANAGER:
         return
 
     if current_user.role == owner_role and current_user.id == owner_user_id:
