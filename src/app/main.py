@@ -1,46 +1,67 @@
 import logging
 
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI
 
 from app.core import (
-    SmartTawsilException,
+    SDMSException,
     general_exception_handler,
     logging_setup,
-    smart_tawsil_exception_handler,
+    sdms_exception_handler,
 )
-# Import module models before routing so SQLAlchemy configures all mappers.
-from app.modules.chatbot.routes import chatbot_router
-from app.modules.client.model import ClientExp
-from app.modules.client.routes import client_expediteur_router
-from app.modules.colis.model import Colis
-from app.modules.colis.routes import colis_router, suivi_router
-from app.modules.delivery.model import Livreur
-from app.modules.delivery.routes import livreur_router
-from app.modules.historiquelivraison.model import HistoriqueLivraison
-from app.modules.historiquelivraison.routes import historique_livraison_router
-from app.modules.recipient.model import Destinataire
-from app.modules.recipient.routes import destinataire_router
-from app.modules.user.model import User
-from app.modules.user.routes import auth_router
-from app.modules.zone.model import Zone
-from app.modules.zone.routes import zone_router
+from app.core.authorization import get_gestionnaire
+
+# Register all ORM models before configuring routes.
+from app.modules.chatbot.router import router as chatbot_router
+from app.modules.clients.models import ClientExpediteur  # noqa: F401
+from app.modules.clients.router import router as clients_router
+from app.modules.colis.models import Colis  # noqa: F401
+from app.modules.colis.router import (
+    client_router as colis_client_router,
+    gestion_router as colis_gestion_router,
+    livreur_router as colis_livreur_router,
+    suivi_router,
+)
+from app.modules.destinataires.models import Destinataire  # noqa: F401
+from app.modules.destinataires.router import router as destinataires_router
+from app.modules.historiques.models import HistoriqueLivraison  # noqa: F401
+from app.modules.historiques.router import router as historiques_router
+from app.modules.livreurs.models import Livreur  # noqa: F401
+from app.modules.livreurs.router import router as livreurs_router
+from app.modules.utilisateurs.models import Utilisateur  # noqa: F401
+from app.modules.utilisateurs.router import (
+    auth_router,
+    router as utilisateurs_router,
+)
+from app.modules.zones.models import Zone  # noqa: F401
+from app.modules.zones.router import router as zones_router
 
 logging_setup()
 logger = logging.getLogger(__name__)
 
-app = FastAPI(title="SmartTawsil API")
+app = FastAPI(title="SmartLogi SDMS API")
 
+# Public routers
 app.include_router(auth_router)
 app.include_router(suivi_router)
 app.include_router(chatbot_router)
-app.include_router(zone_router)
-app.include_router(livreur_router)
-app.include_router(client_expediteur_router)
-app.include_router(destinataire_router)
-app.include_router(colis_router)
-app.include_router(historique_livraison_router)
 
-app.add_exception_handler(SmartTawsilException, smart_tawsil_exception_handler)
+# Mixed-role routers (route-level dependencies inside each router)
+app.include_router(zones_router)
+app.include_router(destinataires_router)
+
+# Owner-scoped routers (get_client_proprietaire / get_livreur_proprietaire)
+app.include_router(colis_client_router)
+app.include_router(colis_livreur_router)
+
+# Manager-only routers
+manager_only = [Depends(get_gestionnaire)]
+app.include_router(clients_router, dependencies=manager_only)
+app.include_router(livreurs_router, dependencies=manager_only)
+app.include_router(colis_gestion_router, dependencies=manager_only)
+app.include_router(historiques_router, dependencies=manager_only)
+app.include_router(utilisateurs_router)
+
+app.add_exception_handler(SDMSException, sdms_exception_handler)
 app.add_exception_handler(Exception, general_exception_handler)
 
-logger.info("SmartTawsil application started")
+logger.info("SmartLogi SDMS application started")

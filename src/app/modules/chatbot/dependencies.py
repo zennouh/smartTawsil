@@ -6,7 +6,7 @@ from app.core.config import settings
 from app.modules.colis.dependencies import ColisServiceDep
 
 from .client_ia import ClientIA, GroqClientIA
-from .services import ChatbotService
+from .service import ChatbotService
 
 
 def get_client_ia() -> ClientIA:
@@ -17,11 +17,8 @@ def get_client_ia() -> ClientIA:
     )
 
 
-ClientIADep = Annotated[ClientIA, Depends(get_client_ia)]
-
-
 def get_chatbot_service(
-    client_ia: ClientIADep,
+    client_ia: Annotated[ClientIA, Depends(get_client_ia)],
     colis_service: ColisServiceDep,
 ) -> ChatbotService:
     return ChatbotService(client_ia=client_ia, colis_service=colis_service)

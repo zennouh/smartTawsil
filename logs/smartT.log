@@ -7212,3 +7212,753 @@ Traceback (most recent call last):
 app.core.exceptions.ServiceUnavailableException: Le service chatbot n'est pas configure.
 2026-12-23 21:23:10,340 | INFO     | httpx2 | HTTP Request: POST http://testserver/chatbot/messages "HTTP/1.1 503 Service Unavailable"
 2026-12-23 21:23:10,348 | INFO     | httpx2 | HTTP Request: GET http://testserver/suivi/SL-2026-000123 "HTTP/1.1 200 OK"
+2026-12-23 21:41:06,077 | WARNING  | app.core.exception_handlers | Request rejected (401) on GET /zones: Missing bearer token
+2026-12-23 21:41:26,407 | WARNING  | app.core.exception_handlers | Request rejected (403) on GET /zones: You do not have permission for this action
+2026-12-23 21:44:56,499 | WARNING  | app.core.exception_handlers | Request rejected (401) on POST /zones: Missing bearer token
+2026-12-23 21:45:08,931 | WARNING  | app.core.exception_handlers | Request rejected (403) on GET /zones/acb5ec11-acdd-4585-bf82-5646cd4c7c5f: You do not have permission for this action
+2026-12-23 21:45:17,792 | WARNING  | app.core.exception_handlers | Request rejected (403) on GET /zones: You do not have permission for this action
+2026-12-23 21:45:23,031 | WARNING  | app.core.exception_handlers | Request rejected (403) on GET /zones: You do not have permission for this action
+2026-12-23 21:45:26,547 | WARNING  | app.core.exception_handlers | Request rejected (401) on GET /colis: Missing bearer token
+2026-12-23 21:52:31,580 | ERROR    | app.core.exception_handlers | Unhandled exception on GET /clients
+Traceback (most recent call last):
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 164, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 2965, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 1922, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 3051, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 1951, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 1379, in handle
+    await effective_context.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 179, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 165, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 769, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 390, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+        _run_sync_endpoint, function=dependant.call, arguments=values
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\telemetry\_api.py", line 251, in _run_sync_endpoint
+    return function(**arguments)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\src\app\modules\client\routes.py", line 25, in get_all
+    return service.get_all_client_expediteurs(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        query=query,
+        ^^^^^^^^^^^^
+        page=pagination.page,
+        ^^^^^^^^^^^^^^^^^^^^^
+        page_size=pagination.page_size,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\src\app\modules\client\services.py", line 28, in get_all_client_expediteurs
+    ).to_schema(ClientExpResponse)
+      ~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\src\app\core\pagination.py", line 39, in to_schema
+    data=[schema.model_validate(item) for item in self.data],
+          ~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\pydantic\main.py", line 792, in model_validate
+    return cls.__pydantic_validator__.validate_python(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        obj,
+        ^^^^
+    ...<5 lines>...
+        by_name=by_name,
+        ^^^^^^^^^^^^^^^^
+    )
+    ^
+pydantic_core._pydantic_core.ValidationError: 1 validation error for ClientExpResponse
+email
+  value is not a valid email address: The part after the @-sign is a special-use or reserved name that cannot be used with email. [type=value_error, input_value='client.2d11df37.0@example.invalid', input_type=str]
+2026-12-23 21:53:08,828 | ERROR    | app.core.exception_handlers | Unhandled exception on GET /clients
+Traceback (most recent call last):
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 164, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 2965, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 1922, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 3051, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 1951, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 1379, in handle
+    await effective_context.app(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 179, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 165, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 769, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 390, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+        _run_sync_endpoint, function=dependant.call, arguments=values
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\telemetry\_api.py", line 251, in _run_sync_endpoint
+    return function(**arguments)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\src\app\modules\client\routes.py", line 25, in get_all
+    return service.get_all_client_expediteurs(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        query=query,
+        ^^^^^^^^^^^^
+        page=pagination.page,
+        ^^^^^^^^^^^^^^^^^^^^^
+        page_size=pagination.page_size,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\src\app\modules\client\services.py", line 28, in get_all_client_expediteurs
+    ).to_schema(ClientExpResponse)
+      ~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\src\app\core\pagination.py", line 39, in to_schema
+    data=[schema.model_validate(item) for item in self.data],
+          ~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\pydantic\main.py", line 792, in model_validate
+    return cls.__pydantic_validator__.validate_python(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        obj,
+        ^^^^
+    ...<5 lines>...
+        by_name=by_name,
+        ^^^^^^^^^^^^^^^^
+    )
+    ^
+pydantic_core._pydantic_core.ValidationError: 1 validation error for ClientExpResponse
+email
+  value is not a valid email address: The part after the @-sign is a special-use or reserved name that cannot be used with email. [type=value_error, input_value='client.2d11df37.0@example.invalid', input_type=str]
+2026-12-23 21:57:39,005 | INFO     | app.main | SmartTawsil application started
+2026-12-23 21:57:39,099 | INFO     | httpx2 | HTTP Request: POST http://testserver/chatbot/messages "HTTP/1.1 200 OK"
+2026-12-23 21:57:39,113 | INFO     | httpx2 | HTTP Request: POST http://testserver/chatbot/messages "HTTP/1.1 200 OK"
+2026-12-23 21:57:39,125 | WARNING  | app.core.exception_handlers | Request rejected (404) on POST /chatbot/messages: Aucun colis trouve avec le numero: SL-INCONNU
+2026-12-23 21:57:39,125 | INFO     | httpx2 | HTTP Request: POST http://testserver/chatbot/messages "HTTP/1.1 404 Not Found"
+2026-12-23 21:57:39,134 | INFO     | httpx2 | HTTP Request: POST http://testserver/chatbot/messages "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 21:57:39,143 | INFO     | httpx2 | HTTP Request: POST http://testserver/chatbot/messages "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 21:57:39,154 | INFO     | httpx2 | HTTP Request: POST http://testserver/chatbot/messages "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 21:57:39,163 | INFO     | httpx2 | HTTP Request: POST http://testserver/chatbot/messages "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 21:57:39,204 | ERROR    | app.modules.chatbot.client_ia | Groq indisponible : cle API manquante
+2026-12-23 21:57:39,206 | ERROR    | app.modules.chatbot.client_ia | Groq indisponible : impossible de joindre le service
+2026-12-23 21:57:39,244 | INFO     | httpx2 | HTTP Request: GET http://testserver/suivi/SL-2026-000123 "HTTP/1.1 200 OK"
+2026-12-23 21:57:39,252 | WARNING  | app.core.exception_handlers | Request rejected (404) on GET /suivi/SL-UNKNOWN: Aucun colis trouve avec le numero: SL-UNKNOWN
+2026-12-23 21:57:39,252 | INFO     | httpx2 | HTTP Request: GET http://testserver/suivi/SL-UNKNOWN "HTTP/1.1 404 Not Found"
+2026-12-23 21:57:39,260 | ERROR    | app.modules.chatbot.client_ia | Groq indisponible : cle API manquante
+2026-12-23 21:57:39,260 | ERROR    | app.core.exception_handlers | Application error on POST /chatbot/messages
+Traceback (most recent call last):
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 165, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 769, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 390, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+        _run_sync_endpoint, function=dependant.call, arguments=values
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\telemetry\_api.py", line 251, in _run_sync_endpoint
+    return function(**arguments)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\src\app\modules\chatbot\routes.py", line 11, in envoyer_message
+    return service.repondre(data)
+           ~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\src\app\modules\chatbot\services.py", line 49, in repondre
+    reponse = self.client_ia.envoyer(messages)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\src\app\modules\chatbot\client_ia.py", line 28, in envoyer
+    raise ServiceUnavailableException("Le service chatbot n'est pas configure.")
+app.core.exceptions.ServiceUnavailableException: Le service chatbot n'est pas configure.
+2026-12-23 21:57:39,267 | INFO     | httpx2 | HTTP Request: POST http://testserver/chatbot/messages "HTTP/1.1 503 Service Unavailable"
+2026-12-23 21:57:39,275 | INFO     | httpx2 | HTTP Request: GET http://testserver/suivi/SL-2026-000123 "HTTP/1.1 200 OK"
+2026-12-23 21:58:06,514 | INFO     | app.main | SmartTawsil application started
+2026-12-23 21:58:07,579 | INFO     | httpx2 | HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+2026-12-23 21:58:07,630 | INFO     | httpx2 | HTTP Request: POST http://testserver/zones "HTTP/1.1 201 Created"
+2026-12-23 21:58:07,647 | WARNING  | app.core.exception_handlers | Request rejected (409) on POST /zones: A zone with this name or code_postal already exists.
+2026-12-23 21:58:07,647 | INFO     | httpx2 | HTTP Request: POST http://testserver/zones "HTTP/1.1 409 Conflict"
+2026-12-23 21:58:07,666 | INFO     | httpx2 | HTTP Request: POST http://testserver/zones "HTTP/1.1 201 Created"
+2026-12-23 21:58:08,158 | INFO     | httpx2 | HTTP Request: POST http://testserver/auth/signup "HTTP/1.1 201 Created"
+2026-12-23 21:58:08,217 | INFO     | httpx2 | HTTP Request: GET http://testserver/clients/me "HTTP/1.1 200 OK"
+2026-12-23 21:58:08,703 | INFO     | httpx2 | HTTP Request: POST http://testserver/auth/signup "HTTP/1.1 201 Created"
+2026-12-23 21:58:08,724 | INFO     | httpx2 | HTTP Request: GET http://testserver/clients/me "HTTP/1.1 200 OK"
+2026-12-23 21:58:08,781 | INFO     | httpx2 | HTTP Request: GET http://testserver/destinataires/me "HTTP/1.1 200 OK"
+2026-12-23 21:58:09,236 | INFO     | httpx2 | HTTP Request: POST http://testserver/auth/signup "HTTP/1.1 201 Created"
+2026-12-23 21:58:09,252 | INFO     | httpx2 | HTTP Request: GET http://testserver/livreurs/me "HTTP/1.1 200 OK"
+2026-12-23 21:58:09,685 | INFO     | httpx2 | HTTP Request: POST http://testserver/auth/signup "HTTP/1.1 201 Created"
+2026-12-23 21:58:09,705 | INFO     | httpx2 | HTTP Request: GET http://testserver/livreurs/me "HTTP/1.1 200 OK"
+2026-12-23 21:58:09,741 | INFO     | httpx2 | HTTP Request: GET http://testserver/livreurs?page=1&page_size=1 "HTTP/1.1 200 OK"
+2026-12-23 21:58:09,769 | INFO     | httpx2 | HTTP Request: GET http://testserver/livreurs?query=moto "HTTP/1.1 200 OK"
+2026-12-23 21:58:09,825 | INFO     | httpx2 | HTTP Request: GET http://testserver/clients?query=alaoui "HTTP/1.1 200 OK"
+2026-12-23 21:58:09,843 | WARNING  | app.core.exception_handlers | Request rejected (409) on DELETE /zones/b61b521b-d616-4d25-b432-e3360a28a02f: Cannot delete a zone that still has delivery persons.
+2026-12-23 21:58:09,844 | INFO     | httpx2 | HTTP Request: DELETE http://testserver/zones/b61b521b-d616-4d25-b432-e3360a28a02f "HTTP/1.1 409 Conflict"
+2026-12-23 21:58:09,891 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 21:58:09,913 | WARNING  | app.core.exception_handlers | Request rejected (403) on POST /colis: Clients can only create parcels for their own account.
+2026-12-23 21:58:09,915 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis "HTTP/1.1 403 Forbidden"
+2026-12-23 21:58:09,947 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis "HTTP/1.1 201 Created"
+2026-12-23 21:58:09,975 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis "HTTP/1.1 201 Created"
+2026-12-23 21:58:09,998 | INFO     | httpx2 | HTTP Request: GET http://testserver/colis?sort_by=poids&order=asc "HTTP/1.1 200 OK"
+2026-12-23 21:58:10,030 | INFO     | httpx2 | HTTP Request: GET http://testserver/clients/06b70275-0828-4c91-ac11-4518502ac2df/colis?sort_by=poids&order=desc "HTTP/1.1 200 OK"
+2026-12-23 21:58:10,047 | INFO     | httpx2 | HTTP Request: GET http://testserver/colis/e4eb883d-8357-4cf4-a346-284ebe6168e0/historique "HTTP/1.1 200 OK"
+2026-12-23 21:58:10,059 | INFO     | httpx2 | HTTP Request: POST http://testserver/historiques-livraisons "HTTP/1.1 405 Method Not Allowed"
+2026-12-23 21:58:10,065 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/historiques-livraisons/d4003c3a-4531-4910-82b3-ac8c1c55d81e "HTTP/1.1 405 Method Not Allowed"
+2026-12-23 21:58:10,073 | INFO     | httpx2 | HTTP Request: DELETE http://testserver/historiques-livraisons/d4003c3a-4531-4910-82b3-ac8c1c55d81e "HTTP/1.1 405 Method Not Allowed"
+2026-12-23 21:58:10,083 | WARNING  | app.core.exception_handlers | Request rejected (409) on DELETE /clients/06b70275-0828-4c91-ac11-4518502ac2df: Cannot delete a client linked to parcels.
+2026-12-23 21:58:10,084 | INFO     | httpx2 | HTTP Request: DELETE http://testserver/clients/06b70275-0828-4c91-ac11-4518502ac2df "HTTP/1.1 409 Conflict"
+2026-12-23 21:58:10,096 | WARNING  | app.core.exception_handlers | Request rejected (409) on DELETE /destinataires/d7e71df3-b33e-4235-a629-1e6865e0cb58: Cannot delete a recipient linked to parcels.
+2026-12-23 21:58:10,097 | INFO     | httpx2 | HTTP Request: DELETE http://testserver/destinataires/d7e71df3-b33e-4235-a629-1e6865e0cb58 "HTTP/1.1 409 Conflict"
+2026-12-23 21:58:10,109 | WARNING  | app.core.exception_handlers | Request rejected (409) on POST /colis/e4eb883d-8357-4cf4-a346-284ebe6168e0/statut: A delivery person must be assigned to this parcel first.
+2026-12-23 21:58:10,109 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/e4eb883d-8357-4cf4-a346-284ebe6168e0/statut "HTTP/1.1 409 Conflict"
+2026-12-23 21:58:10,121 | WARNING  | app.core.exception_handlers | Request rejected (422) on POST /colis/e4eb883d-8357-4cf4-a346-284ebe6168e0/affecter: The delivery person does not belong to the parcel's zone.
+2026-12-23 21:58:10,122 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/e4eb883d-8357-4cf4-a346-284ebe6168e0/affecter "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 21:58:10,135 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/e4eb883d-8357-4cf4-a346-284ebe6168e0/affecter "HTTP/1.1 200 OK"
+2026-12-23 21:58:10,150 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/colis/e4eb883d-8357-4cf4-a346-284ebe6168e0 "HTTP/1.1 200 OK"
+2026-12-23 21:58:10,161 | INFO     | httpx2 | HTTP Request: GET http://testserver/colis/e4eb883d-8357-4cf4-a346-284ebe6168e0/historique "HTTP/1.1 200 OK"
+2026-12-23 21:58:10,179 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/colis/e4eb883d-8357-4cf4-a346-284ebe6168e0 "HTTP/1.1 200 OK"
+2026-12-23 21:58:10,194 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/e4eb883d-8357-4cf4-a346-284ebe6168e0/affecter "HTTP/1.1 200 OK"
+2026-12-23 21:58:10,211 | WARNING  | app.core.exception_handlers | Request rejected (409) on DELETE /livreurs/3f6b1551-ab92-4f3c-830f-449d39a67cca: Cannot delete a delivery person linked to parcels.
+2026-12-23 21:58:10,212 | INFO     | httpx2 | HTTP Request: DELETE http://testserver/livreurs/3f6b1551-ab92-4f3c-830f-449d39a67cca "HTTP/1.1 409 Conflict"
+2026-12-23 21:58:10,233 | WARNING  | app.core.exception_handlers | Request rejected (409) on PATCH /livreurs/3f6b1551-ab92-4f3c-830f-449d39a67cca: Cannot change delivery person zone while they have undelivered parcels.
+2026-12-23 21:58:10,234 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/livreurs/3f6b1551-ab92-4f3c-830f-449d39a67cca "HTTP/1.1 409 Conflict"
+2026-12-23 21:58:10,254 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/colis/e4eb883d-8357-4cf4-a346-284ebe6168e0 "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 21:58:10,272 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/colis/e4eb883d-8357-4cf4-a346-284ebe6168e0 "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 21:58:10,287 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/colis/e4eb883d-8357-4cf4-a346-284ebe6168e0 "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 21:58:10,302 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/colis/e4eb883d-8357-4cf4-a346-284ebe6168e0 "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 21:58:10,317 | WARNING  | app.core.exception_handlers | Request rejected (403) on POST /colis/e4eb883d-8357-4cf4-a346-284ebe6168e0/statut: You are not the delivery person assigned to this parcel.
+2026-12-23 21:58:10,318 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/e4eb883d-8357-4cf4-a346-284ebe6168e0/statut "HTTP/1.1 403 Forbidden"
+2026-12-23 21:58:10,335 | WARNING  | app.core.exception_handlers | Request rejected (409) on POST /colis/e4eb883d-8357-4cf4-a346-284ebe6168e0/statut: Invalid status transition from CREE to EN_STOCK.
+2026-12-23 21:58:10,335 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/e4eb883d-8357-4cf4-a346-284ebe6168e0/statut "HTTP/1.1 409 Conflict"
+2026-12-23 21:58:10,351 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/e4eb883d-8357-4cf4-a346-284ebe6168e0/statut "HTTP/1.1 200 OK"
+2026-12-23 21:58:10,376 | WARNING  | app.core.exception_handlers | Request rejected (409) on PATCH /colis/e4eb883d-8357-4cf4-a346-284ebe6168e0: Only priority can be modified once the parcel is no longer in CREE status.
+2026-12-23 21:58:10,377 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/colis/e4eb883d-8357-4cf4-a346-284ebe6168e0 "HTTP/1.1 409 Conflict"
+2026-12-23 21:58:10,403 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/colis/e4eb883d-8357-4cf4-a346-284ebe6168e0 "HTTP/1.1 200 OK"
+2026-12-23 21:58:10,421 | WARNING  | app.core.exception_handlers | Request rejected (409) on DELETE /colis/e4eb883d-8357-4cf4-a346-284ebe6168e0: Only parcels in CREE status can be deleted.
+2026-12-23 21:58:10,422 | INFO     | httpx2 | HTTP Request: DELETE http://testserver/colis/e4eb883d-8357-4cf4-a346-284ebe6168e0 "HTTP/1.1 409 Conflict"
+2026-12-23 21:58:10,439 | WARNING  | app.core.exception_handlers | Request rejected (409) on POST /colis/e4eb883d-8357-4cf4-a346-284ebe6168e0/preuve: Proof of delivery can only be uploaded when the parcel is EN_TRANSIT.
+2026-12-23 21:58:10,440 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/e4eb883d-8357-4cf4-a346-284ebe6168e0/preuve "HTTP/1.1 409 Conflict"
+2026-12-23 21:58:10,467 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/e4eb883d-8357-4cf4-a346-284ebe6168e0/statut "HTTP/1.1 200 OK"
+2026-12-23 21:58:10,572 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/e4eb883d-8357-4cf4-a346-284ebe6168e0/statut "HTTP/1.1 200 OK"
+2026-12-23 21:58:10,608 | WARNING  | app.core.exception_handlers | Request rejected (422) on POST /colis/e4eb883d-8357-4cf4-a346-284ebe6168e0/statut: A proof of delivery must be uploaded before marking the parcel as LIVRE.
+2026-12-23 21:58:10,608 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/e4eb883d-8357-4cf4-a346-284ebe6168e0/statut "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 21:58:10,628 | WARNING  | app.core.exception_handlers | Request rejected (422) on POST /colis/e4eb883d-8357-4cf4-a346-284ebe6168e0/preuve: Invalid proof file: only JPEG, PNG, or PDF files up to 5 MB are allowed.
+2026-12-23 21:58:10,630 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/e4eb883d-8357-4cf4-a346-284ebe6168e0/preuve "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 21:58:10,655 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/e4eb883d-8357-4cf4-a346-284ebe6168e0/preuve "HTTP/1.1 200 OK"
+2026-12-23 21:58:10,677 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/e4eb883d-8357-4cf4-a346-284ebe6168e0/preuve "HTTP/1.1 200 OK"
+2026-12-23 21:58:10,698 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/e4eb883d-8357-4cf4-a346-284ebe6168e0/statut "HTTP/1.1 200 OK"
+2026-12-23 21:58:10,711 | WARNING  | app.core.exception_handlers | Request rejected (409) on PATCH /colis/e4eb883d-8357-4cf4-a346-284ebe6168e0: A delivered parcel can no longer be modified.
+2026-12-23 21:58:10,712 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/colis/e4eb883d-8357-4cf4-a346-284ebe6168e0 "HTTP/1.1 409 Conflict"
+2026-12-23 21:58:10,722 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/livreurs/3f6b1551-ab92-4f3c-830f-449d39a67cca "HTTP/1.1 200 OK"
+2026-12-23 21:58:10,735 | INFO     | httpx2 | HTTP Request: GET http://testserver/livreurs/3f6b1551-ab92-4f3c-830f-449d39a67cca/colis?zone_id=b61b521b-d616-4d25-b432-e3360a28a02f&sort_by=statut&order=asc "HTTP/1.1 200 OK"
+2026-12-23 21:58:10,746 | INFO     | httpx2 | HTTP Request: DELETE http://testserver/colis/04d5ac39-5520-499e-af9b-63556034ff77 "HTTP/1.1 204 No Content"
+2026-12-23 21:58:11,309 | INFO     | httpx2 | HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+2026-12-23 21:58:11,318 | INFO     | httpx2 | HTTP Request: POST http://testserver/auth/signup "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 21:58:11,329 | INFO     | httpx2 | HTTP Request: POST http://testserver/zones "HTTP/1.1 201 Created"
+2026-12-23 21:58:11,587 | INFO     | httpx2 | HTTP Request: POST http://testserver/auth/signup "HTTP/1.1 201 Created"
+2026-12-23 21:58:11,596 | INFO     | httpx2 | HTTP Request: GET http://testserver/clients/me "HTTP/1.1 200 OK"
+2026-12-23 21:58:11,931 | INFO     | httpx2 | HTTP Request: POST http://testserver/auth/signup "HTTP/1.1 201 Created"
+2026-12-23 21:58:11,940 | INFO     | httpx2 | HTTP Request: GET http://testserver/clients/me "HTTP/1.1 200 OK"
+2026-12-23 21:58:11,951 | INFO     | httpx2 | HTTP Request: GET http://testserver/destinataires/me "HTTP/1.1 200 OK"
+2026-12-23 21:58:11,962 | INFO     | httpx2 | HTTP Request: GET http://testserver/destinataires/me "HTTP/1.1 200 OK"
+2026-12-23 21:58:11,970 | WARNING  | app.core.exception_handlers | Request rejected (403) on GET /destinataires/b66459f3-e7d0-4507-b889-75b05e6500fd: You do not have permission to access this resource
+2026-12-23 21:58:11,970 | INFO     | httpx2 | HTTP Request: GET http://testserver/destinataires/b66459f3-e7d0-4507-b889-75b05e6500fd "HTTP/1.1 403 Forbidden"
+2026-12-23 21:58:11,990 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis "HTTP/1.1 201 Created"
+2026-12-23 21:58:12,016 | INFO     | httpx2 | HTTP Request: GET http://testserver/clients/4f0ad548-4c86-4e29-9ca2-7c6215b58b12/colis "HTTP/1.1 200 OK"
+2026-12-23 21:58:12,031 | INFO     | httpx2 | HTTP Request: GET http://testserver/destinataires/b66459f3-e7d0-4507-b889-75b05e6500fd/colis "HTTP/1.1 200 OK"
+2026-12-23 21:58:12,039 | WARNING  | app.core.exception_handlers | Request rejected (403) on GET /destinataires/b66459f3-e7d0-4507-b889-75b05e6500fd/colis: You do not have permission to access this resource
+2026-12-23 21:58:12,039 | INFO     | httpx2 | HTTP Request: GET http://testserver/destinataires/b66459f3-e7d0-4507-b889-75b05e6500fd/colis "HTTP/1.1 403 Forbidden"
+2026-12-23 21:58:12,054 | WARNING  | app.core.exception_handlers | Request rejected (409) on DELETE /clients/377a4c83-92d1-407b-8904-60c3aa760e2f: Cannot delete a client whose recipient profile is linked to parcels.
+2026-12-23 21:58:12,054 | INFO     | httpx2 | HTTP Request: DELETE http://testserver/clients/377a4c83-92d1-407b-8904-60c3aa760e2f "HTTP/1.1 409 Conflict"
+2026-12-23 21:58:12,070 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/clients/377a4c83-92d1-407b-8904-60c3aa760e2f "HTTP/1.1 200 OK"
+2026-12-23 21:58:12,080 | INFO     | httpx2 | HTTP Request: GET http://testserver/destinataires/me "HTTP/1.1 200 OK"
+2026-12-23 21:58:12,345 | INFO     | httpx2 | HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+2026-12-23 21:58:12,359 | INFO     | httpx2 | HTTP Request: DELETE http://testserver/destinataires/6ce51991-5061-49c5-be3a-6679b53bce41 "HTTP/1.1 204 No Content"
+2026-12-23 21:58:12,368 | INFO     | httpx2 | HTTP Request: GET http://testserver/clients/me "HTTP/1.1 200 OK"
+2026-12-23 21:58:12,389 | INFO     | httpx2 | HTTP Request: POST http://testserver/chatbot/messages "HTTP/1.1 200 OK"
+2026-12-23 21:58:12,400 | INFO     | httpx2 | HTTP Request: POST http://testserver/chatbot/messages "HTTP/1.1 200 OK"
+2026-12-23 21:58:12,408 | WARNING  | app.core.exception_handlers | Request rejected (404) on POST /chatbot/messages: Aucun colis trouve avec le numero: SL-INCONNU
+2026-12-23 21:58:12,408 | INFO     | httpx2 | HTTP Request: POST http://testserver/chatbot/messages "HTTP/1.1 404 Not Found"
+2026-12-23 21:58:12,414 | INFO     | httpx2 | HTTP Request: POST http://testserver/chatbot/messages "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 21:58:12,421 | INFO     | httpx2 | HTTP Request: POST http://testserver/chatbot/messages "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 21:58:12,427 | INFO     | httpx2 | HTTP Request: POST http://testserver/chatbot/messages "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 21:58:12,433 | INFO     | httpx2 | HTTP Request: POST http://testserver/chatbot/messages "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 21:58:12,467 | ERROR    | app.modules.chatbot.client_ia | Groq indisponible : cle API manquante
+2026-12-23 21:58:12,469 | ERROR    | app.modules.chatbot.client_ia | Groq indisponible : delai depasse (5s)
+2026-12-23 21:58:12,469 | ERROR    | app.modules.chatbot.client_ia | Groq indisponible : cle API refusee (HTTP 401)
+2026-12-23 21:58:12,470 | ERROR    | app.modules.chatbot.client_ia | Groq indisponible : quota depasse (HTTP 429)
+2026-12-23 21:58:12,470 | ERROR    | app.modules.chatbot.client_ia | Groq indisponible : impossible de joindre le service
+2026-12-23 21:58:12,471 | ERROR    | app.modules.chatbot.client_ia | Groq indisponible : reponse dans un format inattendu
+2026-12-23 21:58:12,472 | ERROR    | app.modules.chatbot.client_ia | Groq indisponible : reponse vide
+2026-12-23 21:58:12,508 | INFO     | httpx2 | HTTP Request: GET http://testserver/suivi/SL-2026-000123 "HTTP/1.1 200 OK"
+2026-12-23 21:58:12,522 | WARNING  | app.core.exception_handlers | Request rejected (404) on GET /suivi/SL-UNKNOWN: Aucun colis trouve avec le numero: SL-UNKNOWN
+2026-12-23 21:58:12,522 | INFO     | httpx2 | HTTP Request: GET http://testserver/suivi/SL-UNKNOWN "HTTP/1.1 404 Not Found"
+2026-12-23 21:58:12,532 | ERROR    | app.modules.chatbot.client_ia | Groq indisponible : cle API manquante
+2026-12-23 21:58:12,532 | ERROR    | app.core.exception_handlers | Application error on POST /chatbot/messages
+Traceback (most recent call last):
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 165, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 769, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 390, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+        _run_sync_endpoint, function=dependant.call, arguments=values
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\telemetry\_api.py", line 251, in _run_sync_endpoint
+    return function(**arguments)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\src\app\modules\chatbot\routes.py", line 11, in envoyer_message
+    return service.repondre(data)
+           ~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\src\app\modules\chatbot\services.py", line 49, in repondre
+    reponse = self.client_ia.envoyer(messages)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\src\app\modules\chatbot\client_ia.py", line 28, in envoyer
+    raise ServiceUnavailableException("Le service chatbot n'est pas configure.")
+app.core.exceptions.ServiceUnavailableException: Le service chatbot n'est pas configure.
+2026-12-23 21:58:12,538 | INFO     | httpx2 | HTTP Request: POST http://testserver/chatbot/messages "HTTP/1.1 503 Service Unavailable"
+2026-12-23 21:58:12,547 | INFO     | httpx2 | HTTP Request: GET http://testserver/suivi/SL-2026-000123 "HTTP/1.1 200 OK"
+2026-12-23 22:03:53,563 | INFO     | app.main | SmartTawsil application started
+2026-12-23 22:03:54,148 | INFO     | httpx2 | HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+2026-12-23 22:03:54,178 | INFO     | httpx2 | HTTP Request: POST http://testserver/zones "HTTP/1.1 201 Created"
+2026-12-23 22:03:54,189 | WARNING  | app.core.exception_handlers | Request rejected (409) on POST /zones: A zone with this name or code_postal already exists.
+2026-12-23 22:03:54,190 | INFO     | httpx2 | HTTP Request: POST http://testserver/zones "HTTP/1.1 409 Conflict"
+2026-12-23 22:03:54,200 | INFO     | httpx2 | HTTP Request: POST http://testserver/zones "HTTP/1.1 201 Created"
+2026-12-23 22:03:54,468 | INFO     | httpx2 | HTTP Request: POST http://testserver/auth/signup "HTTP/1.1 201 Created"
+2026-12-23 22:03:54,496 | INFO     | httpx2 | HTTP Request: GET http://testserver/clients/me "HTTP/1.1 200 OK"
+2026-12-23 22:03:54,758 | INFO     | httpx2 | HTTP Request: POST http://testserver/auth/signup "HTTP/1.1 201 Created"
+2026-12-23 22:03:54,765 | INFO     | httpx2 | HTTP Request: GET http://testserver/clients/me "HTTP/1.1 200 OK"
+2026-12-23 22:03:54,784 | INFO     | httpx2 | HTTP Request: GET http://testserver/destinataires/me "HTTP/1.1 200 OK"
+2026-12-23 22:03:55,043 | INFO     | httpx2 | HTTP Request: POST http://testserver/auth/signup "HTTP/1.1 201 Created"
+2026-12-23 22:03:55,052 | INFO     | httpx2 | HTTP Request: GET http://testserver/livreurs/me "HTTP/1.1 200 OK"
+2026-12-23 22:03:55,293 | INFO     | httpx2 | HTTP Request: POST http://testserver/auth/signup "HTTP/1.1 201 Created"
+2026-12-23 22:03:55,301 | INFO     | httpx2 | HTTP Request: GET http://testserver/livreurs/me "HTTP/1.1 200 OK"
+2026-12-23 22:03:55,313 | INFO     | httpx2 | HTTP Request: GET http://testserver/livreurs?page=1&page_size=1 "HTTP/1.1 200 OK"
+2026-12-23 22:03:55,325 | INFO     | httpx2 | HTTP Request: GET http://testserver/livreurs?query=moto "HTTP/1.1 200 OK"
+2026-12-23 22:03:55,338 | INFO     | httpx2 | HTTP Request: GET http://testserver/clients?query=alaoui "HTTP/1.1 200 OK"
+2026-12-23 22:03:55,347 | WARNING  | app.core.exception_handlers | Request rejected (409) on DELETE /zones/8ca924ab-ca20-4de0-a430-417a876db91f: Cannot delete a zone that still has delivery persons.
+2026-12-23 22:03:55,348 | INFO     | httpx2 | HTTP Request: DELETE http://testserver/zones/8ca924ab-ca20-4de0-a430-417a876db91f "HTTP/1.1 409 Conflict"
+2026-12-23 22:03:55,366 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 22:03:55,373 | WARNING  | app.core.exception_handlers | Request rejected (403) on POST /colis: Clients can only create parcels for their own account.
+2026-12-23 22:03:55,374 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis "HTTP/1.1 403 Forbidden"
+2026-12-23 22:03:55,388 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis "HTTP/1.1 201 Created"
+2026-12-23 22:03:55,402 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis "HTTP/1.1 201 Created"
+2026-12-23 22:03:55,414 | INFO     | httpx2 | HTTP Request: GET http://testserver/colis?sort_by=poids&order=asc "HTTP/1.1 200 OK"
+2026-12-23 22:03:55,428 | INFO     | httpx2 | HTTP Request: GET http://testserver/clients/f9cb5c8d-61f8-4a3c-a79b-e886af220f18/colis?sort_by=poids&order=desc "HTTP/1.1 200 OK"
+2026-12-23 22:03:55,439 | INFO     | httpx2 | HTTP Request: GET http://testserver/colis/feada190-9156-4d93-91d9-83ca7abec873/historique "HTTP/1.1 200 OK"
+2026-12-23 22:03:55,447 | INFO     | httpx2 | HTTP Request: POST http://testserver/historiques-livraisons "HTTP/1.1 405 Method Not Allowed"
+2026-12-23 22:03:55,453 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/historiques-livraisons/374cd792-698f-4524-90c9-7a2dbbf5cbe1 "HTTP/1.1 405 Method Not Allowed"
+2026-12-23 22:03:55,458 | INFO     | httpx2 | HTTP Request: DELETE http://testserver/historiques-livraisons/374cd792-698f-4524-90c9-7a2dbbf5cbe1 "HTTP/1.1 405 Method Not Allowed"
+2026-12-23 22:03:55,466 | WARNING  | app.core.exception_handlers | Request rejected (409) on DELETE /clients/f9cb5c8d-61f8-4a3c-a79b-e886af220f18: Cannot delete a client linked to parcels.
+2026-12-23 22:03:55,467 | INFO     | httpx2 | HTTP Request: DELETE http://testserver/clients/f9cb5c8d-61f8-4a3c-a79b-e886af220f18 "HTTP/1.1 409 Conflict"
+2026-12-23 22:03:55,476 | WARNING  | app.core.exception_handlers | Request rejected (409) on DELETE /destinataires/285bc7cb-fb1d-4a70-b002-fcb3f165c32b: Cannot delete a recipient linked to parcels.
+2026-12-23 22:03:55,476 | INFO     | httpx2 | HTTP Request: DELETE http://testserver/destinataires/285bc7cb-fb1d-4a70-b002-fcb3f165c32b "HTTP/1.1 409 Conflict"
+2026-12-23 22:03:55,483 | WARNING  | app.core.exception_handlers | Request rejected (409) on POST /colis/feada190-9156-4d93-91d9-83ca7abec873/statut: A delivery person must be assigned to this parcel first.
+2026-12-23 22:03:55,484 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/feada190-9156-4d93-91d9-83ca7abec873/statut "HTTP/1.1 409 Conflict"
+2026-12-23 22:03:55,492 | WARNING  | app.core.exception_handlers | Request rejected (422) on POST /colis/feada190-9156-4d93-91d9-83ca7abec873/affecter: The delivery person does not belong to the parcel's zone.
+2026-12-23 22:03:55,492 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/feada190-9156-4d93-91d9-83ca7abec873/affecter "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 22:03:55,502 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/feada190-9156-4d93-91d9-83ca7abec873/affecter "HTTP/1.1 200 OK"
+2026-12-23 22:03:55,513 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/colis/feada190-9156-4d93-91d9-83ca7abec873 "HTTP/1.1 200 OK"
+2026-12-23 22:03:55,521 | INFO     | httpx2 | HTTP Request: GET http://testserver/colis/feada190-9156-4d93-91d9-83ca7abec873/historique "HTTP/1.1 200 OK"
+2026-12-23 22:03:55,530 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/colis/feada190-9156-4d93-91d9-83ca7abec873 "HTTP/1.1 200 OK"
+2026-12-23 22:03:55,539 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/feada190-9156-4d93-91d9-83ca7abec873/affecter "HTTP/1.1 200 OK"
+2026-12-23 22:03:55,547 | WARNING  | app.core.exception_handlers | Request rejected (409) on DELETE /livreurs/7782d37b-a272-4190-b96d-40dd04c4088a: Cannot delete a delivery person linked to parcels.
+2026-12-23 22:03:55,547 | INFO     | httpx2 | HTTP Request: DELETE http://testserver/livreurs/7782d37b-a272-4190-b96d-40dd04c4088a "HTTP/1.1 409 Conflict"
+2026-12-23 22:03:55,557 | WARNING  | app.core.exception_handlers | Request rejected (409) on PATCH /livreurs/7782d37b-a272-4190-b96d-40dd04c4088a: Cannot change delivery person zone while they have undelivered parcels.
+2026-12-23 22:03:55,557 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/livreurs/7782d37b-a272-4190-b96d-40dd04c4088a "HTTP/1.1 409 Conflict"
+2026-12-23 22:03:55,564 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/colis/feada190-9156-4d93-91d9-83ca7abec873 "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 22:03:55,572 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/colis/feada190-9156-4d93-91d9-83ca7abec873 "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 22:03:55,578 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/colis/feada190-9156-4d93-91d9-83ca7abec873 "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 22:03:55,584 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/colis/feada190-9156-4d93-91d9-83ca7abec873 "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 22:03:55,591 | WARNING  | app.core.exception_handlers | Request rejected (403) on POST /colis/feada190-9156-4d93-91d9-83ca7abec873/statut: You are not the delivery person assigned to this parcel.
+2026-12-23 22:03:55,591 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/feada190-9156-4d93-91d9-83ca7abec873/statut "HTTP/1.1 403 Forbidden"
+2026-12-23 22:03:55,599 | WARNING  | app.core.exception_handlers | Request rejected (409) on POST /colis/feada190-9156-4d93-91d9-83ca7abec873/statut: Invalid status transition from CREE to EN_STOCK.
+2026-12-23 22:03:55,599 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/feada190-9156-4d93-91d9-83ca7abec873/statut "HTTP/1.1 409 Conflict"
+2026-12-23 22:03:55,609 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/feada190-9156-4d93-91d9-83ca7abec873/statut "HTTP/1.1 200 OK"
+2026-12-23 22:03:55,617 | WARNING  | app.core.exception_handlers | Request rejected (409) on PATCH /colis/feada190-9156-4d93-91d9-83ca7abec873: Only priority can be modified once the parcel is no longer in CREE status.
+2026-12-23 22:03:55,617 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/colis/feada190-9156-4d93-91d9-83ca7abec873 "HTTP/1.1 409 Conflict"
+2026-12-23 22:03:55,625 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/colis/feada190-9156-4d93-91d9-83ca7abec873 "HTTP/1.1 200 OK"
+2026-12-23 22:03:55,633 | WARNING  | app.core.exception_handlers | Request rejected (409) on DELETE /colis/feada190-9156-4d93-91d9-83ca7abec873: Only parcels in CREE status can be deleted.
+2026-12-23 22:03:55,633 | INFO     | httpx2 | HTTP Request: DELETE http://testserver/colis/feada190-9156-4d93-91d9-83ca7abec873 "HTTP/1.1 409 Conflict"
+2026-12-23 22:03:55,641 | WARNING  | app.core.exception_handlers | Request rejected (409) on POST /colis/feada190-9156-4d93-91d9-83ca7abec873/preuve: Proof of delivery can only be uploaded when the parcel is EN_TRANSIT.
+2026-12-23 22:03:55,642 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/feada190-9156-4d93-91d9-83ca7abec873/preuve "HTTP/1.1 409 Conflict"
+2026-12-23 22:03:55,650 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/feada190-9156-4d93-91d9-83ca7abec873/statut "HTTP/1.1 200 OK"
+2026-12-23 22:03:55,659 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/feada190-9156-4d93-91d9-83ca7abec873/statut "HTTP/1.1 200 OK"
+2026-12-23 22:03:55,668 | WARNING  | app.core.exception_handlers | Request rejected (422) on POST /colis/feada190-9156-4d93-91d9-83ca7abec873/statut: A proof of delivery must be uploaded before marking the parcel as LIVRE.
+2026-12-23 22:03:55,668 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/feada190-9156-4d93-91d9-83ca7abec873/statut "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 22:03:55,678 | WARNING  | app.core.exception_handlers | Request rejected (422) on POST /colis/feada190-9156-4d93-91d9-83ca7abec873/preuve: Invalid proof file: only JPEG, PNG, or PDF files up to 5 MB are allowed.
+2026-12-23 22:03:55,678 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/feada190-9156-4d93-91d9-83ca7abec873/preuve "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 22:03:55,691 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/feada190-9156-4d93-91d9-83ca7abec873/preuve "HTTP/1.1 200 OK"
+2026-12-23 22:03:55,704 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/feada190-9156-4d93-91d9-83ca7abec873/preuve "HTTP/1.1 200 OK"
+2026-12-23 22:03:55,716 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/feada190-9156-4d93-91d9-83ca7abec873/statut "HTTP/1.1 200 OK"
+2026-12-23 22:03:55,724 | WARNING  | app.core.exception_handlers | Request rejected (409) on PATCH /colis/feada190-9156-4d93-91d9-83ca7abec873: A delivered parcel can no longer be modified.
+2026-12-23 22:03:55,724 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/colis/feada190-9156-4d93-91d9-83ca7abec873 "HTTP/1.1 409 Conflict"
+2026-12-23 22:03:55,734 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/livreurs/7782d37b-a272-4190-b96d-40dd04c4088a "HTTP/1.1 200 OK"
+2026-12-23 22:03:55,749 | INFO     | httpx2 | HTTP Request: GET http://testserver/livreurs/7782d37b-a272-4190-b96d-40dd04c4088a/colis?zone_id=8ca924ab-ca20-4de0-a430-417a876db91f&sort_by=statut&order=asc "HTTP/1.1 200 OK"
+2026-12-23 22:03:55,760 | INFO     | httpx2 | HTTP Request: DELETE http://testserver/colis/111a87ab-06c7-4eb7-8025-a539f3f17035 "HTTP/1.1 204 No Content"
+2026-12-23 22:03:56,256 | INFO     | httpx2 | HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+2026-12-23 22:03:56,268 | INFO     | httpx2 | HTTP Request: POST http://testserver/auth/signup "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 22:03:56,279 | INFO     | httpx2 | HTTP Request: POST http://testserver/zones "HTTP/1.1 201 Created"
+2026-12-23 22:03:56,638 | INFO     | httpx2 | HTTP Request: POST http://testserver/auth/signup "HTTP/1.1 201 Created"
+2026-12-23 22:03:56,651 | INFO     | httpx2 | HTTP Request: GET http://testserver/clients/me "HTTP/1.1 200 OK"
+2026-12-23 22:03:57,000 | INFO     | httpx2 | HTTP Request: POST http://testserver/auth/signup "HTTP/1.1 201 Created"
+2026-12-23 22:03:57,017 | INFO     | httpx2 | HTTP Request: GET http://testserver/clients/me "HTTP/1.1 200 OK"
+2026-12-23 22:03:57,034 | INFO     | httpx2 | HTTP Request: GET http://testserver/destinataires/me "HTTP/1.1 200 OK"
+2026-12-23 22:03:57,050 | INFO     | httpx2 | HTTP Request: GET http://testserver/destinataires/me "HTTP/1.1 200 OK"
+2026-12-23 22:03:57,066 | WARNING  | app.core.exception_handlers | Request rejected (403) on GET /destinataires/040f677b-c52f-4e8a-bcc3-1254337c36b4: You do not have permission to access this resource
+2026-12-23 22:03:57,066 | INFO     | httpx2 | HTTP Request: GET http://testserver/destinataires/040f677b-c52f-4e8a-bcc3-1254337c36b4 "HTTP/1.1 403 Forbidden"
+2026-12-23 22:03:57,083 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis "HTTP/1.1 201 Created"
+2026-12-23 22:03:57,098 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis "HTTP/1.1 201 Created"
+2026-12-23 22:03:57,117 | INFO     | httpx2 | HTTP Request: GET http://testserver/clients/me/colis "HTTP/1.1 200 OK"
+2026-12-23 22:03:57,136 | INFO     | httpx2 | HTTP Request: GET http://testserver/clients/me/colis?role=sender "HTTP/1.1 200 OK"
+2026-12-23 22:03:57,157 | INFO     | httpx2 | HTTP Request: GET http://testserver/clients/a7d35ce8-3a42-41ad-84c4-db93411fe296/colis?role=recipient "HTTP/1.1 200 OK"
+2026-12-23 22:03:57,173 | INFO     | httpx2 | HTTP Request: GET http://testserver/clients/me/colis?role=invalid "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 22:03:57,193 | INFO     | httpx2 | HTTP Request: GET http://testserver/destinataires/040f677b-c52f-4e8a-bcc3-1254337c36b4/colis "HTTP/1.1 200 OK"
+2026-12-23 22:03:57,210 | INFO     | httpx2 | HTTP Request: GET http://testserver/destinataires/me/colis?role=sender "HTTP/1.1 200 OK"
+2026-12-23 22:03:57,226 | INFO     | httpx2 | HTTP Request: GET http://testserver/destinataires/me/colis?role=all "HTTP/1.1 200 OK"
+2026-12-23 22:03:57,237 | WARNING  | app.core.exception_handlers | Request rejected (403) on GET /destinataires/040f677b-c52f-4e8a-bcc3-1254337c36b4/colis: You do not have permission to access this resource
+2026-12-23 22:03:57,238 | INFO     | httpx2 | HTTP Request: GET http://testserver/destinataires/040f677b-c52f-4e8a-bcc3-1254337c36b4/colis "HTTP/1.1 403 Forbidden"
+2026-12-23 22:03:57,251 | WARNING  | app.core.exception_handlers | Request rejected (409) on DELETE /clients/c4e71ab6-c160-4132-a524-624de6df4612: Cannot delete a client linked to parcels.
+2026-12-23 22:03:57,251 | INFO     | httpx2 | HTTP Request: DELETE http://testserver/clients/c4e71ab6-c160-4132-a524-624de6df4612 "HTTP/1.1 409 Conflict"
+2026-12-23 22:03:57,271 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/clients/c4e71ab6-c160-4132-a524-624de6df4612 "HTTP/1.1 200 OK"
+2026-12-23 22:03:57,279 | INFO     | httpx2 | HTTP Request: GET http://testserver/destinataires/me "HTTP/1.1 200 OK"
+2026-12-23 22:03:57,644 | INFO     | httpx2 | HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+2026-12-23 22:03:57,961 | INFO     | httpx2 | HTTP Request: POST http://testserver/auth/signup "HTTP/1.1 201 Created"
+2026-12-23 22:03:57,972 | INFO     | httpx2 | HTTP Request: GET http://testserver/clients/me "HTTP/1.1 200 OK"
+2026-12-23 22:03:57,981 | INFO     | httpx2 | HTTP Request: GET http://testserver/destinataires/me "HTTP/1.1 200 OK"
+2026-12-23 22:03:57,994 | INFO     | httpx2 | HTTP Request: DELETE http://testserver/destinataires/1ccb45fc-76c2-4e99-9d37-6de3a6d46131 "HTTP/1.1 204 No Content"
+2026-12-23 22:03:58,004 | INFO     | httpx2 | HTTP Request: GET http://testserver/clients/me "HTTP/1.1 200 OK"
+2026-12-23 22:03:58,026 | INFO     | httpx2 | HTTP Request: POST http://testserver/chatbot/messages "HTTP/1.1 200 OK"
+2026-12-23 22:03:58,038 | INFO     | httpx2 | HTTP Request: POST http://testserver/chatbot/messages "HTTP/1.1 200 OK"
+2026-12-23 22:03:58,048 | WARNING  | app.core.exception_handlers | Request rejected (404) on POST /chatbot/messages: Aucun colis trouve avec le numero: SL-INCONNU
+2026-12-23 22:03:58,049 | INFO     | httpx2 | HTTP Request: POST http://testserver/chatbot/messages "HTTP/1.1 404 Not Found"
+2026-12-23 22:03:58,057 | INFO     | httpx2 | HTTP Request: POST http://testserver/chatbot/messages "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 22:03:58,064 | INFO     | httpx2 | HTTP Request: POST http://testserver/chatbot/messages "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 22:03:58,071 | INFO     | httpx2 | HTTP Request: POST http://testserver/chatbot/messages "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 22:03:58,078 | INFO     | httpx2 | HTTP Request: POST http://testserver/chatbot/messages "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 22:03:58,116 | ERROR    | app.modules.chatbot.client_ia | Groq indisponible : cle API manquante
+2026-12-23 22:03:58,117 | ERROR    | app.modules.chatbot.client_ia | Groq indisponible : delai depasse (5s)
+2026-12-23 22:03:58,118 | ERROR    | app.modules.chatbot.client_ia | Groq indisponible : cle API refusee (HTTP 401)
+2026-12-23 22:03:58,118 | ERROR    | app.modules.chatbot.client_ia | Groq indisponible : quota depasse (HTTP 429)
+2026-12-23 22:03:58,119 | ERROR    | app.modules.chatbot.client_ia | Groq indisponible : impossible de joindre le service
+2026-12-23 22:03:58,119 | ERROR    | app.modules.chatbot.client_ia | Groq indisponible : reponse dans un format inattendu
+2026-12-23 22:03:58,119 | ERROR    | app.modules.chatbot.client_ia | Groq indisponible : reponse vide
+2026-12-23 22:03:58,152 | INFO     | httpx2 | HTTP Request: GET http://testserver/suivi/SL-2026-000123 "HTTP/1.1 200 OK"
+2026-12-23 22:03:58,160 | WARNING  | app.core.exception_handlers | Request rejected (404) on GET /suivi/SL-UNKNOWN: Aucun colis trouve avec le numero: SL-UNKNOWN
+2026-12-23 22:03:58,160 | INFO     | httpx2 | HTTP Request: GET http://testserver/suivi/SL-UNKNOWN "HTTP/1.1 404 Not Found"
+2026-12-23 22:03:58,168 | ERROR    | app.modules.chatbot.client_ia | Groq indisponible : cle API manquante
+2026-12-23 22:03:58,169 | ERROR    | app.core.exception_handlers | Application error on POST /chatbot/messages
+Traceback (most recent call last):
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 165, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 769, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\routing.py", line 390, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+        _run_sync_endpoint, function=dependant.call, arguments=values
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\.venv\Lib\site-packages\fastapi\telemetry\_api.py", line 251, in _run_sync_endpoint
+    return function(**arguments)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\src\app\modules\chatbot\routes.py", line 11, in envoyer_message
+    return service.repondre(data)
+           ~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\src\app\modules\chatbot\services.py", line 49, in repondre
+    reponse = self.client_ia.envoyer(messages)
+  File "C:\Users\Youcode\Desktop\youcode_pro\smarttawsil\src\app\modules\chatbot\client_ia.py", line 28, in envoyer
+    raise ServiceUnavailableException("Le service chatbot n'est pas configure.")
+app.core.exceptions.ServiceUnavailableException: Le service chatbot n'est pas configure.
+2026-12-23 22:03:58,177 | INFO     | httpx2 | HTTP Request: POST http://testserver/chatbot/messages "HTTP/1.1 503 Service Unavailable"
+2026-12-23 22:03:58,185 | INFO     | httpx2 | HTTP Request: GET http://testserver/suivi/SL-2026-000123 "HTTP/1.1 200 OK"
+2026-12-23 22:18:00,357 | INFO     | app.main | SmartLogi SDMS application started
+2026-12-23 22:18:01,551 | INFO     | httpx2 | HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+2026-12-23 22:18:01,601 | WARNING  | app.core.exception_handlers | Requête refusée (401) sur GET /zones: Jeton d'authentification manquant
+2026-12-23 22:18:01,602 | INFO     | httpx2 | HTTP Request: GET http://testserver/zones "HTTP/1.1 401 Unauthorized"
+2026-12-23 22:18:01,617 | WARNING  | app.core.exception_handlers | Requête refusée (401) sur GET /auth/me: Jeton d'authentification manquant
+2026-12-23 22:18:01,618 | INFO     | httpx2 | HTTP Request: GET http://testserver/auth/me "HTTP/1.1 401 Unauthorized"
+2026-12-23 22:18:01,647 | WARNING  | app.core.exception_handlers | Requête refusée (401) sur POST /auth/login: Email ou mot de passe incorrect
+2026-12-23 22:18:01,647 | INFO     | httpx2 | HTTP Request: POST http://testserver/auth/login "HTTP/1.1 401 Unauthorized"
+2026-12-23 22:18:02,124 | WARNING  | app.core.exception_handlers | Requête refusée (401) sur POST /auth/login: Email ou mot de passe incorrect
+2026-12-23 22:18:02,124 | INFO     | httpx2 | HTTP Request: POST http://testserver/auth/login "HTTP/1.1 401 Unauthorized"
+2026-12-23 22:18:02,146 | INFO     | httpx2 | HTTP Request: GET http://testserver/auth/me "HTTP/1.1 200 OK"
+2026-12-23 22:18:02,264 | WARNING  | app.core.exception_handlers | Requête refusée (409) sur DELETE /utilisateurs/2608ece1-cf18-4ec7-9777-3ac57e4992ec: Impossible de supprimer votre propre compte.
+2026-12-23 22:18:02,264 | INFO     | httpx2 | HTTP Request: DELETE http://testserver/utilisateurs/2608ece1-cf18-4ec7-9777-3ac57e4992ec "HTTP/1.1 409 Conflict"
+2026-12-23 22:18:02,773 | INFO     | httpx2 | HTTP Request: POST http://testserver/utilisateurs "HTTP/1.1 201 Created"
+2026-12-23 22:18:03,213 | INFO     | httpx2 | HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+2026-12-23 22:18:03,234 | INFO     | httpx2 | HTTP Request: GET http://testserver/auth/me "HTTP/1.1 200 OK"
+2026-12-23 22:18:03,265 | INFO     | httpx2 | HTTP Request: DELETE http://testserver/utilisateurs/5d011a3b-d3db-4448-af51-778e55a57764 "HTTP/1.1 204 No Content"
+2026-12-23 22:18:03,279 | WARNING  | app.core.exception_handlers | Requête refusée (401) sur GET /auth/me: Le compte associé à ce jeton n'existe plus
+2026-12-23 22:18:03,280 | INFO     | httpx2 | HTTP Request: GET http://testserver/auth/me "HTTP/1.1 401 Unauthorized"
+2026-12-23 22:18:03,307 | INFO     | httpx2 | HTTP Request: POST http://testserver/utilisateurs "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 22:18:03,340 | INFO     | httpx2 | HTTP Request: POST http://testserver/utilisateurs "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 22:18:03,371 | INFO     | httpx2 | HTTP Request: POST http://testserver/utilisateurs "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 22:18:03,399 | INFO     | httpx2 | HTTP Request: POST http://testserver/utilisateurs "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 22:18:03,427 | WARNING  | app.core.exception_handlers | Requête refusée (409) sur POST /utilisateurs: Un compte avec cet email existe déjà.
+2026-12-23 22:18:03,428 | INFO     | httpx2 | HTTP Request: POST http://testserver/utilisateurs "HTTP/1.1 409 Conflict"
+2026-12-23 22:18:04,274 | INFO     | httpx2 | HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+2026-12-23 22:18:04,295 | INFO     | httpx2 | HTTP Request: POST http://testserver/zones "HTTP/1.1 201 Created"
+2026-12-23 22:18:04,306 | WARNING  | app.core.exception_handlers | Requête refusée (409) sur POST /zones: Nom ou code postal déjà utilisé.
+2026-12-23 22:18:04,307 | INFO     | httpx2 | HTTP Request: POST http://testserver/zones "HTTP/1.1 409 Conflict"
+2026-12-23 22:18:04,321 | INFO     | httpx2 | HTTP Request: POST http://testserver/zones "HTTP/1.1 201 Created"
+2026-12-23 22:18:04,337 | INFO     | httpx2 | HTTP Request: POST http://testserver/clients "HTTP/1.1 201 Created"
+2026-12-23 22:18:04,354 | INFO     | httpx2 | HTTP Request: POST http://testserver/clients "HTTP/1.1 201 Created"
+2026-12-23 22:18:04,374 | INFO     | httpx2 | HTTP Request: POST http://testserver/livreurs "HTTP/1.1 201 Created"
+2026-12-23 22:18:04,391 | INFO     | httpx2 | HTTP Request: POST http://testserver/livreurs "HTTP/1.1 201 Created"
+2026-12-23 22:18:04,410 | WARNING  | app.core.exception_handlers | Requête refusée (404) sur POST /utilisateurs: Livreur introuvable : 6d4f5a0e-815c-40b6-bcab-ee27f4a87937
+2026-12-23 22:18:04,411 | INFO     | httpx2 | HTTP Request: POST http://testserver/utilisateurs "HTTP/1.1 404 Not Found"
+2026-12-23 22:18:04,802 | INFO     | httpx2 | HTTP Request: POST http://testserver/utilisateurs "HTTP/1.1 201 Created"
+2026-12-23 22:18:04,820 | WARNING  | app.core.exception_handlers | Requête refusée (409) sur POST /utilisateurs: Ce client possède déjà un compte.
+2026-12-23 22:18:04,820 | INFO     | httpx2 | HTTP Request: POST http://testserver/utilisateurs "HTTP/1.1 409 Conflict"
+2026-12-23 22:18:05,212 | INFO     | httpx2 | HTTP Request: POST http://testserver/utilisateurs "HTTP/1.1 201 Created"
+2026-12-23 22:18:05,680 | INFO     | httpx2 | HTTP Request: POST http://testserver/utilisateurs "HTTP/1.1 201 Created"
+2026-12-23 22:18:06,027 | INFO     | httpx2 | HTTP Request: POST http://testserver/utilisateurs "HTTP/1.1 201 Created"
+2026-12-23 22:18:06,049 | WARNING  | app.core.exception_handlers | Requête refusée (409) sur DELETE /clients/270c1b1f-09f8-44f3-a9aa-d6b0f5135595: Impossible de supprimer un client lié à un compte. Supprimez d'abord le compte.
+2026-12-23 22:18:06,050 | INFO     | httpx2 | HTTP Request: DELETE http://testserver/clients/270c1b1f-09f8-44f3-a9aa-d6b0f5135595 "HTTP/1.1 409 Conflict"
+2026-12-23 22:18:06,065 | WARNING  | app.core.exception_handlers | Requête refusée (409) sur DELETE /livreurs/6df4f12f-8b50-40ec-bc29-8216f9bc998b: Impossible de supprimer un livreur lié à un compte. Supprimez d'abord le compte.
+2026-12-23 22:18:06,065 | INFO     | httpx2 | HTTP Request: DELETE http://testserver/livreurs/6df4f12f-8b50-40ec-bc29-8216f9bc998b "HTTP/1.1 409 Conflict"
+2026-12-23 22:18:06,091 | INFO     | httpx2 | HTTP Request: GET http://testserver/utilisateurs?role=LIVREUR "HTTP/1.1 200 OK"
+2026-12-23 22:18:06,435 | INFO     | httpx2 | HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+2026-12-23 22:18:06,910 | INFO     | httpx2 | HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+2026-12-23 22:18:07,475 | INFO     | httpx2 | HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+2026-12-23 22:18:07,988 | INFO     | httpx2 | HTTP Request: POST http://testserver/auth/login "HTTP/1.1 200 OK"
+2026-12-23 22:18:08,010 | INFO     | httpx2 | HTTP Request: GET http://testserver/zones "HTTP/1.1 200 OK"
+2026-12-23 22:18:08,025 | INFO     | httpx2 | HTTP Request: GET http://testserver/zones/52ec38a1-07f2-490c-aab9-deefe5c214ca "HTTP/1.1 200 OK"
+2026-12-23 22:18:08,039 | WARNING  | app.core.exception_handlers | Requête refusée (403) sur POST /zones: Action réservée au gestionnaire
+2026-12-23 22:18:08,040 | INFO     | httpx2 | HTTP Request: POST http://testserver/zones "HTTP/1.1 403 Forbidden"
+2026-12-23 22:18:08,055 | WARNING  | app.core.exception_handlers | Requête refusée (403) sur GET /zones: Action réservée au gestionnaire ou au client
+2026-12-23 22:18:08,055 | INFO     | httpx2 | HTTP Request: GET http://testserver/zones "HTTP/1.1 403 Forbidden"
+2026-12-23 22:18:08,069 | WARNING  | app.core.exception_handlers | Requête refusée (403) sur GET /clients: Action réservée au gestionnaire
+2026-12-23 22:18:08,069 | INFO     | httpx2 | HTTP Request: GET http://testserver/clients "HTTP/1.1 403 Forbidden"
+2026-12-23 22:18:08,103 | WARNING  | app.core.exception_handlers | Requête refusée (403) sur GET /livreurs/2fc8202f-5526-492f-8e6c-b986fb6f5615/colis: Vous ne pouvez accéder qu'à votre propre fiche livreur
+2026-12-23 22:18:08,104 | INFO     | httpx2 | HTTP Request: GET http://testserver/livreurs/2fc8202f-5526-492f-8e6c-b986fb6f5615/colis "HTTP/1.1 403 Forbidden"
+2026-12-23 22:18:08,133 | WARNING  | app.core.exception_handlers | Requête refusée (403) sur GET /clients/72787ff5-97b8-4871-9d83-8ba030742dff/colis: Vous ne pouvez accéder qu'à votre propre fiche client
+2026-12-23 22:18:08,133 | INFO     | httpx2 | HTTP Request: GET http://testserver/clients/72787ff5-97b8-4871-9d83-8ba030742dff/colis "HTTP/1.1 403 Forbidden"
+2026-12-23 22:18:08,151 | WARNING  | app.core.exception_handlers | Requête refusée (403) sur GET /destinataires: Action réservée au gestionnaire
+2026-12-23 22:18:08,151 | INFO     | httpx2 | HTTP Request: GET http://testserver/destinataires "HTTP/1.1 403 Forbidden"
+2026-12-23 22:18:08,169 | INFO     | httpx2 | HTTP Request: POST http://testserver/destinataires "HTTP/1.1 201 Created"
+2026-12-23 22:18:08,200 | INFO     | httpx2 | HTTP Request: GET http://testserver/destinataires "HTTP/1.1 200 OK"
+2026-12-23 22:18:08,249 | INFO     | httpx2 | HTTP Request: POST http://testserver/clients/270c1b1f-09f8-44f3-a9aa-d6b0f5135595/colis "HTTP/1.1 201 Created"
+2026-12-23 22:18:08,281 | INFO     | httpx2 | HTTP Request: POST http://testserver/clients/72787ff5-97b8-4871-9d83-8ba030742dff/colis "HTTP/1.1 201 Created"
+2026-12-23 22:18:08,325 | INFO     | httpx2 | HTTP Request: GET http://testserver/clients/270c1b1f-09f8-44f3-a9aa-d6b0f5135595/colis?role=all "HTTP/1.1 200 OK"
+2026-12-23 22:18:08,366 | INFO     | httpx2 | HTTP Request: GET http://testserver/clients/270c1b1f-09f8-44f3-a9aa-d6b0f5135595/colis?role=sender "HTTP/1.1 200 OK"
+2026-12-23 22:18:08,405 | INFO     | httpx2 | HTTP Request: GET http://testserver/clients/270c1b1f-09f8-44f3-a9aa-d6b0f5135595/colis?role=recipient "HTTP/1.1 200 OK"
+2026-12-23 22:18:08,440 | INFO     | httpx2 | HTTP Request: GET http://testserver/colis?sort_by=poids&order=asc "HTTP/1.1 200 OK"
+2026-12-23 22:18:08,469 | INFO     | httpx2 | HTTP Request: GET http://testserver/clients?query=alaoui "HTTP/1.1 200 OK"
+2026-12-23 22:18:08,503 | INFO     | httpx2 | HTTP Request: GET http://testserver/livreurs?query=moto "HTTP/1.1 200 OK"
+2026-12-23 22:18:08,524 | WARNING  | app.core.exception_handlers | Requête refusée (409) sur DELETE /zones/52ec38a1-07f2-490c-aab9-deefe5c214ca: Impossible de supprimer une zone ayant des livreurs.
+2026-12-23 22:18:08,524 | INFO     | httpx2 | HTTP Request: DELETE http://testserver/zones/52ec38a1-07f2-490c-aab9-deefe5c214ca "HTTP/1.1 409 Conflict"
+2026-12-23 22:18:08,542 | WARNING  | app.core.exception_handlers | Requête refusée (409) sur DELETE /destinataires/96a31543-96f9-4910-852e-8a8a945f59af: Impossible de supprimer un destinataire lié à des colis.
+2026-12-23 22:18:08,544 | INFO     | httpx2 | HTTP Request: DELETE http://testserver/destinataires/96a31543-96f9-4910-852e-8a8a945f59af "HTTP/1.1 409 Conflict"
+2026-12-23 22:18:08,561 | INFO     | httpx2 | HTTP Request: DELETE http://testserver/destinataires/3a1ede45-6431-49cf-8a6e-0728fea54d6d "HTTP/1.1 204 No Content"
+2026-12-23 22:18:08,566 | INFO     | httpx2 | HTTP Request: POST http://testserver/historiques-livraisons "HTTP/1.1 405 Method Not Allowed"
+2026-12-23 22:18:08,582 | WARNING  | app.core.exception_handlers | Requête refusée (422) sur POST /colis/1984fb81-2d97-48f5-adaf-e6962ad0b1da/affecter: Le livreur n'appartient pas à la zone du colis.
+2026-12-23 22:18:08,582 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/1984fb81-2d97-48f5-adaf-e6962ad0b1da/affecter "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 22:18:08,614 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/1984fb81-2d97-48f5-adaf-e6962ad0b1da/affecter "HTTP/1.1 200 OK"
+2026-12-23 22:18:08,634 | WARNING  | app.core.exception_handlers | Requête refusée (409) sur DELETE /utilisateurs/9e05ec2b-93be-4767-ab2f-fa62bb683807: Impossible de supprimer le compte d'un livreur ayant des colis non livrés.
+2026-12-23 22:18:08,635 | INFO     | httpx2 | HTTP Request: DELETE http://testserver/utilisateurs/9e05ec2b-93be-4767-ab2f-fa62bb683807 "HTTP/1.1 409 Conflict"
+2026-12-23 22:18:08,650 | WARNING  | app.core.exception_handlers | Requête refusée (409) sur PATCH /livreurs/6df4f12f-8b50-40ec-bc29-8216f9bc998b: Impossible de changer la zone d'un livreur ayant des colis non livrés.
+2026-12-23 22:18:08,651 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/livreurs/6df4f12f-8b50-40ec-bc29-8216f9bc998b "HTTP/1.1 409 Conflict"
+2026-12-23 22:18:08,685 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/colis/1984fb81-2d97-48f5-adaf-e6962ad0b1da "HTTP/1.1 200 OK"
+2026-12-23 22:18:08,714 | INFO     | httpx2 | HTTP Request: GET http://testserver/colis/1984fb81-2d97-48f5-adaf-e6962ad0b1da/historique "HTTP/1.1 200 OK"
+2026-12-23 22:18:08,740 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/colis/1984fb81-2d97-48f5-adaf-e6962ad0b1da "HTTP/1.1 200 OK"
+2026-12-23 22:18:08,773 | INFO     | httpx2 | HTTP Request: POST http://testserver/colis/1984fb81-2d97-48f5-adaf-e6962ad0b1da/affecter "HTTP/1.1 200 OK"
+2026-12-23 22:18:08,795 | WARNING  | app.core.exception_handlers | Requête refusée (403) sur POST /livreurs/2fc8202f-5526-492f-8e6c-b986fb6f5615/colis/1984fb81-2d97-48f5-adaf-e6962ad0b1da/statut: Vous n'êtes pas le livreur assigné à ce colis.
+2026-12-23 22:18:08,796 | INFO     | httpx2 | HTTP Request: POST http://testserver/livreurs/2fc8202f-5526-492f-8e6c-b986fb6f5615/colis/1984fb81-2d97-48f5-adaf-e6962ad0b1da/statut "HTTP/1.1 403 Forbidden"
+2026-12-23 22:18:08,813 | WARNING  | app.core.exception_handlers | Requête refusée (409) sur POST /livreurs/6df4f12f-8b50-40ec-bc29-8216f9bc998b/colis/1984fb81-2d97-48f5-adaf-e6962ad0b1da/statut: Transition invalide de CREE vers EN_STOCK.
+2026-12-23 22:18:08,814 | INFO     | httpx2 | HTTP Request: POST http://testserver/livreurs/6df4f12f-8b50-40ec-bc29-8216f9bc998b/colis/1984fb81-2d97-48f5-adaf-e6962ad0b1da/statut "HTTP/1.1 409 Conflict"
+2026-12-23 22:18:08,835 | INFO     | httpx2 | HTTP Request: POST http://testserver/livreurs/6df4f12f-8b50-40ec-bc29-8216f9bc998b/colis/1984fb81-2d97-48f5-adaf-e6962ad0b1da/statut "HTTP/1.1 200 OK"
+2026-12-23 22:18:08,852 | WARNING  | app.core.exception_handlers | Requête refusée (409) sur PATCH /colis/1984fb81-2d97-48f5-adaf-e6962ad0b1da: Seule la priorité est modifiable après le statut CREE.
+2026-12-23 22:18:08,853 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/colis/1984fb81-2d97-48f5-adaf-e6962ad0b1da "HTTP/1.1 409 Conflict"
+2026-12-23 22:18:08,870 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/colis/1984fb81-2d97-48f5-adaf-e6962ad0b1da "HTTP/1.1 200 OK"
+2026-12-23 22:18:08,891 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/colis/1984fb81-2d97-48f5-adaf-e6962ad0b1da "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 22:18:08,914 | WARNING  | app.core.exception_handlers | Requête refusée (409) sur POST /livreurs/6df4f12f-8b50-40ec-bc29-8216f9bc998b/colis/1984fb81-2d97-48f5-adaf-e6962ad0b1da/preuve: La preuve de livraison ne peut être déposée qu'au statut EN_TRANSIT.
+2026-12-23 22:18:08,915 | INFO     | httpx2 | HTTP Request: POST http://testserver/livreurs/6df4f12f-8b50-40ec-bc29-8216f9bc998b/colis/1984fb81-2d97-48f5-adaf-e6962ad0b1da/preuve "HTTP/1.1 409 Conflict"
+2026-12-23 22:18:08,938 | INFO     | httpx2 | HTTP Request: POST http://testserver/livreurs/6df4f12f-8b50-40ec-bc29-8216f9bc998b/colis/1984fb81-2d97-48f5-adaf-e6962ad0b1da/statut "HTTP/1.1 200 OK"
+2026-12-23 22:18:08,960 | INFO     | httpx2 | HTTP Request: POST http://testserver/livreurs/6df4f12f-8b50-40ec-bc29-8216f9bc998b/colis/1984fb81-2d97-48f5-adaf-e6962ad0b1da/statut "HTTP/1.1 200 OK"
+2026-12-23 22:18:08,978 | WARNING  | app.core.exception_handlers | Requête refusée (422) sur POST /livreurs/6df4f12f-8b50-40ec-bc29-8216f9bc998b/colis/1984fb81-2d97-48f5-adaf-e6962ad0b1da/statut: Une preuve de livraison est obligatoire pour passer au statut LIVRE.
+2026-12-23 22:18:08,978 | INFO     | httpx2 | HTTP Request: POST http://testserver/livreurs/6df4f12f-8b50-40ec-bc29-8216f9bc998b/colis/1984fb81-2d97-48f5-adaf-e6962ad0b1da/statut "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 22:18:09,000 | INFO     | httpx2 | HTTP Request: POST http://testserver/livreurs/6df4f12f-8b50-40ec-bc29-8216f9bc998b/colis/1984fb81-2d97-48f5-adaf-e6962ad0b1da/preuve "HTTP/1.1 200 OK"
+2026-12-23 22:18:09,027 | INFO     | httpx2 | HTTP Request: POST http://testserver/livreurs/6df4f12f-8b50-40ec-bc29-8216f9bc998b/colis/1984fb81-2d97-48f5-adaf-e6962ad0b1da/preuve "HTTP/1.1 200 OK"
+2026-12-23 22:18:09,062 | INFO     | httpx2 | HTTP Request: POST http://testserver/livreurs/6df4f12f-8b50-40ec-bc29-8216f9bc998b/colis/1984fb81-2d97-48f5-adaf-e6962ad0b1da/statut "HTTP/1.1 200 OK"
+2026-12-23 22:18:09,089 | WARNING  | app.core.exception_handlers | Requête refusée (409) sur PATCH /colis/1984fb81-2d97-48f5-adaf-e6962ad0b1da: Un colis livré n'est plus modifiable.
+2026-12-23 22:18:09,089 | INFO     | httpx2 | HTTP Request: PATCH http://testserver/colis/1984fb81-2d97-48f5-adaf-e6962ad0b1da "HTTP/1.1 409 Conflict"
+2026-12-23 22:18:09,116 | INFO     | httpx2 | HTTP Request: GET http://testserver/suivi/SL-2026-000001 "HTTP/1.1 200 OK"
+2026-12-23 22:18:09,140 | INFO     | httpx2 | HTTP Request: GET http://testserver/colis/1984fb81-2d97-48f5-adaf-e6962ad0b1da/historique "HTTP/1.1 200 OK"
+2026-12-23 22:18:09,171 | INFO     | httpx2 | HTTP Request: DELETE http://testserver/utilisateurs/9e05ec2b-93be-4767-ab2f-fa62bb683807 "HTTP/1.1 204 No Content"
+2026-12-23 22:18:09,191 | INFO     | httpx2 | HTTP Request: GET http://testserver/livreurs/6df4f12f-8b50-40ec-bc29-8216f9bc998b "HTTP/1.1 200 OK"
+2026-12-23 22:18:09,228 | INFO     | httpx2 | HTTP Request: DELETE http://testserver/colis/9fba48a8-611a-42ea-83af-161c2246170a "HTTP/1.1 204 No Content"
+2026-12-23 22:18:09,259 | INFO     | httpx2 | HTTP Request: DELETE http://testserver/utilisateurs/393428a8-26c6-43c7-afd8-262903e4bfde "HTTP/1.1 204 No Content"
+2026-12-23 22:18:09,281 | INFO     | httpx2 | HTTP Request: GET http://testserver/clients/270c1b1f-09f8-44f3-a9aa-d6b0f5135595 "HTTP/1.1 200 OK"
+2026-12-23 22:18:09,306 | WARNING  | app.core.exception_handlers | Requête refusée (409) sur DELETE /clients/270c1b1f-09f8-44f3-a9aa-d6b0f5135595: Impossible de supprimer un client lié à des colis.
+2026-12-23 22:18:09,306 | INFO     | httpx2 | HTTP Request: DELETE http://testserver/clients/270c1b1f-09f8-44f3-a9aa-d6b0f5135595 "HTTP/1.1 409 Conflict"
+2026-12-23 22:18:09,366 | INFO     | httpx2 | HTTP Request: POST http://testserver/chatbot/messages "HTTP/1.1 200 OK"
+2026-12-23 22:18:09,403 | INFO     | httpx2 | HTTP Request: POST http://testserver/chatbot/messages "HTTP/1.1 200 OK"
+2026-12-23 22:18:09,426 | WARNING  | app.core.exception_handlers | Requête refusée (404) sur POST /chatbot/messages: Colis introuvable : SL-INCONNU
+2026-12-23 22:18:09,427 | INFO     | httpx2 | HTTP Request: POST http://testserver/chatbot/messages "HTTP/1.1 404 Not Found"
+2026-12-23 22:18:09,449 | INFO     | httpx2 | HTTP Request: POST http://testserver/chatbot/messages "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 22:18:09,472 | INFO     | httpx2 | HTTP Request: POST http://testserver/chatbot/messages "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 22:18:09,493 | INFO     | httpx2 | HTTP Request: POST http://testserver/chatbot/messages "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 22:18:09,516 | INFO     | httpx2 | HTTP Request: POST http://testserver/chatbot/messages "HTTP/1.1 422 Unprocessable Content"
+2026-12-23 22:18:09,554 | ERROR    | app.modules.chatbot.client_ia | Groq indisponible : cle API manquante
+2026-12-23 22:18:09,556 | ERROR    | app.modules.chatbot.client_ia | Groq indisponible : délai dépassé (5s)
+2026-12-23 22:18:09,556 | ERROR    | app.modules.chatbot.client_ia | Groq indisponible : clé API refusée (HTTP 401)
+2026-12-23 22:18:09,556 | ERROR    | app.modules.chatbot.client_ia | Groq indisponible : quota dépassé (HTTP 429)
+2026-12-23 22:18:09,557 | ERROR    | app.modules.chatbot.client_ia | Groq indisponible : impossible de joindre le service
+2026-12-23 22:18:09,557 | ERROR    | app.modules.chatbot.client_ia | Groq indisponible : réponse dans un format inattendu
+2026-12-23 22:18:09,557 | ERROR    | app.modules.chatbot.client_ia | Groq indisponible : réponse vide
+2026-12-23 22:18:09,601 | INFO     | httpx2 | HTTP Request: GET http://testserver/suivi/SL-2026-000123 "HTTP/1.1 200 OK"
+2026-12-23 22:18:09,619 | WARNING  | app.core.exception_handlers | Requête refusée (404) sur GET /suivi/SL-UNKNOWN: Colis introuvable : SL-UNKNOWN
+2026-12-23 22:18:09,619 | INFO     | httpx2 | HTTP Request: GET http://testserver/suivi/SL-UNKNOWN "HTTP/1.1 404 Not Found"
+2026-12-23 22:18:09,638 | ERROR    | app.modules.chatbot.client_ia | Groq indisponible : cle API manquante
+2026-12-23 22:18:09,639 | ERROR    | app.core.exception_handlers | Erreur serveur (503) sur POST /chatbot/messages: Le service chatbot n'est pas configuré.
+2026-12-23 22:18:09,640 | INFO     | httpx2 | HTTP Request: POST http://testserver/chatbot/messages "HTTP/1.1 503 Service Unavailable"
+2026-12-23 22:18:09,668 | INFO     | httpx2 | HTTP Request: GET http://testserver/suivi/SL-2026-000123 "HTTP/1.1 200 OK"
+2026-12-23 22:18:13,946 | INFO     | app.main | SmartLogi SDMS application started

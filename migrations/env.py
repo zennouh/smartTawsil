@@ -5,13 +5,13 @@ from sqlalchemy import engine_from_config, pool
 from alembic import context
 
 from app.core import Base, settings
-from app.modules.zone import Zone
-from app.modules.client  import ClientExp
-from app.modules.colis  import Colis
-from app.modules.delivery  import Livreur
-from app.modules.recipient  import Destinataire
-from app.modules.historiquelivraison  import HistoriqueLivraison
-from app.modules.user import User
+from app.modules.zones.models import Zone  # noqa: F401
+from app.modules.clients.models import ClientExpediteur  # noqa: F401
+from app.modules.colis.models import Colis  # noqa: F401
+from app.modules.livreurs.models import Livreur  # noqa: F401
+from app.modules.destinataires.models import Destinataire  # noqa: F401
+from app.modules.historiques.models import HistoriqueLivraison  # noqa: F401
+from app.modules.utilisateurs.models import Utilisateur  # noqa: F401
 
 
 

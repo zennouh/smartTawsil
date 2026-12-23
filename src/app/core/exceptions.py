@@ -1,7 +1,7 @@
 from fastapi import status
 
 
-class SmartTawsilException(Exception):
+class SDMSException(Exception):
     def __init__(
         self,
         message: str,
@@ -14,23 +14,23 @@ class SmartTawsilException(Exception):
         super().__init__(message)
 
 
-class NotFoundException(SmartTawsilException):
-    def __init__(self, message: str = "Resource not found") -> None:
+class NotFoundException(SDMSException):
+    def __init__(self, message: str = "Ressource introuvable") -> None:
         super().__init__(message, status.HTTP_404_NOT_FOUND)
 
 
-class ConflictException(SmartTawsilException):
-    def __init__(self, message: str = "Resource conflict") -> None:
+class ConflictException(SDMSException):
+    def __init__(self, message: str = "Conflit métier") -> None:
         super().__init__(message, status.HTTP_409_CONFLICT)
 
 
-class AccessDeniedException(SmartTawsilException):
-    def __init__(self, message: str = "Access denied") -> None:
+class ForbiddenException(SDMSException):
+    def __init__(self, message: str = "Accès interdit") -> None:
         super().__init__(message, status.HTTP_403_FORBIDDEN)
 
 
-class AuthenticationException(SmartTawsilException):
-    def __init__(self, message: str = "Authentication failed") -> None:
+class UnauthorizedException(SDMSException):
+    def __init__(self, message: str = "Authentification requise") -> None:
         super().__init__(
             message,
             status.HTTP_401_UNAUTHORIZED,
@@ -38,11 +38,11 @@ class AuthenticationException(SmartTawsilException):
         )
 
 
-class BusinessRuleException(SmartTawsilException):
-    def __init__(self, message: str = "Business rule violation") -> None:
+class BusinessRuleException(SDMSException):
+    def __init__(self, message: str = "Règle métier non respectée") -> None:
         super().__init__(message, status.HTTP_422_UNPROCESSABLE_CONTENT)
 
 
-class ServiceUnavailableException(SmartTawsilException):
-    def __init__(self, message: str = "Service temporarily unavailable") -> None:
+class ServiceUnavailableException(SDMSException):
+    def __init__(self, message: str = "Service temporairement indisponible") -> None:
         super().__init__(message, status.HTTP_503_SERVICE_UNAVAILABLE)

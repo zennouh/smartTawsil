@@ -5,7 +5,7 @@ from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from app.core import PrioriteEnum, StatutEnum
+from app.core.enums import PrioriteColis, StatutColis
 
 ColisSortField = Literal[
     "date_creation",
@@ -16,13 +16,14 @@ ColisSortField = Literal[
     "numero_suivi",
 ]
 
+ParticipantRole = Literal["all", "sender", "recipient"]
+
 
 class ColisCreate(BaseModel):
     description: str = Field(min_length=1)
     poids: Decimal = Field(gt=0, max_digits=10, decimal_places=2)
-    priorite: PrioriteEnum = PrioriteEnum.NORMALE
+    priorite: PrioriteColis = PrioriteColis.NORMALE
     ville_destination: str = Field(min_length=1, max_length=100)
-    id_client_expediteur: UUID | None = None
     id_destinataire: UUID
     id_zone: UUID
 
@@ -32,18 +33,18 @@ class ColisUpdate(BaseModel):
 
     description: str | None = Field(default=None, min_length=1)
     poids: Decimal | None = Field(default=None, gt=0, max_digits=10, decimal_places=2)
-    priorite: PrioriteEnum | None = None
+    priorite: PrioriteColis | None = None
     ville_destination: str | None = Field(default=None, min_length=1, max_length=100)
     id_destinataire: UUID | None = None
     id_zone: UUID | None = None
 
 
-class AffectationLivreurRequest(BaseModel):
+class AffectationRequest(BaseModel):
     id_livreur: UUID
 
 
-class StatutTransitionRequest(BaseModel):
-    statut: StatutEnum
+class ChangementStatutRequest(BaseModel):
+    statut: StatutColis
     commentaire: str | None = Field(default=None, max_length=500)
 
 
@@ -52,8 +53,8 @@ class ColisResponse(BaseModel):
     numero_suivi: str
     description: str
     poids: Decimal
-    statut: StatutEnum
-    priorite: PrioriteEnum
+    statut: StatutColis
+    priorite: PrioriteColis
     ville_destination: str
     date_creation: datetime
     chemin_preuve_livraison: str | None = None
@@ -66,6 +67,8 @@ class ColisResponse(BaseModel):
 
 
 class EtapeSuiviResponse(BaseModel):
+    """Public tracking step without internal comments."""
+
     statut: str
     date_changement: datetime
 
@@ -74,8 +77,8 @@ class EtapeSuiviResponse(BaseModel):
 
 class SuiviColisResponse(BaseModel):
     numero_suivi: str
-    statut: StatutEnum
-    priorite: PrioriteEnum
+    statut: StatutColis
+    priorite: PrioriteColis
     ville_destination: str
     date_creation: datetime
-    historique: list[EtapeSuiviResponse]
+    etapes: list[EtapeSuiviResponse]

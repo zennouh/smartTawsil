@@ -1,3 +1,3 @@
-from .routes import chatbot_router
+from .router import router
 
-__all__ = ["chatbot_router"]
+__all__ = ["router"]

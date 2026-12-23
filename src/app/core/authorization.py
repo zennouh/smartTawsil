@@ -1,72 +1,79 @@
-"""FastAPI dependencies for JWT authentication and role/ownership authorization."""
-
-from dataclasses import dataclass
 from typing import Annotated
 from uuid import UUID
 
-from fastapi import Depends
+from fastapi import Depends, Path
 from fastapi.security import OAuth2PasswordBearer
 
-from .enum import UserRole
-from .exceptions import AccessDeniedException, AuthenticationException
+from .database import DbSession
+from .enums import RoleUtilisateur
+from .exceptions import ForbiddenException, UnauthorizedException
 from .security import decode_access_token
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login", auto_error=False)
 
 
-@dataclass(frozen=True)
-class CurrentUser:
-    """Identity extracted from a verified bearer JWT."""
-
-    id: UUID
-    role: UserRole
-
-
-def get_current_user(
+def get_utilisateur_connecte(
+    db: DbSession,
     token: Annotated[str | None, Depends(oauth2_scheme)],
-) -> CurrentUser:
+):
+    """Verify bearer JWT and reload the account from DB on every request."""
+    from app.modules.utilisateurs.models import Utilisateur
+
     if not token:
-        raise AuthenticationException("Missing bearer token")
+        raise UnauthorizedException("Jeton d'authentification manquant")
 
     payload = decode_access_token(token)
     if payload is None:
-        raise AuthenticationException("Invalid or expired token")
+        raise UnauthorizedException("Jeton d'authentification invalide ou expiré")
 
     try:
-        return CurrentUser(
-            id=UUID(str(payload["sub"])),
-            role=UserRole(payload["role"]),
-        )
+        utilisateur_id = UUID(str(payload["sub"]))
     except (KeyError, TypeError, ValueError):
-        raise AuthenticationException("Invalid authentication token")
+        raise UnauthorizedException("Jeton d'authentification invalide")
+
+    utilisateur = db.get(Utilisateur, utilisateur_id)
+    if utilisateur is None:
+        raise UnauthorizedException("Le compte associé à ce jeton n'existe plus")
+
+    return utilisateur
 
 
-CurrentUserDep = Annotated[CurrentUser, Depends(get_current_user)]
+UtilisateurConnecteDep = Annotated[object, Depends(get_utilisateur_connecte)]
 
 
-def require_roles(*allowed_roles: UserRole):
-    allowed = frozenset(allowed_roles)
-
-    def dependency(current_user: CurrentUserDep) -> CurrentUser:
-        if current_user.role not in allowed:
-            raise AccessDeniedException("You do not have permission for this action")
-        return current_user
-
-    return dependency
+def get_gestionnaire(
+    utilisateur: Annotated[object, Depends(get_utilisateur_connecte)],
+):
+    if utilisateur.role != RoleUtilisateur.GESTIONNAIRE:
+        raise ForbiddenException("Action réservée au gestionnaire")
+    return utilisateur
 
 
-ManagerUserDep = Annotated[CurrentUser, Depends(require_roles(UserRole.MANAGER))]
+def get_gestionnaire_ou_client(
+    utilisateur: Annotated[object, Depends(get_utilisateur_connecte)],
+):
+    if utilisateur.role not in {RoleUtilisateur.GESTIONNAIRE, RoleUtilisateur.CLIENT}:
+        raise ForbiddenException("Action réservée au gestionnaire ou au client")
+    return utilisateur
 
 
-def require_manager_or_owner(
-    current_user: CurrentUser,
-    owner_user_id: UUID | None,
-    owner_role: UserRole,
-) -> None:
-    if current_user.role == UserRole.MANAGER:
-        return
+def get_livreur_proprietaire(
+    livreur_id: Annotated[UUID, Path()],
+    utilisateur: Annotated[object, Depends(get_utilisateur_connecte)],
+):
+    if utilisateur.role != RoleUtilisateur.LIVREUR:
+        raise ForbiddenException("Action réservée au livreur")
+    if utilisateur.id_livreur != livreur_id:
+        raise ForbiddenException("Vous ne pouvez accéder qu'à votre propre fiche livreur")
+    return utilisateur
 
-    if current_user.role == owner_role and current_user.id == owner_user_id:
-        return
 
-    raise AccessDeniedException("You do not have permission to access this resource")
+def get_client_proprietaire(
+    client_id: Annotated[UUID, Path()],
+    utilisateur: Annotated[object, Depends(get_utilisateur_connecte)],
+):
+    if utilisateur.role != RoleUtilisateur.CLIENT:
+        raise ForbiddenException("Action réservée au client")
+    if utilisateur.id_client_expediteur != client_id:
+        raise ForbiddenException("Vous ne pouvez accéder qu'à votre propre fiche client")
+    return utilisateur

@@ -3,7 +3,7 @@ import logging
 
 import httpx
 
-from app.core import ServiceUnavailableException
+from app.core.exceptions import ServiceUnavailableException
 
 logger = logging.getLogger(__name__)
 
@@ -25,7 +25,7 @@ class GroqClientIA(ClientIA):
     def envoyer(self, messages: list[dict[str, str]]) -> str:
         if not self.api_key.strip():
             logger.error("Groq indisponible : cle API manquante")
-            raise ServiceUnavailableException("Le service chatbot n'est pas configure.")
+            raise ServiceUnavailableException("Le service chatbot n'est pas configuré.")
 
         headers = {"Authorization": f"Bearer {self.api_key}"}
         payload = {"model": self.model, "messages": messages}
@@ -39,16 +39,16 @@ class GroqClientIA(ClientIA):
             )
             response.raise_for_status()
         except httpx.TimeoutException:
-            logger.error("Groq indisponible : delai depasse (%ss)", self.timeout)
+            logger.error("Groq indisponible : délai dépassé (%ss)", self.timeout)
             raise ServiceUnavailableException(
-                "Le service chatbot a mis trop de temps a repondre."
+                "Le service chatbot a mis trop de temps à répondre."
             )
         except httpx.HTTPStatusError as exc:
             status_code = exc.response.status_code
             if status_code == 401:
-                logger.error("Groq indisponible : cle API refusee (HTTP 401)")
+                logger.error("Groq indisponible : clé API refusée (HTTP 401)")
             elif status_code == 429:
-                logger.error("Groq indisponible : quota depasse (HTTP 429)")
+                logger.error("Groq indisponible : quota dépassé (HTTP 429)")
             else:
                 logger.error("Groq indisponible : erreur HTTP %s", status_code)
             raise ServiceUnavailableException(
@@ -68,15 +68,15 @@ class GroqClientIA(ClientIA):
             body = response.json()
             content = body["choices"][0]["message"]["content"]
         except (ValueError, KeyError, IndexError, TypeError):
-            logger.error("Groq indisponible : reponse dans un format inattendu")
+            logger.error("Groq indisponible : réponse dans un format inattendu")
             raise ServiceUnavailableException(
-                "Le service chatbot a renvoye une reponse invalide."
+                "Le service chatbot a renvoyé une réponse invalide."
             )
 
         if not isinstance(content, str) or not content.strip():
-            logger.error("Groq indisponible : reponse vide")
+            logger.error("Groq indisponible : réponse vide")
             raise ServiceUnavailableException(
-                "Le service chatbot a renvoye une reponse vide."
+                "Le service chatbot a renvoyé une réponse vide."
             )
 
         return content.strip()
