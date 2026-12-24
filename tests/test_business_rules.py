@@ -18,6 +18,8 @@ from app.core.database import Base, get_db
 from app.core.enums import RoleUtilisateur
 from app.core.security import decode_access_token, hash_password
 from app.main import app
+from app.modules.clients.models import ClientExpediteur
+from app.modules.destinataires.models import Destinataire
 from app.modules.historiques.models import HistoriqueLivraison
 from app.modules.utilisateurs.models import Utilisateur
 
@@ -115,17 +117,16 @@ class TestSmartLogiSDMS(unittest.TestCase):
         )
 
         # Second manager account deleted -> its JWT is rejected immediately (401)
-        u2 = self.client.post(
-            "/utilisateurs",
-            json={
-                "email": "admin2@smartlogi.ma",
-                "mot_de_passe": "password123",
-                "role": "GESTIONNAIRE",
-            },
-            headers=self.mgr_h,
-        )
-        self.assertEqual(u2.status_code, 201)
-        u2_id = u2.json()["id"]
+        with self.session_factory() as db:
+            u2 = Utilisateur(
+                email="admin2@smartlogi.ma",
+                mot_de_passe_hash=hash_password("password123"),
+                role=RoleUtilisateur.GESTIONNAIRE,
+            )
+            db.add(u2)
+            db.commit()
+            db.refresh(u2)
+            u2_id = str(u2.id)
         _, u2_h = self._login("admin2@smartlogi.ma", "password123")
         self.assertEqual(self.client.get("/auth/me", headers=u2_h).status_code, 200)
         self.assertEqual(
@@ -134,42 +135,47 @@ class TestSmartLogiSDMS(unittest.TestCase):
         )
         self.assertEqual(self.client.get("/auth/me", headers=u2_h).status_code, 401)
 
-        # Invalid role link validation -> 422
+        # Public POST /utilisateurs forbids role / link overrides -> 422
+        base_payload = {
+            "nom": "Test",
+            "prenom": "User",
+            "email": "bad@smartlogi.ma",
+            "telephone": "0611111111",
+            "adresse": "Casa",
+            "mot_de_passe": "password123",
+        }
         self.assertEqual(
             self.client.post(
                 "/utilisateurs",
-                json={
-                    "email": "bad@smartlogi.ma",
-                    "mot_de_passe": "password123",
-                    "role": "GESTIONNAIRE",
-                    "id_livreur": str(uuid.uuid4()),
-                },
-                headers=self.mgr_h,
+                json={**base_payload, "role": "GESTIONNAIRE"},
             ).status_code,
             422,
         )
         self.assertEqual(
             self.client.post(
                 "/utilisateurs",
-                json={
-                    "email": "bad2@smartlogi.ma",
-                    "mot_de_passe": "password123",
-                    "role": "LIVREUR",
-                },
-                headers=self.mgr_h,
+                json={**base_payload, "role": "LIVREUR"},
             ).status_code,
             422,
         )
         self.assertEqual(
             self.client.post(
                 "/utilisateurs",
-                json={
-                    "email": "bad3@smartlogi.ma",
-                    "mot_de_passe": "password123",
-                    "role": "CLIENT",
-                    "id_livreur": str(uuid.uuid4()),
-                },
-                headers=self.mgr_h,
+                json={**base_payload, "role": "CLIENT"},
+            ).status_code,
+            422,
+        )
+        self.assertEqual(
+            self.client.post(
+                "/utilisateurs",
+                json={**base_payload, "id_livreur": str(uuid.uuid4())},
+            ).status_code,
+            422,
+        )
+        self.assertEqual(
+            self.client.post(
+                "/utilisateurs",
+                json={**base_payload, "id_client_expediteur": str(uuid.uuid4())},
             ).status_code,
             422,
         )
@@ -178,11 +184,10 @@ class TestSmartLogiSDMS(unittest.TestCase):
             self.client.post(
                 "/utilisateurs",
                 json={
+                    **base_payload,
                     "email": "longpw@smartlogi.ma",
                     "mot_de_passe": "é" * 40,
-                    "role": "GESTIONNAIRE",
                 },
-                headers=self.mgr_h,
             ).status_code,
             422,
         )
@@ -190,15 +195,15 @@ class TestSmartLogiSDMS(unittest.TestCase):
         self.assertEqual(
             self.client.post(
                 "/utilisateurs",
-                json={
-                    "email": "ADMIN@SMARTLOGI.MA",
-                    "mot_de_passe": "password123",
-                    "role": "GESTIONNAIRE",
-                },
-                headers=self.mgr_h,
+                json={**base_payload, "email": "ADMIN@SMARTLOGI.MA"},
             ).status_code,
             409,
         )
+
+        # Manager-only /utilisateurs endpoints stay protected without auth
+        self.assertEqual(self.client.get("/utilisateurs").status_code, 401)
+        self.assertEqual(self.client.get(f"/utilisateurs/{self.mgr_id}").status_code, 401)
+        self.assertEqual(self.client.delete(f"/utilisateurs/{self.mgr_id}").status_code, 401)
 
     def test_full_workflow_rbac_and_client_sender_recipient(self) -> None:
         # 1. Zones CRUD + unique code_postal
@@ -223,29 +228,62 @@ class TestSmartLogiSDMS(unittest.TestCase):
             headers=self.mgr_h,
         ).json()["id"]
 
-        # 2. Manager creates clients and livreurs
-        c1_id = self.client.post(
-            "/clients",
+        # 2. Users self-register publicly as CLIENT (saved ONLY in utilisateurs, NOT client_expediteurs/destinataires)
+        u_c1 = self.client.post(
+            "/utilisateurs",
             json={
                 "nom": "Alaoui",
                 "prenom": "Sara",
                 "email": "sara@test.ma",
                 "telephone": "0611111111",
                 "adresse": "Casa Rue 1",
+                "mot_de_passe": "password123",
             },
-            headers=self.mgr_h,
-        ).json()["id"]
-        c2_id = self.client.post(
-            "/clients",
+        )
+        self.assertEqual(u_c1.status_code, 201, u_c1.text)
+        self.assertEqual(u_c1.json()["role"], "CLIENT")
+        self.assertEqual(u_c1.json()["nom"], "Alaoui")
+        self.assertNotIn("id_client_expediteur", u_c1.json())
+        self.assertNotIn("mot_de_passe_hash", u_c1.json())
+        u_c1_id = u_c1.json()["id"]
+
+        # Duplicate client email -> 409
+        self.assertEqual(
+            self.client.post(
+                "/utilisateurs",
+                json={
+                    "nom": "Alaoui",
+                    "prenom": "Sara",
+                    "email": "sara@test.ma",
+                    "telephone": "0611111111",
+                    "adresse": "Casa Rue 1",
+                    "mot_de_passe": "password123",
+                },
+            ).status_code,
+            409,
+        )
+
+        u_c2 = self.client.post(
+            "/utilisateurs",
             json={
                 "nom": "Fassi",
                 "prenom": "Nadia",
                 "email": "nadia@test.ma",
                 "telephone": "0622222222",
                 "adresse": "Rabat Rue 2",
+                "mot_de_passe": "password123",
             },
-            headers=self.mgr_h,
-        ).json()["id"]
+        )
+        self.assertEqual(u_c2.status_code, 201, u_c2.text)
+        self.assertNotIn("id_client_expediteur", u_c2.json())
+        u_c2_id = u_c2.json()["id"]
+
+        # Neither client_expediteurs nor destinataires has rows for registered users yet
+        with self.session_factory() as db:
+            self.assertEqual(list(db.scalars(select(ClientExpediteur)).all()), [])
+            self.assertEqual(list(db.scalars(select(Destinataire)).all()), [])
+
+        # Manager creates livreurs; their accounts are seeded directly (not via public POST /utilisateurs)
         l1_id = self.client.post(
             "/livreurs",
             json={
@@ -269,84 +307,33 @@ class TestSmartLogiSDMS(unittest.TestCase):
             headers=self.mgr_h,
         ).json()["id"]
 
-        # 3. Manager creates accounts linked to profiles (non-existent profile -> 404)
-        self.assertEqual(
-            self.client.post(
-                "/utilisateurs",
-                json={
-                    "email": "ghost@test.ma",
-                    "mot_de_passe": "password123",
-                    "role": "LIVREUR",
-                    "id_livreur": str(uuid.uuid4()),
-                },
-                headers=self.mgr_h,
-            ).status_code,
-            404,
-        )
+        with self.session_factory() as db:
+            u_l1 = Utilisateur(
+                nom="Berrada",
+                prenom="Karim",
+                email="karim@test.ma",
+                telephone="0633333333",
+                adresse="Casa",
+                mot_de_passe_hash=hash_password("password123"),
+                role=RoleUtilisateur.LIVREUR,
+                id_livreur=uuid.UUID(l1_id),
+            )
+            u_l2 = Utilisateur(
+                nom="Tazi",
+                prenom="Omar",
+                email="omar@test.ma",
+                telephone="0644444444",
+                adresse="Rabat",
+                mot_de_passe_hash=hash_password("password123"),
+                role=RoleUtilisateur.LIVREUR,
+                id_livreur=uuid.UUID(l2_id),
+            )
+            db.add_all([u_l1, u_l2])
+            db.commit()
+            db.refresh(u_l1)
+            u_l1_id = str(u_l1.id)
 
-        u_c1 = self.client.post(
-            "/utilisateurs",
-            json={
-                "email": "sara@test.ma",
-                "mot_de_passe": "password123",
-                "role": "CLIENT",
-                "id_client_expediteur": c1_id,
-            },
-            headers=self.mgr_h,
-        )
-        self.assertEqual(u_c1.status_code, 201)
-        u_c1_id = u_c1.json()["id"]
-
-        # Cannot create a second account for the same client -> 409
-        self.assertEqual(
-            self.client.post(
-                "/utilisateurs",
-                json={
-                    "email": "sara2@test.ma",
-                    "mot_de_passe": "password123",
-                    "role": "CLIENT",
-                    "id_client_expediteur": c1_id,
-                },
-                headers=self.mgr_h,
-            ).status_code,
-            409,
-        )
-
-        u_c2_id = self.client.post(
-            "/utilisateurs",
-            json={
-                "email": "nadia@test.ma",
-                "mot_de_passe": "password123",
-                "role": "CLIENT",
-                "id_client_expediteur": c2_id,
-            },
-            headers=self.mgr_h,
-        ).json()["id"]
-        u_l1_id = self.client.post(
-            "/utilisateurs",
-            json={
-                "email": "karim@test.ma",
-                "mot_de_passe": "password123",
-                "role": "LIVREUR",
-                "id_livreur": l1_id,
-            },
-            headers=self.mgr_h,
-        ).json()["id"]
-        self.client.post(
-            "/utilisateurs",
-            json={
-                "email": "omar@test.ma",
-                "mot_de_passe": "password123",
-                "role": "LIVREUR",
-                "id_livreur": l2_id,
-            },
-            headers=self.mgr_h,
-        )
-
-        # Cannot delete client/livreur linked to an account -> 409
-        self.assertEqual(
-            self.client.delete(f"/clients/{c1_id}", headers=self.mgr_h).status_code, 409
-        )
+        # Cannot delete livreur linked to an account -> 409
         self.assertEqual(
             self.client.delete(f"/livreurs/{l1_id}", headers=self.mgr_h).status_code, 409
         )
@@ -362,7 +349,7 @@ class TestSmartLogiSDMS(unittest.TestCase):
         _, l1_h = self._login("karim@test.ma", "password123")
         _, l2_h = self._login("omar@test.ma", "password123")
 
-        # 4. RBAC & own-profile checks
+        # 4. RBAC hierarchy (GESTIONNAIRE > LIVREUR > CLIENT) & own-profile checks
         self.assertEqual(self.client.get("/zones", headers=c1_h).status_code, 200)
         self.assertEqual(self.client.get(f"/zones/{z1_id}", headers=c1_h).status_code, 200)
         self.assertEqual(
@@ -373,17 +360,55 @@ class TestSmartLogiSDMS(unittest.TestCase):
             ).status_code,
             403,
         )
-        self.assertEqual(self.client.get("/zones", headers=l1_h).status_code, 403)
+        # LIVREUR inherits CLIENT permissions
+        self.assertEqual(self.client.get("/zones", headers=l1_h).status_code, 200)
+        self.assertEqual(self.client.get(f"/zones/{z1_id}", headers=l1_h).status_code, 200)
+        # Manager-only routes stay forbidden to LIVREUR and CLIENT
         self.assertEqual(self.client.get("/clients", headers=l1_h).status_code, 403)
+        self.assertEqual(self.client.get("/utilisateurs", headers=l1_h).status_code, 403)
         self.assertEqual(
             self.client.get(f"/livreurs/{l2_id}/colis", headers=l1_h).status_code, 403
         )
         self.assertEqual(
-            self.client.get(f"/clients/{c2_id}/colis", headers=c1_h).status_code, 403
+            self.client.get(f"/livreurs/{l2_id}/colis/disponibles", headers=l1_h).status_code,
+            403,
+        )
+        self.assertEqual(
+            self.client.get(f"/livreurs/{l1_id}/colis/disponibles", headers=c1_h).status_code,
+            403,
+        )
+        self.assertEqual(
+            self.client.get(f"/utilisateurs/{u_c2_id}/colis", headers=c1_h).status_code, 403
+        )
+        self.assertEqual(
+            self.client.post(
+                f"/utilisateurs/{u_c2_id}/colis",
+                json={
+                    "description": "X",
+                    "poids": "1.00",
+                    "priorite": "NORMALE",
+                    "ville_destination": "Casa",
+                    "id_destinataire": u_c1_id,
+                    "id_zone": z1_id,
+                },
+                headers=c1_h,
+            ).status_code,
+            403,
+        )
+        # GESTIONNAIRE can access any user / livreur route
+        self.assertEqual(
+            self.client.get(f"/utilisateurs/{u_c1_id}/colis", headers=self.mgr_h).status_code,
+            200,
+        )
+        self.assertEqual(
+            self.client.get(f"/livreurs/{l1_id}/colis", headers=self.mgr_h).status_code, 200
         )
         self.assertEqual(self.client.get("/destinataires", headers=c1_h).status_code, 403)
+        self.assertEqual(self.client.get("/utilisateurs", headers=c1_h).status_code, 403)
+        self.assertEqual(self.client.get(f"/utilisateurs/{u_c1_id}", headers=c1_h).status_code, 403)
+        self.assertEqual(self.client.delete(f"/utilisateurs/{u_c2_id}", headers=c1_h).status_code, 403)
 
-        # Client creates an external recipient via POST /destinataires
+        # Client creates an external recipient via POST /destinataires (no user account)
         ext_dest_id = self.client.post(
             "/destinataires",
             json={
@@ -396,47 +421,232 @@ class TestSmartLogiSDMS(unittest.TestCase):
             headers=c1_h,
         ).json()["id"]
 
-        # Find Nadia's auto-created Destinataire profile
-        all_dest = self.client.get("/destinataires", headers=self.mgr_h).json()["data"]
-        nadia_dest_id = next(d["id"] for d in all_dest if d["id_utilisateur"] == u_c2_id)
-        sara_dest_id = next(d["id"] for d in all_dest if d["id_utilisateur"] == u_c1_id)
+        # Recipient without user account -> 422 and NO client_expediteurs created for Sara
+        self.assertEqual(
+            self.client.post(
+                "/colis",
+                json={
+                    "description": "Colis sans compte destinataire",
+                    "poids": "2.00",
+                    "priorite": "NORMALE",
+                    "ville_destination": "Casablanca",
+                    "id_destinataire": ext_dest_id,
+                    "id_zone": z1_id,
+                },
+                headers=c1_h,
+            ).status_code,
+            422,
+        )
+        # Non-existent recipient/zone -> 404 and NO client_expediteurs created for Sara
+        self.assertEqual(
+            self.client.post(
+                "/colis",
+                json={
+                    "description": "Colis inexistant",
+                    "poids": "2.00",
+                    "priorite": "NORMALE",
+                    "ville_destination": "Casablanca",
+                    "id_destinataire": str(uuid.uuid4()),
+                    "id_zone": z1_id,
+                },
+                headers=c1_h,
+            ).status_code,
+            404,
+        )
+        self.assertEqual(
+            self.client.post(
+                "/colis",
+                json={
+                    "description": "Zone inexistante",
+                    "poids": "2.00",
+                    "priorite": "NORMALE",
+                    "ville_destination": "Casablanca",
+                    "id_destinataire": u_c2_id,
+                    "id_zone": str(uuid.uuid4()),
+                },
+                headers=c1_h,
+            ).status_code,
+            404,
+        )
+        with self.session_factory() as db:
+            self.assertEqual(list(db.scalars(select(ClientExpediteur)).all()), [])
+            self.assertEqual(len(list(db.scalars(select(Destinataire)).all())), 1)  # ext_dest only
 
-        # 5. Sara sends colis1 to Nadia; Nadia sends colis2 to Sara
+        # Manager without profile fields cannot create parcel as sender -> 422
+        self.assertEqual(
+            self.client.post(
+                "/colis",
+                json={
+                    "description": "Par gestionnaire sans profil",
+                    "poids": "1.00",
+                    "priorite": "NORMALE",
+                    "ville_destination": "Casa",
+                    "id_destinataire": u_c2_id,
+                    "id_zone": z1_id,
+                },
+                headers=self.mgr_h,
+            ).status_code,
+            422,
+        )
+
+        # 5. Sara sends colis1 to Nadia (using Nadia's utilisateur ID!)
         r1 = self.client.post(
-            f"/clients/{c1_id}/colis",
+            "/colis",
             json={
                 "description": "PC Portable",
                 "poids": "5.00",
                 "priorite": "HAUTE",
                 "ville_destination": "Casablanca",
-                "id_destinataire": nadia_dest_id,
+                "id_destinataire": u_c2_id,
                 "id_zone": z1_id,
             },
             headers=c1_h,
         )
-        self.assertEqual(r1.status_code, 201)
+        self.assertEqual(r1.status_code, 201, r1.text)
         colis_id = r1.json()["id"]
+        self.assertIsNone(r1.json()["id_livreur"])
+        c1_id = r1.json()["id_client_expediteur"]
+        nadia_dest_id = r1.json()["id_destinataire"]
         numero = r1.json()["numero_suivi"]
         self.assertTrue(numero.endswith("-000001"))
 
+        # Check DB: Sara is in client_expediteurs (Nadia is NOT); Nadia is in destinataires (Sara is NOT)
+        with self.session_factory() as db:
+            clients_rows = list(db.scalars(select(ClientExpediteur)).all())
+            dest_rows = [
+                d for d in db.scalars(select(Destinataire)).all() if d.id_utilisateur is not None
+            ]
+            self.assertEqual([c.email for c in clients_rows], ["sara@test.ma"])
+            self.assertEqual([d.email for d in dest_rows], ["nadia@test.ma"])
+
+        # Cannot delete client linked to an account -> 409
+        self.assertEqual(
+            self.client.delete(f"/clients/{c1_id}", headers=self.mgr_h).status_code, 409
+        )
+
+        # Nadia (not yet in client_expediteurs!) can already view her received parcel via /colis/mes-colis
+        nadia_received = self.client.get("/colis/mes-colis?role=recipient", headers=c2_h)
+        self.assertEqual(nadia_received.status_code, 200)
+        self.assertEqual([c["id"] for c in nadia_received.json()["data"]], [colis_id])
+        self.assertEqual(
+            self.client.get("/colis/mes-colis?role=sender", headers=c2_h).json()["total"],
+            0,
+        )
+
+        # Updating colis to a recipient without user account -> 422
+        self.assertEqual(
+            self.client.patch(
+                f"/colis/{colis_id}",
+                json={"id_destinataire": ext_dest_id},
+                headers=self.mgr_h,
+            ).status_code,
+            422,
+        )
+
+        # Nadia sends colis2 to Sara (using Sara's utilisateur ID via /utilisateurs/{id}/colis)
         r2 = self.client.post(
-            f"/clients/{c2_id}/colis",
+            f"/utilisateurs/{u_c2_id}/colis",
             json={
                 "description": "Livre",
                 "poids": "1.20",
                 "priorite": "BASSE",
                 "ville_destination": "Rabat",
-                "id_destinataire": sara_dest_id,
+                "id_destinataire": u_c1_id,
                 "id_zone": z2_id,
             },
             headers=c2_h,
         )
-        self.assertEqual(r2.status_code, 201)
+        self.assertEqual(r2.status_code, 201, r2.text)
         colis2_id = r2.json()["id"]
+        c2_id = r2.json()["id_client_expediteur"]
+        self.assertNotEqual(c1_id, c2_id)
 
-        # role=all / sender / recipient filter on /clients/{id}/colis
+        # Now both Sara and Nadia exist in client_expediteurs & destinataires (linked via id_utilisateur)
+        with self.session_factory() as db:
+            clients_emails = sorted(
+                c.email for c in db.scalars(select(ClientExpediteur)).all()
+            )
+            dest_emails = sorted(
+                d.email
+                for d in db.scalars(select(Destinataire)).all()
+                if d.id_utilisateur is not None
+            )
+            self.assertEqual(clients_emails, ["nadia@test.ma", "sara@test.ma"])
+            self.assertEqual(dest_emails, ["nadia@test.ma", "sara@test.ma"])
+
+        # Sending another colis creates a NEW client_expediteurs row for Sara and a NEW destinataires row for Nadia (1-to-many)
+        r_many = self.client.post(
+            "/colis",
+            json={
+                "description": "Chargeur",
+                "poids": "0.50",
+                "priorite": "NORMALE",
+                "ville_destination": "Casablanca",
+                "id_destinataire": u_c2_id,
+                "id_zone": z1_id,
+            },
+            headers=c1_h,
+        )
+        self.assertEqual(r_many.status_code, 201)
+        self.assertNotEqual(r_many.json()["id_destinataire"], nadia_dest_id)
+        self.assertNotEqual(r_many.json()["id_client_expediteur"], c1_id)
+        with self.session_factory() as db:
+            sara_clients = list(
+                db.scalars(
+                    select(ClientExpediteur).where(
+                        ClientExpediteur.id_utilisateur == uuid.UUID(u_c1_id)
+                    )
+                ).all()
+            )
+            nadia_dests = list(
+                db.scalars(
+                    select(Destinataire).where(
+                        Destinataire.id_utilisateur == uuid.UUID(u_c2_id)
+                    )
+                ).all()
+            )
+            self.assertEqual(len(sara_clients), 2)
+            self.assertEqual(len(nadia_dests), 2)
+
+        # /colis/mes-colis & /utilisateurs/{id}/colis aggregate across all client_expediteurs/destinataires rows
+        self.assertEqual(
+            self.client.get("/colis/mes-colis?role=sender", headers=c1_h).json()["total"],
+            2,
+        )
+        self.assertEqual(
+            self.client.get("/colis/mes-colis?role=recipient", headers=c2_h).json()["total"],
+            2,
+        )
+        self.assertEqual(
+            self.client.delete(
+                f"/colis/{r_many.json()['id']}", headers=self.mgr_h
+            ).status_code,
+            204,
+        )
+
+        # Livreur sees only unassigned CREE colis in their own zone via /disponibles
+        disp_l1 = self.client.get(
+            f"/livreurs/{l1_id}/colis/disponibles", headers=l1_h
+        )
+        self.assertEqual(disp_l1.status_code, 200)
+        self.assertEqual([c["id"] for c in disp_l1.json()["data"]], [colis_id])
+        disp_l2_by_mgr = self.client.get(
+            f"/livreurs/{l2_id}/colis/disponibles", headers=self.mgr_h
+        )
+        self.assertEqual(disp_l2_by_mgr.status_code, 200)
+        self.assertEqual([c["id"] for c in disp_l2_by_mgr.json()["data"]], [colis2_id])
+
+        # role=all / sender / recipient filter on /colis/mes-colis and /clients/{id}/colis
+        self.assertEqual(
+            self.client.get("/colis/mes-colis?role=all", headers=c1_h).json()["total"],
+            2,
+        )
         self.assertEqual(
             self.client.get(f"/clients/{c1_id}/colis?role=all", headers=c1_h).json()["total"],
+            2,
+        )
+        self.assertEqual(
+            self.client.get(f"/clients/{c1_id}/colis?role=all", headers=self.mgr_h).json()["total"],
             2,
         )
         self.assertEqual(
@@ -464,7 +674,7 @@ class TestSmartLogiSDMS(unittest.TestCase):
         ).json()["data"]
         self.assertEqual([c["poids"] for c in sorted_asc], ["1.20", "5.00"])
         self.assertEqual(
-            self.client.get("/clients?query=alaoui", headers=self.mgr_h).json()["total"], 1
+            self.client.get("/clients?query=alaoui", headers=self.mgr_h).json()["total"], 2
         )
         self.assertEqual(
             self.client.get("/livreurs?query=moto", headers=self.mgr_h).json()["total"], 1
@@ -507,6 +717,13 @@ class TestSmartLogiSDMS(unittest.TestCase):
                 headers=self.mgr_h,
             ).status_code,
             200,
+        )
+        # Once assigned, colis1 is no longer listed in /disponibles
+        self.assertEqual(
+            self.client.get(
+                f"/livreurs/{l1_id}/colis/disponibles", headers=l1_h
+            ).json()["total"],
+            0,
         )
 
         # Cannot delete livreur account while holding undelivered parcel -> 409
@@ -697,6 +914,405 @@ class TestSmartLogiSDMS(unittest.TestCase):
             self.client.delete(f"/clients/{c1_id}", headers=self.mgr_h).status_code,
             409,
         )
+
+    def test_promote_client_to_livreur_keeps_client_access(self) -> None:
+        z_id = self.client.post(
+            "/zones",
+            json={"nom": "Tanger Centre", "code_postal": "90000"},
+            headers=self.mgr_h,
+        ).json()["id"]
+        l_id = self.client.post(
+            "/livreurs",
+            json={
+                "nom": "Idrissi",
+                "prenom": "Youssef",
+                "telephone": "0666666666",
+                "vehicule": "Moto",
+                "id_zone": z_id,
+            },
+            headers=self.mgr_h,
+        ).json()["id"]
+        u = self.client.post(
+            "/utilisateurs",
+            json={
+                "nom": "Idrissi",
+                "prenom": "Youssef",
+                "email": "youssef@test.ma",
+                "telephone": "0666666666",
+                "adresse": "Tanger",
+                "mot_de_passe": "password123",
+            },
+        )
+        self.assertEqual(u.status_code, 201)
+        u_id = u.json()["id"]
+        _, c_h = self._login("youssef@test.ma", "password123")
+
+        # Only manager can promote
+        self.assertEqual(
+            self.client.post(
+                f"/utilisateurs/{u_id}/promouvoir-livreur",
+                json={"id_livreur": l_id},
+            ).status_code,
+            401,
+        )
+        self.assertEqual(
+            self.client.post(
+                f"/utilisateurs/{u_id}/promouvoir-livreur",
+                json={"id_livreur": l_id},
+                headers=c_h,
+            ).status_code,
+            403,
+        )
+        # Non-existent livreur -> 404
+        self.assertEqual(
+            self.client.post(
+                f"/utilisateurs/{u_id}/promouvoir-livreur",
+                json={"id_livreur": str(uuid.uuid4())},
+                headers=self.mgr_h,
+            ).status_code,
+            404,
+        )
+
+        # Promote CLIENT -> LIVREUR keeps user able to act as client too
+        promoted = self.client.post(
+            f"/utilisateurs/{u_id}/promouvoir-livreur",
+            json={"id_livreur": l_id},
+            headers=self.mgr_h,
+        )
+        self.assertEqual(promoted.status_code, 200, promoted.text)
+        self.assertEqual(promoted.json()["role"], "LIVREUR")
+        self.assertEqual(promoted.json()["id_livreur"], l_id)
+
+        # Re-promoting a LIVREUR -> 409
+        self.assertEqual(
+            self.client.post(
+                f"/utilisateurs/{u_id}/promouvoir-livreur",
+                json={"id_livreur": l_id},
+                headers=self.mgr_h,
+            ).status_code,
+            409,
+        )
+
+        # Register another client to act as receiver
+        u_recv = self.client.post(
+            "/utilisateurs",
+            json={
+                "nom": "Bennani",
+                "prenom": "Leila",
+                "email": "leila@test.ma",
+                "telephone": "0677777777",
+                "adresse": "Fes",
+                "mot_de_passe": "password123",
+            },
+        )
+        self.assertEqual(u_recv.status_code, 201)
+        u_recv_id = u_recv.json()["id"]
+
+        # After re-login, promoted user can access BOTH livreur and client routes (sending creates ClientExpediteur)
+        _, l_h = self._login("youssef@test.ma", "password123")
+        self.assertEqual(
+            self.client.get(f"/livreurs/{l_id}/colis/disponibles", headers=l_h).status_code,
+            200,
+        )
+        sent = self.client.post(
+            "/colis",
+            json={
+                "description": "Colis du livreur",
+                "poids": "1.50",
+                "priorite": "NORMALE",
+                "ville_destination": "Tanger",
+                "id_destinataire": u_recv_id,
+                "id_zone": z_id,
+            },
+            headers=l_h,
+        )
+        self.assertEqual(sent.status_code, 201, sent.text)
+        new_c_id = sent.json()["id_client_expediteur"]
+        self.assertEqual(
+            self.client.get("/colis/mes-colis", headers=l_h).json()["total"],
+            1,
+        )
+        self.assertEqual(
+            self.client.get(f"/clients/{new_c_id}/colis", headers=l_h).status_code,
+            200,
+        )
+        self.assertEqual(self.client.get("/zones", headers=l_h).status_code, 200)
+
+    def test_manager_hierarchy_and_many_profiles_per_user(self) -> None:
+        z_id = self.client.post(
+            "/zones",
+            json={"nom": "Agadir", "code_postal": "80000"},
+            headers=self.mgr_h,
+        ).json()["id"]
+
+        u_client = self.client.post(
+            "/utilisateurs",
+            json={
+                "nom": "Client",
+                "prenom": "Multi",
+                "email": "multi@test.ma",
+                "telephone": "0688888888",
+                "adresse": "Agadir Talborjt",
+                "mot_de_passe": "password123",
+            },
+        )
+        self.assertEqual(u_client.status_code, 201)
+        u_client_id = u_client.json()["id"]
+
+        # Seed a manager with profile fields -> manager can act as client and send parcels
+        with self.session_factory() as db:
+            mgr_with_profile = Utilisateur(
+                nom="Admin",
+                prenom="Profile",
+                email="mgr2@smartlogi.ma",
+                telephone="0600000001",
+                adresse="Agadir HQ",
+                mot_de_passe_hash=hash_password("manager123"),
+                role=RoleUtilisateur.GESTIONNAIRE,
+            )
+            db.add(mgr_with_profile)
+            db.commit()
+
+        _, mgr2_h = self._login("mgr2@smartlogi.ma", "manager123")
+        mgr2_id = self.client.get("/auth/me", headers=mgr2_h).json()["id"]
+
+        r1 = self.client.post(
+            "/colis",
+            json={
+                "description": "Colis 1 du manager",
+                "poids": "3.00",
+                "priorite": "HAUTE",
+                "ville_destination": "Agadir",
+                "id_destinataire": u_client_id,
+                "id_zone": z_id,
+            },
+            headers=mgr2_h,
+        )
+        r2 = self.client.post(
+            "/colis",
+            json={
+                "description": "Colis 2 du manager",
+                "poids": "2.00",
+                "priorite": "NORMALE",
+                "ville_destination": "Agadir",
+                "id_destinataire": u_client_id,
+                "id_zone": z_id,
+            },
+            headers=mgr2_h,
+        )
+        self.assertEqual(r1.status_code, 201, r1.text)
+        self.assertEqual(r2.status_code, 201, r2.text)
+        self.assertNotEqual(r1.json()["id_client_expediteur"], r2.json()["id_client_expediteur"])
+        self.assertNotEqual(r1.json()["id_destinataire"], r2.json()["id_destinataire"])
+        self.assertEqual(
+            self.client.get("/colis/mes-colis?role=sender", headers=mgr2_h).json()["total"],
+            2,
+        )
+
+        # Receiver user sees both parcels across both Destinataire rows
+        _, client_h = self._login("multi@test.ma", "password123")
+        self.assertEqual(
+            self.client.get("/colis/mes-colis?role=recipient", headers=client_h).json()["total"],
+            2,
+        )
+
+        # Deleting receiver user keeps both Destinataire rows (with id_utilisateur=NULL)
+        self.assertEqual(
+            self.client.delete(f"/utilisateurs/{u_client_id}", headers=self.mgr_h).status_code,
+            204,
+        )
+        with self.session_factory() as db:
+            d1 = db.get(Destinataire, uuid.UUID(r1.json()["id_destinataire"]))
+            d2 = db.get(Destinataire, uuid.UUID(r2.json()["id_destinataire"]))
+            self.assertIsNotNone(d1)
+            self.assertIsNotNone(d2)
+            self.assertIsNone(d1.id_utilisateur)
+            self.assertIsNone(d2.id_utilisateur)
+        self.assertNotEqual(mgr2_id, u_client_id)
+
+    def test_manager_can_change_any_user_role(self) -> None:
+        z_id = self.client.post(
+            "/zones",
+            json={"nom": "Oujda Centre", "code_postal": "60000"},
+            headers=self.mgr_h,
+        ).json()["id"]
+        l_id = self.client.post(
+            "/livreurs",
+            json={
+                "nom": "Ziani",
+                "prenom": "Rachid",
+                "telephone": "0651111111",
+                "vehicule": "Camion",
+                "id_zone": z_id,
+            },
+            headers=self.mgr_h,
+        ).json()["id"]
+
+        u1 = self.client.post(
+            "/utilisateurs",
+            json={
+                "nom": "Ziani",
+                "prenom": "Rachid",
+                "email": "rachid@test.ma",
+                "telephone": "0651111111",
+                "adresse": "Oujda",
+                "mot_de_passe": "password123",
+            },
+        )
+        self.assertEqual(u1.status_code, 201)
+        u1_id = u1.json()["id"]
+
+        u2 = self.client.post(
+            "/utilisateurs",
+            json={
+                "nom": "Mansouri",
+                "prenom": "Hajar",
+                "email": "hajar@test.ma",
+                "telephone": "0652222222",
+                "adresse": "Oujda 2",
+                "mot_de_passe": "password123",
+            },
+        )
+        self.assertEqual(u2.status_code, 201)
+        u2_id = u2.json()["id"]
+
+        _, u1_h = self._login("rachid@test.ma", "password123")
+        _, u2_h = self._login("hajar@test.ma", "password123")
+
+        # Only manager can call PATCH /utilisateurs/{id}/role
+        self.assertEqual(
+            self.client.patch(
+                f"/utilisateurs/{u1_id}/role",
+                json={"role": "GESTIONNAIRE"},
+            ).status_code,
+            401,
+        )
+        self.assertEqual(
+            self.client.patch(
+                f"/utilisateurs/{u1_id}/role",
+                json={"role": "GESTIONNAIRE"},
+                headers=u1_h,
+            ).status_code,
+            403,
+        )
+
+        # Non-existent user -> 404
+        self.assertEqual(
+            self.client.patch(
+                f"/utilisateurs/{uuid.uuid4()}/role",
+                json={"role": "GESTIONNAIRE"},
+                headers=self.mgr_h,
+            ).status_code,
+            404,
+        )
+
+        # Manager cannot demote own role -> 409
+        self.assertEqual(
+            self.client.patch(
+                f"/utilisateurs/{self.mgr_id}/role",
+                json={"role": "CLIENT"},
+                headers=self.mgr_h,
+            ).status_code,
+            409,
+        )
+
+        # CLIENT -> LIVREUR without id_livreur -> 422
+        self.assertEqual(
+            self.client.patch(
+                f"/utilisateurs/{u1_id}/role",
+                json={"role": "LIVREUR"},
+                headers=self.mgr_h,
+            ).status_code,
+            422,
+        )
+        # CLIENT -> LIVREUR with valid id_livreur -> 200
+        to_livreur = self.client.patch(
+            f"/utilisateurs/{u1_id}/role",
+            json={"role": "LIVREUR", "id_livreur": l_id},
+            headers=self.mgr_h,
+        )
+        self.assertEqual(to_livreur.status_code, 200, to_livreur.text)
+        self.assertEqual(to_livreur.json()["role"], "LIVREUR")
+        self.assertEqual(to_livreur.json()["id_livreur"], l_id)
+
+        # Another user cannot reuse the same id_livreur -> 409
+        self.assertEqual(
+            self.client.patch(
+                f"/utilisateurs/{u2_id}/role",
+                json={"role": "LIVREUR", "id_livreur": l_id},
+                headers=self.mgr_h,
+            ).status_code,
+            409,
+        )
+
+        # LIVREUR still cannot call manager-only route -> 403
+        self.assertEqual(self.client.get("/utilisateurs", headers=u1_h).status_code, 403)
+
+        # LIVREUR -> GESTIONNAIRE -> 200 (keeps id_livreur and gains manager access immediately)
+        to_mgr = self.client.patch(
+            f"/utilisateurs/{u1_id}/role",
+            json={"role": "GESTIONNAIRE"},
+            headers=self.mgr_h,
+        )
+        self.assertEqual(to_mgr.status_code, 200, to_mgr.text)
+        self.assertEqual(to_mgr.json()["role"], "GESTIONNAIRE")
+        self.assertEqual(to_mgr.json()["id_livreur"], l_id)
+        self.assertEqual(self.client.get("/utilisateurs", headers=u1_h).status_code, 200)
+
+        # Passing id_livreur with CLIENT -> 422
+        self.assertEqual(
+            self.client.patch(
+                f"/utilisateurs/{u1_id}/role",
+                json={"role": "CLIENT", "id_livreur": l_id},
+                headers=self.mgr_h,
+            ).status_code,
+            422,
+        )
+
+        # Create & assign an undelivered parcel to l_id -> cannot demote u1 to CLIENT -> 409
+        colis_id = self.client.post(
+            "/colis",
+            json={
+                "description": "Colis bloqueur",
+                "poids": "1.00",
+                "priorite": "NORMALE",
+                "ville_destination": "Oujda",
+                "id_destinataire": u2_id,
+                "id_zone": z_id,
+            },
+            headers=u2_h,
+        ).json()["id"]
+        self.assertEqual(
+            self.client.post(
+                f"/colis/{colis_id}/affecter",
+                json={"id_livreur": l_id},
+                headers=self.mgr_h,
+            ).status_code,
+            200,
+        )
+        self.assertEqual(
+            self.client.patch(
+                f"/utilisateurs/{u1_id}/role",
+                json={"role": "CLIENT"},
+                headers=self.mgr_h,
+            ).status_code,
+            409,
+        )
+
+        # Delete CREE parcel -> now u1 can be changed to CLIENT (clears id_livreur & revokes manager access)
+        self.assertEqual(
+            self.client.delete(f"/colis/{colis_id}", headers=self.mgr_h).status_code,
+            204,
+        )
+        to_client = self.client.patch(
+            f"/utilisateurs/{u1_id}/role",
+            json={"role": "CLIENT"},
+            headers=self.mgr_h,
+        )
+        self.assertEqual(to_client.status_code, 200, to_client.text)
+        self.assertEqual(to_client.json()["role"], "CLIENT")
+        self.assertIsNone(to_client.json()["id_livreur"])
+        self.assertEqual(self.client.get("/utilisateurs", headers=u1_h).status_code, 403)
 
 
 if __name__ == "__main__":

@@ -40,6 +40,10 @@ def main() -> None:
         description="Créer le premier compte gestionnaire SmartLogi."
     )
     parser.add_argument("--email", required=True)
+    parser.add_argument("--nom", default=None)
+    parser.add_argument("--prenom", default=None)
+    parser.add_argument("--telephone", default=None)
+    parser.add_argument("--adresse", default=None)
     args = parser.parse_args()
 
     try:
@@ -52,7 +56,14 @@ def main() -> None:
     db = SessionLocal()
     try:
         service = UtilisateurServiceImpl(UtilisateurRepository(db))
-        service.creer_gestionnaire(email, password)
+        service.creer_gestionnaire(
+            email,
+            password,
+            nom=args.nom,
+            prenom=args.prenom,
+            telephone=args.telephone,
+            adresse=args.adresse,
+        )
     except EmailDejaUtiliseException as exc:
         print(f"Erreur : {exc.message}", file=sys.stderr)
         raise SystemExit(1)

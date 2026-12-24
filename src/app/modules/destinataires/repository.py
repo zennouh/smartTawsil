@@ -23,9 +23,11 @@ class DestinataireRepository(BaseRepository[Destinataire]):
         )
         return self.get_paginated(page, page_size, stmt)
 
-    def get_by_utilisateur_id(self, utilisateur_id: UUID) -> Destinataire | None:
-        return self.db.scalar(
-            select(Destinataire).where(Destinataire.id_utilisateur == utilisateur_id)
+    def list_by_utilisateur_id(self, utilisateur_id: UUID) -> list[Destinataire]:
+        return list(
+            self.db.scalars(
+                select(Destinataire).where(Destinataire.id_utilisateur == utilisateur_id)
+            ).all()
         )
 
     def a_des_colis(self, destinataire_id: UUID) -> bool:

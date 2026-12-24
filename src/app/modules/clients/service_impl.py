@@ -22,11 +22,19 @@ class ClientServiceImpl(ClientService):
             raise ClientIntrouvableException(client_id)
         return client
 
-    def creer(self, data: ClientCreate) -> ClientResponse:
+    def creer(
+        self,
+        data: ClientCreate,
+        id_utilisateur: UUID | None = None,
+        *,
+        commit: bool = True,
+    ) -> ClientResponse:
         payload = data.model_dump()
         payload["email"] = str(payload["email"]).strip().lower()
+        if id_utilisateur is not None:
+            payload["id_utilisateur"] = id_utilisateur
         try:
-            client = self.repo.create(payload)
+            client = self.repo.create(payload, commit=commit)
         except IntegrityError as exc:
             self.repo.rollback()
             raise ClientConflitException() from exc
@@ -48,6 +56,12 @@ class ClientServiceImpl(ClientService):
     def obtenir(self, client_id: UUID) -> ClientResponse:
         return to_response(self._get_or_404(client_id))
 
+    def lister_par_utilisateur(self, utilisateur_id: UUID) -> list[ClientResponse]:
+        return [
+            to_response(client)
+            for client in self.repo.list_by_utilisateur_id(utilisateur_id)
+        ]
+
     def modifier(self, client_id: UUID, data: ClientUpdate) -> ClientResponse:
         client = self._get_or_404(client_id)
         payload = data.model_dump(exclude_unset=True)
@@ -62,7 +76,7 @@ class ClientServiceImpl(ClientService):
 
     def supprimer(self, client_id: UUID) -> None:
         client = self._get_or_404(client_id)
-        if client.compte is not None:
+        if client.id_utilisateur is not None:
             raise ClientConflitException(
                 "Impossible de supprimer un client lié à un compte. Supprimez d'abord le compte."
             )

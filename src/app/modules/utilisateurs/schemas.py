@@ -2,7 +2,7 @@ from datetime import datetime
 from typing import Literal
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
 
 from app.core.enums import RoleUtilisateur
 from app.core.security import MAX_PASSWORD_BYTES
@@ -14,11 +14,14 @@ class TokenResponse(BaseModel):
 
 
 class UtilisateurCreate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    nom: str = Field(min_length=2, max_length=200)
+    prenom: str = Field(min_length=2, max_length=200)
     email: EmailStr
+    telephone: str = Field(min_length=9, max_length=50)
+    adresse: str = Field(min_length=1, max_length=255)
     mot_de_passe: str = Field(min_length=8, max_length=72)
-    role: RoleUtilisateur
-    id_livreur: UUID | None = None
-    id_client_expediteur: UUID | None = None
 
     @field_validator("mot_de_passe")
     @classmethod
@@ -29,31 +32,29 @@ class UtilisateurCreate(BaseModel):
             )
         return value
 
-    @model_validator(mode="after")
-    def verifier_liens_role(self) -> "UtilisateurCreate":
-        if self.role == RoleUtilisateur.LIVREUR:
-            if self.id_livreur is None or self.id_client_expediteur is not None:
-                raise ValueError(
-                    "Un compte LIVREUR doit avoir id_livreur et ne pas avoir id_client_expediteur."
-                )
-        elif self.role == RoleUtilisateur.CLIENT:
-            if self.id_client_expediteur is None or self.id_livreur is not None:
-                raise ValueError(
-                    "Un compte CLIENT doit avoir id_client_expediteur et ne pas avoir id_livreur."
-                )
-        elif self.id_livreur is not None or self.id_client_expediteur is not None:
-            raise ValueError(
-                "Un compte GESTIONNAIRE ne doit avoir ni id_livreur ni id_client_expediteur."
-            )
-        return self
+
+class PromouvoirLivreurRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    id_livreur: UUID
+
+
+class ChangerRoleRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    role: RoleUtilisateur
+    id: UUID | None = None
 
 
 class UtilisateurResponse(BaseModel):
     id: UUID
+    nom: str | None = None
+    prenom: str | None = None
     email: EmailStr
+    telephone: str | None = None
+    adresse: str | None = None
     role: RoleUtilisateur
     id_livreur: UUID | None = None
-    id_client_expediteur: UUID | None = None
     date_creation: datetime
 
     model_config = ConfigDict(from_attributes=True)

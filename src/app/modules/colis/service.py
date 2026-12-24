@@ -18,14 +18,35 @@ from .schemas import (
 
 class ColisService(ABC):
     @abstractmethod
+    def creer_pour_utilisateur(
+        self, utilisateur_id: UUID, data: ColisCreate
+    ) -> ColisResponse: ...
+
+    @abstractmethod
     def creer_pour_client(self, client_id: UUID, data: ColisCreate) -> ColisResponse: ...
+
+    @abstractmethod
+    def lister_pour_utilisateur(
+        self,
+        utilisateur_id: UUID,
+        *,
+        role: str = "all",
+        statut: StatutColis | None = None,
+        priorite: PrioriteColis | None = None,
+        zone_id: UUID | None = None,
+        ville: str | None = None,
+        sort_by: str = "date_creation",
+        order: str = "desc",
+        page: int = 1,
+        page_size: int = 10,
+    ) -> PaginationResponse[ColisResponse]: ...
 
     @abstractmethod
     def lister_pour_client(
         self,
         client_id: UUID,
         *,
-        destinataire_id: UUID | None = None,
+        destinataire_ids: list[UUID] | None = None,
         role: str = "all",
         statut: StatutColis | None = None,
         priorite: PrioriteColis | None = None,
@@ -45,6 +66,19 @@ class ColisService(ABC):
         statut: StatutColis | None = None,
         priorite: PrioriteColis | None = None,
         zone_id: UUID | None = None,
+        ville: str | None = None,
+        sort_by: str = "date_creation",
+        order: str = "desc",
+        page: int = 1,
+        page_size: int = 10,
+    ) -> PaginationResponse[ColisResponse]: ...
+
+    @abstractmethod
+    def lister_disponibles_pour_livreur(
+        self,
+        livreur_id: UUID,
+        *,
+        priorite: PrioriteColis | None = None,
         ville: str | None = None,
         sort_by: str = "date_creation",
         order: str = "desc",

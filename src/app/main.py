@@ -16,10 +16,12 @@ from app.modules.clients.models import ClientExpediteur  # noqa: F401
 from app.modules.clients.router import router as clients_router
 from app.modules.colis.models import Colis  # noqa: F401
 from app.modules.colis.router import (
-    client_router as colis_client_router,
+    # client_router as colis_client_router,
     gestion_router as colis_gestion_router,
     livreur_router as colis_livreur_router,
     suivi_router,
+    user_colis_router,
+    utilisateur_colis_router,
 )
 from app.modules.destinataires.models import Destinataire  # noqa: F401
 from app.modules.destinataires.router import router as destinataires_router
@@ -48,9 +50,12 @@ app.include_router(chatbot_router)
 # Mixed-role routers (route-level dependencies inside each router)
 app.include_router(zones_router)
 app.include_router(destinataires_router)
+app.include_router(utilisateurs_router)
 
-# Owner-scoped routers (get_client_proprietaire / get_livreur_proprietaire)
-app.include_router(colis_client_router)
+# Owner-scoped & authenticated user parcel routers (register user_colis_router before gestion_router)
+app.include_router(user_colis_router)
+app.include_router(utilisateur_colis_router)
+# app.include_router(colis_client_router)
 app.include_router(colis_livreur_router)
 
 # Manager-only routers
@@ -59,7 +64,6 @@ app.include_router(clients_router, dependencies=manager_only)
 app.include_router(livreurs_router, dependencies=manager_only)
 app.include_router(colis_gestion_router, dependencies=manager_only)
 app.include_router(historiques_router, dependencies=manager_only)
-app.include_router(utilisateurs_router)
 
 app.add_exception_handler(SDMSException, sdms_exception_handler)
 app.add_exception_handler(Exception, general_exception_handler)

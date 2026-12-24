@@ -12,6 +12,8 @@ class DestinataireService(ABC):
         self,
         data: DestinataireCreate,
         id_utilisateur: UUID | None = None,
+        *,
+        commit: bool = True,
     ) -> DestinataireResponse: ...
 
     @abstractmethod
@@ -26,7 +28,12 @@ class DestinataireService(ABC):
     def obtenir(self, destinataire_id: UUID) -> DestinataireResponse: ...
 
     @abstractmethod
-    def obtenir_par_utilisateur(self, utilisateur_id: UUID) -> DestinataireResponse | None: ...
+    def obtenir_ou_none(self, destinataire_id: UUID) -> DestinataireResponse | None: ...
+
+    @abstractmethod
+    def lister_par_utilisateur(
+        self, utilisateur_id: UUID
+    ) -> list[DestinataireResponse]: ...
 
     @abstractmethod
     def modifier(

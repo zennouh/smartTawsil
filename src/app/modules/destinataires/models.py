@@ -12,7 +12,6 @@ class Destinataire(Base):
     id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
     id_utilisateur: Mapped[uuid.UUID | None] = mapped_column(
         ForeignKey("utilisateurs.id", ondelete="SET NULL"),
-        unique=True,
         nullable=True,
     )
     nom: Mapped[str] = mapped_column(String(200), nullable=False)
@@ -22,4 +21,6 @@ class Destinataire(Base):
     adresse: Mapped[str] = mapped_column(String(255), nullable=False)
 
     colis: Mapped[list["Colis"]] = relationship(back_populates="destinataire")
-    utilisateur: Mapped["Utilisateur | None"] = relationship(back_populates="destinataire")
+    utilisateur: Mapped["Utilisateur | None"] = relationship(
+        back_populates="destinataires"
+    )

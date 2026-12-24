@@ -12,6 +12,15 @@ from .models import ClientExpediteur
 class ClientRepository(BaseRepository[ClientExpediteur]):
     model = ClientExpediteur
 
+    def list_by_utilisateur_id(self, utilisateur_id: UUID) -> list[ClientExpediteur]:
+        return list(
+            self.db.scalars(
+                select(ClientExpediteur).where(
+                    ClientExpediteur.id_utilisateur == utilisateur_id
+                )
+            ).all()
+        )
+
     def list_clients(
         self,
         *,

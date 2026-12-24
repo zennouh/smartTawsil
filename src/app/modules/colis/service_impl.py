@@ -7,11 +7,16 @@ from sqlalchemy.exc import IntegrityError
 
 from app.core.enums import PrioriteColis, StatutColis
 from app.core.pagination import PaginationResponse
+from app.modules.clients.schemas import ClientCreate
 from app.modules.clients.service import ClientService
+from app.modules.destinataires.exceptions import DestinataireIntrouvableException
+from app.modules.destinataires.schemas import DestinataireCreate
 from app.modules.destinataires.service import DestinataireService
 from app.modules.historiques.schemas import HistoriqueResponse
 from app.modules.historiques.service import HistoriqueService
 from app.modules.livreurs.service import LivreurService
+from app.modules.utilisateurs.schemas import UtilisateurResponse
+from app.modules.utilisateurs.service import UtilisateurService
 from app.modules.zones.service import ZoneService
 
 from .exceptions import (
@@ -83,6 +88,7 @@ class ColisServiceImpl(ColisService):
         zone_service: ZoneService,
         livreur_service: LivreurService,
         historique_service: HistoriqueService,
+        utilisateur_service: UtilisateurService,
     ) -> None:
         self.repo = repo
         self.client_service = client_service
@@ -90,6 +96,7 @@ class ColisServiceImpl(ColisService):
         self.zone_service = zone_service
         self.livreur_service = livreur_service
         self.historique_service = historique_service
+        self.utilisateur_service = utilisateur_service
 
     def _get_or_404(self, colis_id: UUID) -> Colis:
         colis = self.repo.get_by_id(colis_id)
@@ -117,12 +124,97 @@ class ColisServiceImpl(ColisService):
         if colis.id_livreur != livreur_id:
             raise ColisNonAssigneException()
 
-    def creer_pour_client(self, client_id: UUID, data: ColisCreate) -> ColisResponse:
-        self.client_service.obtenir(client_id)
-        self.destinataire_service.obtenir(data.id_destinataire)
-        self.zone_service.obtenir(data.id_zone)
+    @staticmethod
+    def _require_profile_fields(
+        utilisateur: UtilisateurResponse, role_label: str
+    ) -> tuple[str, str, str, str]:
+        if not (
+            utilisateur.nom
+            and utilisateur.prenom
+            and utilisateur.telephone
+            and utilisateur.adresse
+        ):
+            raise ColisRegleMetierException(
+                f"Les informations du profil {role_label} (nom, prénom, téléphone, adresse) sont requises."
+            )
+        return (
+            utilisateur.nom,
+            utilisateur.prenom,
+            utilisateur.telephone,
+            utilisateur.adresse,
+        )
 
+    def _create_sender_client_id(self, sender: UtilisateurResponse) -> UUID:
+        nom, prenom, telephone, adresse = self._require_profile_fields(
+            sender, "expéditeur"
+        )
+        created = self.client_service.creer(
+            ClientCreate(
+                nom=nom,
+                prenom=prenom,
+                email=sender.email,
+                telephone=telephone,
+                adresse=adresse,
+            ),
+            id_utilisateur=sender.id,
+            commit=False,
+        )
+        return created.id
+
+    def _resolve_destinataire_id(
+        self,
+        destinataire_or_user_id: UUID,
+        *,
+        always_create: bool = True,
+        commit: bool = False,
+    ) -> UUID:
+        receiver_user = self.utilisateur_service.obtenir_ou_none(destinataire_or_user_id)
+        if receiver_user is None:
+            existing_dest = self.destinataire_service.obtenir_ou_none(
+                destinataire_or_user_id
+            )
+            if existing_dest is None:
+                raise DestinataireIntrouvableException(destinataire_or_user_id)
+            if existing_dest.id_utilisateur is None:
+                raise ColisRegleMetierException(
+                    "Le destinataire doit posséder un compte utilisateur."
+                )
+            if not always_create:
+                return existing_dest.id
+            receiver_user = self.utilisateur_service.obtenir(existing_dest.id_utilisateur)
+
+        nom, prenom, telephone, adresse = self._require_profile_fields(
+            receiver_user, "destinataire"
+        )
+        created = self.destinataire_service.creer(
+            DestinataireCreate(
+                nom=nom,
+                prenom=prenom,
+                email=receiver_user.email,
+                telephone=telephone,
+                adresse=adresse,
+            ),
+            id_utilisateur=receiver_user.id,
+            commit=commit,
+        )
+        return created.id
+
+    def _create_colis_atomic(
+        self,
+        *,
+        data: ColisCreate,
+        client_id: UUID | None = None,
+        sender_user: UtilisateurResponse | None = None,
+    ) -> ColisResponse:
         for _ in range(3):
+            resolved_client_id = (
+                client_id
+                if client_id is not None
+                else self._create_sender_client_id(sender_user)
+            )
+            destinataire_id = self._resolve_destinataire_id(
+                data.id_destinataire, always_create=True, commit=False
+            )
             colis = Colis(
                 numero_suivi=self._generate_numero_suivi(),
                 description=data.description,
@@ -130,8 +222,8 @@ class ColisServiceImpl(ColisService):
                 statut=StatutColis.CREE.value,
                 priorite=data.priorite.value,
                 ville_destination=data.ville_destination,
-                id_client_expediteur=client_id,
-                id_destinataire=data.id_destinataire,
+                id_client_expediteur=resolved_client_id,
+                id_destinataire=destinataire_id,
                 id_zone=data.id_zone,
                 id_livreur=None,
             )
@@ -147,11 +239,59 @@ class ColisServiceImpl(ColisService):
 
         raise ColisConflitException("Impossible de générer un numéro de suivi unique.")
 
+    def creer_pour_utilisateur(
+        self, utilisateur_id: UUID, data: ColisCreate
+    ) -> ColisResponse:
+        sender = self.utilisateur_service.obtenir(utilisateur_id)
+        self.zone_service.obtenir(data.id_zone)
+        return self._create_colis_atomic(data=data, sender_user=sender)
+
+    def creer_pour_client(self, client_id: UUID, data: ColisCreate) -> ColisResponse:
+        self.client_service.obtenir(client_id)
+        self.zone_service.obtenir(data.id_zone)
+        return self._create_colis_atomic(data=data, client_id=client_id)
+
+    def lister_pour_utilisateur(
+        self,
+        utilisateur_id: UUID,
+        *,
+        role: str = "all",
+        statut: StatutColis | None = None,
+        priorite: PrioriteColis | None = None,
+        zone_id: UUID | None = None,
+        ville: str | None = None,
+        sort_by: str = "date_creation",
+        order: str = "desc",
+        page: int = 1,
+        page_size: int = 10,
+    ) -> PaginationResponse[ColisResponse]:
+        utilisateur = self.utilisateur_service.obtenir(utilisateur_id)
+        client_ids = [
+            client.id for client in self.client_service.lister_par_utilisateur(utilisateur.id)
+        ]
+        destinataire_ids = [
+            dest.id
+            for dest in self.destinataire_service.lister_par_utilisateur(utilisateur.id)
+        ]
+        return self.repo.list_colis(
+            client_ids=client_ids,
+            destinataire_ids=destinataire_ids,
+            participant_role=role,
+            statut=statut,
+            priorite=priorite,
+            zone_id=zone_id,
+            ville=ville,
+            sort_by=sort_by,
+            order=order,
+            page=page,
+            page_size=page_size,
+        ).to_schema(ColisResponse)
+
     def lister_pour_client(
         self,
         client_id: UUID,
         *,
-        destinataire_id: UUID | None = None,
+        destinataire_ids: list[UUID] | None = None,
         role: str = "all",
         statut: StatutColis | None = None,
         priorite: PrioriteColis | None = None,
@@ -163,9 +303,14 @@ class ColisServiceImpl(ColisService):
         page_size: int = 10,
     ) -> PaginationResponse[ColisResponse]:
         self.client_service.obtenir(client_id)
+        resolved_dest_ids = (
+            destinataire_ids
+            if destinataire_ids is not None
+            else self.repo.get_destinataire_ids_for_client(client_id)
+        )
         return self.repo.list_colis(
-            client_id=client_id,
-            destinataire_id=destinataire_id,
+            client_ids=[client_id],
+            destinataire_ids=resolved_dest_ids,
             participant_role=role,
             statut=statut,
             priorite=priorite,
@@ -196,6 +341,30 @@ class ColisServiceImpl(ColisService):
             statut=statut,
             priorite=priorite,
             zone_id=zone_id,
+            ville=ville,
+            sort_by=sort_by,
+            order=order,
+            page=page,
+            page_size=page_size,
+        ).to_schema(ColisResponse)
+
+    def lister_disponibles_pour_livreur(
+        self,
+        livreur_id: UUID,
+        *,
+        priorite: PrioriteColis | None = None,
+        ville: str | None = None,
+        sort_by: str = "date_creation",
+        order: str = "desc",
+        page: int = 1,
+        page_size: int = 10,
+    ) -> PaginationResponse[ColisResponse]:
+        livreur = self.livreur_service.obtenir(livreur_id)
+        return self.repo.list_colis(
+            statut=StatutColis.CREE,
+            zone_id=livreur.id_zone,
+            unassigned_only=True,
+            priorite=priorite,
             ville=ville,
             sort_by=sort_by,
             order=order,
@@ -249,7 +418,9 @@ class ColisServiceImpl(ColisService):
             )
 
         if "id_destinataire" in payload and payload["id_destinataire"] is not None:
-            self.destinataire_service.obtenir(payload["id_destinataire"])
+            payload["id_destinataire"] = self._resolve_destinataire_id(
+                payload["id_destinataire"], always_create=False, commit=False
+            )
 
         cancelled_comment: str | None = None
         if "id_zone" in payload and payload["id_zone"] is not None:

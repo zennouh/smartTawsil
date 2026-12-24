@@ -27,12 +27,14 @@ class DestinataireServiceImpl(DestinataireService):
         self,
         data: DestinataireCreate,
         id_utilisateur: UUID | None = None,
+        *,
+        commit: bool = True,
     ) -> DestinataireResponse:
         payload = data.model_dump()
         payload["email"] = str(payload["email"]).strip().lower()
         if id_utilisateur is not None:
             payload["id_utilisateur"] = id_utilisateur
-        return to_response(self.repo.create(payload))
+        return to_response(self.repo.create(payload, commit=commit))
 
     def lister(
         self,
@@ -47,9 +49,17 @@ class DestinataireServiceImpl(DestinataireService):
     def obtenir(self, destinataire_id: UUID) -> DestinataireResponse:
         return to_response(self._get_or_404(destinataire_id))
 
-    def obtenir_par_utilisateur(self, utilisateur_id: UUID) -> DestinataireResponse | None:
-        destinataire = self.repo.get_by_utilisateur_id(utilisateur_id)
+    def obtenir_ou_none(self, destinataire_id: UUID) -> DestinataireResponse | None:
+        destinataire = self.repo.get_by_id(destinataire_id)
         return to_response(destinataire) if destinataire is not None else None
+
+    def lister_par_utilisateur(
+        self, utilisateur_id: UUID
+    ) -> list[DestinataireResponse]:
+        return [
+            to_response(destinataire)
+            for destinataire in self.repo.list_by_utilisateur_id(utilisateur_id)
+        ]
 
     def modifier(
         self,

@@ -8,7 +8,13 @@ from .schemas import ClientCreate, ClientResponse, ClientUpdate
 
 class ClientService(ABC):
     @abstractmethod
-    def creer(self, data: ClientCreate) -> ClientResponse: ...
+    def creer(
+        self,
+        data: ClientCreate,
+        id_utilisateur: UUID | None = None,
+        *,
+        commit: bool = True,
+    ) -> ClientResponse: ...
 
     @abstractmethod
     def lister(
@@ -21,6 +27,9 @@ class ClientService(ABC):
 
     @abstractmethod
     def obtenir(self, client_id: UUID) -> ClientResponse: ...
+
+    @abstractmethod
+    def lister_par_utilisateur(self, utilisateur_id: UUID) -> list[ClientResponse]: ...
 
     @abstractmethod
     def modifier(self, client_id: UUID, data: ClientUpdate) -> ClientResponse: ...

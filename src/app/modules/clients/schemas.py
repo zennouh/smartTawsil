@@ -25,5 +25,6 @@ class ClientUpdate(BaseModel):
 
 class ClientResponse(ClientBase):
     id: UUID
+    id_utilisateur: UUID | None = None
 
     model_config = ConfigDict(from_attributes=True)

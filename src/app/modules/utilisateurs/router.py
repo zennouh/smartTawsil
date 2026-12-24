@@ -10,7 +10,13 @@ from app.core.pagination import PaginationParamsDep, PaginationResponse
 
 from .dependencies import UtilisateurServiceDep
 from .mapper import to_response
-from .schemas import TokenResponse, UtilisateurCreate, UtilisateurResponse
+from .schemas import (
+    ChangerRoleRequest,
+    PromouvoirLivreurRequest,
+    TokenResponse,
+    UtilisateurCreate,
+    UtilisateurResponse,
+)
 
 auth_router = APIRouter(prefix="/auth", tags=["auth"])
 
@@ -31,7 +37,6 @@ def me(utilisateur: UtilisateurConnecteDep) -> UtilisateurResponse:
 router = APIRouter(
     prefix="/utilisateurs",
     tags=["utilisateurs"],
-    dependencies=[Depends(get_gestionnaire)],
 )
 
 
@@ -40,7 +45,11 @@ def creer_utilisateur(data: UtilisateurCreate, service: UtilisateurServiceDep):
     return service.creer(data)
 
 
-@router.get("", response_model=PaginationResponse[UtilisateurResponse])
+@router.get(
+    "",
+    response_model=PaginationResponse[UtilisateurResponse],
+    dependencies=[Depends(get_gestionnaire)],
+)
 def lister_utilisateurs(
     service: UtilisateurServiceDep,
     pagination: PaginationParamsDep,
@@ -53,12 +62,47 @@ def lister_utilisateurs(
     )
 
 
-@router.get("/{utilisateur_id}", response_model=UtilisateurResponse)
+@router.get(
+    "/{utilisateur_id}",
+    response_model=UtilisateurResponse,
+    dependencies=[Depends(get_gestionnaire)],
+)
 def obtenir_utilisateur(utilisateur_id: UUID, service: UtilisateurServiceDep):
     return service.obtenir(utilisateur_id)
 
 
-@router.delete("/{utilisateur_id}", status_code=status.HTTP_204_NO_CONTENT)
+@router.post(
+    "/{utilisateur_id}/promouvoir-livreur",
+    response_model=UtilisateurResponse,
+    dependencies=[Depends(get_gestionnaire)],
+)
+def promouvoir_livreur(
+    utilisateur_id: UUID,
+    data: PromouvoirLivreurRequest,
+    service: UtilisateurServiceDep,
+):
+    return service.promouvoir_livreur(utilisateur_id, data.id_livreur)
+
+
+# @router.patch(
+#     "/{utilisateur_id}/role",
+#     response_model=UtilisateurResponse,
+#     dependencies=[Depends(get_gestionnaire)],
+# )
+# def changer_role_utilisateur(
+#     # utilisateur_id: UUID,
+#     data: ChangerRoleRequest,
+#     service: UtilisateurServiceDep,
+#     acteur: UtilisateurConnecteDep,
+# ):
+#     return service.changer_role(utilisateur_id, data, acteur.id)
+
+
+@router.delete(
+    "/{utilisateur_id}",
+    status_code=status.HTTP_204_NO_CONTENT,
+    dependencies=[Depends(get_gestionnaire)],
+)
 def supprimer_utilisateur(
     utilisateur_id: UUID,
     service: UtilisateurServiceDep,

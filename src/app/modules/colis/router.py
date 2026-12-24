@@ -3,10 +3,15 @@ from uuid import UUID
 
 from fastapi import APIRouter, Depends, File, UploadFile, status
 
-from app.core.authorization import get_client_proprietaire, get_livreur_proprietaire
+from app.core.authorization import (
+    UtilisateurConnecteDep,
+    get_client_proprietaire,
+    get_gestionnaire_ou_client,
+    get_livreur_proprietaire,
+    get_utilisateur_proprietaire,
+)
 from app.core.enums import PrioriteColis, StatutColis
 from app.core.pagination import PaginationParamsDep, PaginationResponse
-from app.modules.destinataires.dependencies import DestinataireServiceDep
 from app.modules.historiques.schemas import HistoriqueResponse
 
 from .dependencies import ColisServiceDep
@@ -30,30 +35,28 @@ def suivre_colis(numero_suivi: str, service: ColisServiceDep):
     return service.suivre(numero_suivi)
 
 
-# 2) Client router (rule: own profile via get_client_proprietaire)
-client_router = APIRouter(
-    prefix="/clients/{client_id}/colis",
-    tags=["clients - colis"],
+# 2) Authenticated user parcel routes (CLIENT, LIVREUR, GESTIONNAIRE via hierarchy)
+user_colis_router = APIRouter(
+    prefix="/colis",
+    tags=["colis"],
+    dependencies=[Depends(get_gestionnaire_ou_client)],
 )
 
 
-@client_router.post("", response_model=ColisResponse, status_code=status.HTTP_201_CREATED)
-def creer_colis_client(
-    client_id: UUID,
+@user_colis_router.post("", response_model=ColisResponse, status_code=status.HTTP_201_CREATED)
+def creer_colis_utilisateur(
     data: ColisCreate,
     service: ColisServiceDep,
-    _: Annotated[object, Depends(get_client_proprietaire)],
+    utilisateur: UtilisateurConnecteDep,
 ):
-    return service.creer_pour_client(client_id, data)
+    return service.creer_pour_utilisateur(utilisateur.id, data)
 
 
-@client_router.get("", response_model=PaginationResponse[ColisResponse])
-def lister_colis_client(
-    client_id: UUID,
+@user_colis_router.get("/mes-colis", response_model=PaginationResponse[ColisResponse])
+def lister_mes_colis(
     service: ColisServiceDep,
-    destinataire_service: DestinataireServiceDep,
+    utilisateur: UtilisateurConnecteDep,
     pagination: PaginationParamsDep,
-    utilisateur: Annotated[object, Depends(get_client_proprietaire)],
     role: ParticipantRole = "all",
     statut: StatutColis | None = None,
     priorite: PrioriteColis | None = None,
@@ -62,11 +65,8 @@ def lister_colis_client(
     sort_by: ColisSortField = "date_creation",
     order: Literal["asc", "desc"] = "desc",
 ):
-    destinataire = destinataire_service.obtenir_par_utilisateur(utilisateur.id)
-    destinataire_id = destinataire.id if destinataire is not None else None
-    return service.lister_pour_client(
-        client_id,
-        destinataire_id=destinataire_id,
+    return service.lister_pour_utilisateur(
+        utilisateur.id,
         role=role,
         statut=statut,
         priorite=priorite,
@@ -79,11 +79,122 @@ def lister_colis_client(
     )
 
 
+utilisateur_colis_router = APIRouter(
+    prefix="/utilisateurs/{utilisateur_id}/colis",
+    tags=["utilisateurs - colis"],
+)
+
+
+@utilisateur_colis_router.post("", response_model=ColisResponse, status_code=status.HTTP_201_CREATED)
+def creer_colis_pour_utilisateur(
+    utilisateur_id: UUID,
+    data: ColisCreate,
+    service: ColisServiceDep,
+    _: Annotated[object, Depends(get_utilisateur_proprietaire)],
+):
+    return service.creer_pour_utilisateur(utilisateur_id, data)
+
+
+@utilisateur_colis_router.get("", response_model=PaginationResponse[ColisResponse])
+def lister_colis_utilisateur(
+    utilisateur_id: UUID,
+    service: ColisServiceDep,
+    pagination: PaginationParamsDep,
+    _: Annotated[object, Depends(get_utilisateur_proprietaire)],
+    role: ParticipantRole = "all",
+    statut: StatutColis | None = None,
+    priorite: PrioriteColis | None = None,
+    zone_id: UUID | None = None,
+    ville: str | None = None,
+    sort_by: ColisSortField = "date_creation",
+    order: Literal["asc", "desc"] = "desc",
+):
+    return service.lister_pour_utilisateur(
+        utilisateur_id,
+        role=role,
+        statut=statut,
+        priorite=priorite,
+        zone_id=zone_id,
+        ville=ville,
+        sort_by=sort_by,
+        order=order,
+        page=pagination.page,
+        page_size=pagination.page_size,
+    )
+
+
+# 3) Client router (rule: own profile via get_client_proprietaire)
+# client_router = APIRouter(
+#     prefix="/clients/{client_id}/colis",
+#     tags=["clients - colis"],
+# )
+
+
+# @client_router.post("", response_model=ColisResponse, status_code=status.HTTP_201_CREATED)
+# def creer_colis_client(
+#     client_id: UUID,
+#     data: ColisCreate,
+#     service: ColisServiceDep,
+#     _: Annotated[object, Depends(get_client_proprietaire)],
+# ):
+#     return service.creer_pour_client(client_id, data)
+
+
+# @client_router.get("", response_model=PaginationResponse[ColisResponse])
+# def lister_colis_client(
+#     client_id: UUID,
+#     service: ColisServiceDep,
+#     pagination: PaginationParamsDep,
+#     _: Annotated[object, Depends(get_client_proprietaire)],
+#     role: ParticipantRole = "all",
+#     statut: StatutColis | None = None,
+#     priorite: PrioriteColis | None = None,
+#     zone_id: UUID | None = None,
+#     ville: str | None = None,
+#     sort_by: ColisSortField = "date_creation",
+#     order: Literal["asc", "desc"] = "desc",
+# ):
+#     return service.lister_pour_client(
+#         client_id,
+#         role=role,
+#         statut=statut,
+#         priorite=priorite,
+#         zone_id=zone_id,
+#         ville=ville,
+#         sort_by=sort_by,
+#         order=order,
+#         page=pagination.page,
+#         page_size=pagination.page_size,
+#     )
+
+
 # 3) Livreur router (rule: own profile via get_livreur_proprietaire)
 livreur_router = APIRouter(
     prefix="/livreurs/{livreur_id}/colis",
     tags=["livreurs - colis"],
 )
+
+
+@livreur_router.get("/disponibles", response_model=PaginationResponse[ColisResponse])
+def lister_colis_disponibles_livreur(
+    livreur_id: UUID,
+    service: ColisServiceDep,
+    pagination: PaginationParamsDep,
+    _: Annotated[object, Depends(get_livreur_proprietaire)],
+    priorite: PrioriteColis | None = None,
+    ville: str | None = None,
+    sort_by: ColisSortField = "date_creation",
+    order: Literal["asc", "desc"] = "desc",
+):
+    return service.lister_disponibles_pour_livreur(
+        livreur_id,
+        priorite=priorite,
+        ville=ville,
+        sort_by=sort_by,
+        order=order,
+        page=pagination.page,
+        page_size=pagination.page_size,
+    )
 
 
 @livreur_router.get("", response_model=PaginationResponse[ColisResponse])

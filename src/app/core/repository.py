@@ -34,18 +34,30 @@ class BaseRepository(Generic[ModelT]):
         query = stmt if stmt is not None else select(self.model)
         return paginate(self.db, query, page, page_size)
 
-    def create(self, data: dict[str, Any]) -> ModelT:
+    def create(self, data: dict[str, Any], *, commit: bool = True) -> ModelT:
         instance = self.model(**data)
         self.db.add(instance)
-        self.db.commit()
-        self.db.refresh(instance)
+        if commit:
+            self.db.commit()
+            self.db.refresh(instance)
+        else:
+            self.db.flush()
         return instance
 
-    def update(self, instance: ModelT, data: dict[str, Any]) -> ModelT:
+    def update(
+        self,
+        instance: ModelT,
+        data: dict[str, Any],
+        *,
+        commit: bool = True,
+    ) -> ModelT:
         for key, value in data.items():
             setattr(instance, key, value)
-        self.db.commit()
-        self.db.refresh(instance)
+        if commit:
+            self.db.commit()
+            self.db.refresh(instance)
+        else:
+            self.db.flush()
         return instance
 
     def delete(self, instance: ModelT) -> None:

@@ -30,11 +30,6 @@ class UtilisateurRepository(BaseRepository[Utilisateur]):
             select(Utilisateur).where(Utilisateur.id_livreur == livreur_id)
         )
 
-    def get_by_client_id(self, client_id: UUID) -> Utilisateur | None:
-        return self.db.scalar(
-            select(Utilisateur).where(Utilisateur.id_client_expediteur == client_id)
-        )
-
     def list_utilisateurs(
         self,
         *,

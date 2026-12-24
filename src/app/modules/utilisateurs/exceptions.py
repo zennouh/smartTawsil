@@ -1,4 +1,5 @@
 from app.core.exceptions import (
+    BusinessRuleException,
     ConflictException,
     NotFoundException,
     UnauthorizedException,
@@ -21,5 +22,10 @@ class UtilisateurIntrouvableException(NotFoundException):
 
 
 class CompteConflitException(ConflictException):
+    def __init__(self, message: str) -> None:
+        super().__init__(message)
+
+
+class RoleInvalideException(BusinessRuleException):
     def __init__(self, message: str) -> None:
         super().__init__(message)
